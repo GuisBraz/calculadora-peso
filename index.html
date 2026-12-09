@@ -915,6 +915,16 @@ td.calc,span.calc{color:var(--muted)!important;font-style:italic;font-weight:400
 .db-pair{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:24px;align-items:center}
 .db-cap{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
 @media (max-width:900px){.db-pair{grid-template-columns:1fr}}
+
+#grpGrid{display:block}
+.grp-sec{text-align:center;font-size:20px;font-weight:600;color:var(--strong);margin:26px 0 18px;position:relative;padding-bottom:10px}
+.grp-sec:first-child{margin-top:6px}
+.grp-sec::after{content:"";position:absolute;left:50%;bottom:0;width:40px;height:3px;border-radius:3px;background:var(--accent);transform:translateX(-50%)}
+.grp-row{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--divisor)}
+.grp-row:last-child{border-bottom:0}
+.grp-row .grp-card{flex:0 1 262px}
+body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
+@media (max-width:700px){.grp-row .grp-card{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -930,7 +940,7 @@ td.calc,span.calc{color:var(--muted)!important;font-style:italic;font-weight:400
     </div>
     <button class="sb-search" id="sbSearch" title="Pesquisar (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Pesquisar</span><kbd>Ctrl K</kbd></button>
     <nav class="sb-nav" id="nav"></nav>
-    <div class="sb-foot">v8 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="sb-foot">v8.1 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
     <div class="sb-resize" id="sbResize" role="separator" aria-orientation="vertical" aria-label="Ajustar largura do menu" tabindex="0" title="Arraste para ajustar a largura · duplo clique volta ao padrão"></div>
   </aside>
   <div class="scrim" id="scrim"></div>
@@ -1807,7 +1817,7 @@ td.calc,span.calc{color:var(--muted)!important;font-style:italic;font-weight:400
       <a class="btn" href="https://guisbraz.github.io/portifolio/" target="_blank" rel="noopener">Ver meu portfólio ↗</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
-    <p class="cf-sub">Versão 8</p>
+    <p class="cf-sub">Versão 8.1</p>
   </div>
 </section>
 
@@ -2359,11 +2369,6 @@ const VIEWS=[
     {id:"tinta",label:"Consumo de Tinta",run:()=>tinta(),h:{l:"Cálculo • Pintura",t:"Consumo de <span>Tinta</span>",d:"Litros e embalagens por esquema de pintura, a partir da área, dos sólidos por volume, da espessura seca e do método de aplicação."}},
     {id:"furo",label:"Furação",run:()=>furacao(),h:{l:"Cálculo • Usinagem",t:"Parâmetros de <span>Furação</span>",d:"Rotação, avanço e tempo de furação com broca HSS por material e diâmetro."}},
     {id:"conv",hidden:true,label:"Conversão de Unidades",h:{l:"Cálculo • Unidades",t:"Conversão de <span>Unidades</span>",d:"Força, pressão, torque, comprimento, massa, temperatura e mais. Digite um valor e veja em todas as unidades da grandeza."}},
-  {g:"Caldeiraria"},
-    {id:"cone",label:"Tronco de Cone",run:()=>cone(),h:{l:"Caldeiraria • Planificação",t:"Planificação de <span>Tronco de Cone</span>",d:"Raios, ângulo, cordas e blank de chapa para traçar um tronco de cone (redução concêntrica), inteiro ou dividido em partes."}},
-    {id:"qrr",label:"Quadrado para Redondo",run:()=>qrr(),h:{l:"Caldeiraria • Planificação",t:"Quadrado para <span>Redondo</span>",d:"Transição de seção quadrada ou retangular para redonda por triangulação: linhas de traçagem, desenvolvimento com cotas, peso da peça e do blank."}},
-    {id:"gomos",label:"Curva de Gomos",run:()=>gomos(),h:{l:"Caldeiraria • Planificação",t:"Curva de <span>Gomos</span>",d:"Curva segmentada de chapa ou tubo: ângulo de corte, ordenadas do gabarito, comprimentos na costa e na barriga, peso da curva e dos blanks."}},
-    {id:"dobra",label:"Dobra de Chapas",run:()=>dobra(),h:{l:"Caldeiraria • Conformação",t:"Dobra de <span>Chapas</span>",d:"Desenvolvimento de peças dobradas com fator K, linhas de dobra, peso e força na dobradeira com matriz em V."}},
   {g:"Tabelas de MP"},
     {id:"mp-chapas",tb:"chapas",pg:[["Aço carbono",{tb:1}],["Aço inox",{cat:"chapa_inox"}]],label:"Chapas",h:{l:"Tabelas de MP • Chapas",t:"Tabela de <span>Chapas</span>",d:"Chapas de aço carbono por espessura (CSN e Usiminas) e chapas de aço inox com peso por chapa nos formatos padrão."}},
     {id:"mp-perfis",tb:"perfis",label:"Perfis",h:{l:"Tabelas de MP • Perfis",t:"Tabela de <span>Perfis</span>",d:"Perfis W e HP, I, U laminado, U simples e U enrijecido dobrados com propriedades, cantoneira L e cantoneira inox."}},
@@ -2375,22 +2380,26 @@ const VIEWS=[
     {id:"conex",label:"Conexões",run:()=>conexoes(),nat:"cxNat",pg:[["Curvas, tês, reduções e caps (B16.9)",{nat:1}],["Tê de redução, cruzeta e redução",{cat:"tee"}],["Espessura de parede por schedule",{cat:"curva_esp"}]],h:{l:"Tabelas de MP • Conexões",t:"Conexões <span>carbono e inox</span>",d:"Curvas, tês, cruzetas, reduções e caps de topo para solda (ASME B16.9), com dimensões e espessura de parede por schedule."}},
     {id:"expandido",label:"Chapa Expandida",run:()=>expandido(),h:{l:"Tabelas de MP • Chapa expandida",t:"Chapa <span>Expandida</span>",d:"Metal expandido Permetal (modelos EXP fina, EXP grosso e GME) com peso por m² e por chapa, e grades de piso por carga e vão."}},
     {id:"mp-flanges",tb:"flanges",hidden:true,label:"Flanges",h:{l:"Tabelas de MP • Flanges",t:"Flanges <span>ASME B16.5</span>",d:"Tipos de flange, dimensões, furação e peso aproximado do flange cego nas classes 150# e 300#."}},
-  {g:"Solda"},
-    {id:"processos",label:"Processos de Solda",h:{l:"Solda • Processos",t:"Processos de <span>Solda</span>",d:"O que é cada processo, tipos de transferência metálica e polaridade. Para quem está aprendendo e para quem usa no dia a dia."}},
-    {id:"grupos",label:"Grupos de Materiais",h:{l:"Solda • Materiais",t:"Grupos de <span>Materiais</span>",d:"P-Numbers do ASME IX, grupos da AWS D1.1 e da ISO 15608, com as EPS que cobrem cada grupo."}},
-    {id:"tabela",label:"Tabela de EPS",count:()=>EPS.length,h:{l:"Solda • Procedimentos",t:"Tabela de <span>EPS</span>",d:"Todas as especificações de procedimento de soldagem cadastradas, com filtro por processo, norma e texto."}},
-    {id:"simb",label:"Simbologia de Solda",run:()=>simbologia(),h:{l:"Solda • Desenho",t:"Simbologia de <span>Solda</span>",d:"Como ler e montar o símbolo de solda pela AWS A2.4 e pela ISO 2553: seta, linha de referência, lados, símbolos básicos e complementares, cotas e cauda."}},
-    {id:"tol13920",label:"Tolerâncias de Soldados",run:()=>tolerancias(),h:{l:"Solda • Tolerâncias",t:"Tolerâncias de <span>Conjuntos Soldados</span>",d:"ISO 13920: medidas lineares, angulares e de forma para estruturas e caldeiraria. Digite a medida e veja a tolerância de cada classe."}},
-  {g:"TTAT"},
-    {id:"ttat",label:"Tratamentos Térmicos",run:()=>ttat(),h:{l:"TTAT • Tratamento térmico",t:"Tratamentos <span>Térmicos</span>",d:"Todos os tratamentos térmicos e termoquímicos do aço: objetivo, temperatura, tempo, resfriamento, microestrutura e dureza, com diagrama Fe-C, curva TTT, estruturas cristalinas e perfil de dureza em 3D."}},
-    {id:"ttat-acos",label:"Aços e Dureza",run:()=>ttAcos(),h:{l:"TTAT • Materiais",t:"Aços e <span>Dureza</span>",d:"Composição, dureza de fornecimento e dureza depois do tratamento térmico de 47 aços de caldeiraria e construção mecânica, com equivalência ASTM/SAE × EN."}},
-    {id:"ttat-pwht",label:"Calculadora de TTAT",run:()=>pwht(),h:{l:"TTAT • Alívio de tensões",t:"Calculadora de <span>TTAT</span>",d:"Temperatura, patamar e taxas de aquecimento e resfriamento do alívio de tensões pós-solda pela ASME VIII Div. 1 (UCS-56) e AWS D1.1, com gráfico do ciclo e equivalência Hollomon-Jaffe."}},
-    {id:"ttat-ce",label:"CE e Pré-aquecimento",run:()=>ce(),h:{l:"TTAT • Soldabilidade",t:"Carbono Equivalente e <span>Pré-aquecimento</span>",d:"CE IIW, Pcm e CET, pré-aquecimento pela EN 1011-2, temperaturas críticas Ac1, Ac3 e Ms e temperabilidade pela composição química."}},
+  {g:"Caldeiraria"},
+    {sub:"Planificações",id:"cone",label:"Tronco de Cone",run:()=>cone(),h:{l:"Caldeiraria • Planificação",t:"Planificação de <span>Tronco de Cone</span>",d:"Raios, ângulo, cordas e blank de chapa para traçar um tronco de cone (redução concêntrica), inteiro ou dividido em partes."}},
+    {sub:"Planificações",id:"qrr",label:"Quadrado para Redondo",run:()=>qrr(),h:{l:"Caldeiraria • Planificação",t:"Quadrado para <span>Redondo</span>",d:"Transição de seção quadrada ou retangular para redonda por triangulação: linhas de traçagem, desenvolvimento com cotas, peso da peça e do blank."}},
+    {sub:"Planificações",id:"gomos",label:"Curva de Gomos",run:()=>gomos(),h:{l:"Caldeiraria • Planificação",t:"Curva de <span>Gomos</span>",d:"Curva segmentada de chapa ou tubo: ângulo de corte, ordenadas do gabarito, comprimentos na costa e na barriga, peso da curva e dos blanks."}},
+    {sub:"Planificações",id:"dobra",label:"Dobra de Chapas",run:()=>dobra(),h:{l:"Caldeiraria • Conformação",t:"Dobra de <span>Chapas</span>",d:"Desenvolvimento de peças dobradas com fator K, linhas de dobra, peso e força na dobradeira com matriz em V."}},
+    {sub:"Solda",id:"processos",label:"Processos de Solda",h:{l:"Caldeiraria • Solda • Processos",t:"Processos de <span>Solda</span>",d:"O que é cada processo, tipos de transferência metálica e polaridade. Para quem está aprendendo e para quem usa no dia a dia."}},
+    {sub:"Solda",id:"grupos",label:"Grupos de Materiais",h:{l:"Caldeiraria • Solda • Materiais",t:"Grupos de <span>Materiais</span>",d:"P-Numbers do ASME IX, grupos da AWS D1.1 e da ISO 15608, com as EPS que cobrem cada grupo."}},
+    {sub:"Solda",id:"tabela",label:"Tabela de EPS",count:()=>EPS.length,h:{l:"Caldeiraria • Solda • Procedimentos",t:"Tabela de <span>EPS</span>",d:"Todas as especificações de procedimento de soldagem cadastradas, com filtro por processo, norma e texto."}},
+    {sub:"Solda",id:"simb",label:"Simbologia de Solda",run:()=>simbologia(),h:{l:"Caldeiraria • Solda • Desenho",t:"Simbologia de <span>Solda</span>",d:"Como ler e montar o símbolo de solda pela AWS A2.4 e pela ISO 2553: seta, linha de referência, lados, símbolos básicos e complementares, cotas e cauda."}},
+    {sub:"Solda",id:"tol13920",label:"Tolerâncias de Soldados",run:()=>tolerancias(),h:{l:"Caldeiraria • Solda • Tolerâncias",t:"Tolerâncias de <span>Conjuntos Soldados</span>",d:"ISO 13920: medidas lineares, angulares e de forma para estruturas e caldeiraria. Digite a medida e veja a tolerância de cada classe."}},
   {g:"Usinagem"},
     {id:"iso286",label:"Tolerâncias e Ajustes",run:()=>iso286(),h:{l:"Usinagem • ISO 286",t:"Tolerâncias e <span>Ajustes</span>",d:"Afastamentos de furos e eixos por classe (H7, g6, k6…) e faixa de diâmetro, e a folga ou interferência de cada ajuste furo/eixo."}},
     {id:"tol2768",label:"Tolerâncias Gerais",run:()=>tolerancias(),h:{l:"Usinagem • ISO 2768",t:"Tolerâncias <span>Gerais</span>",d:"ISO 2768 para cotas sem tolerância em peças usinadas. Digite a medida e veja a tolerância de cada classe."}},
     {id:"acab",label:"Acabamento Superficial",run:()=>acabamento(),h:{l:"Usinagem • Rugosidade",t:"Acabamento <span>Superficial</span>",d:"Símbolos de rugosidade (ISO 1302 / NBR 8404), equivalência Ra × classe N × triângulos e a rugosidade típica de cada processo."}},
     {id:"gdt",label:"GD&T · ISO 1101",run:()=>setTolTab(tolCur),h:{l:"Usinagem • Tolerância geométrica",t:"Tolerância <span>Geométrica (GD&amp;T)</span>",d:"Símbolos e quadro de tolerância (ISO 1101), modificadores (ISO 1660 e 5458) e tolerância de tamanho (ISO 14405-1)."}},
+  {g:"TTAT"},
+    {id:"ttat",label:"Tratamentos Térmicos",run:()=>ttat(),h:{l:"TTAT • Tratamento térmico",t:"Tratamentos <span>Térmicos</span>",d:"Todos os tratamentos térmicos e termoquímicos do aço: objetivo, temperatura, tempo, resfriamento, microestrutura e dureza, com diagrama Fe-C, curva TTT, estruturas cristalinas e perfil de dureza em 3D."}},
+    {id:"ttat-acos",label:"Aços e Dureza",run:()=>ttAcos(),h:{l:"TTAT • Materiais",t:"Aços e <span>Dureza</span>",d:"Composição, dureza de fornecimento e dureza depois do tratamento térmico de 47 aços de caldeiraria e construção mecânica, com equivalência ASTM/SAE × EN."}},
+    {id:"ttat-pwht",label:"Calculadora de TTAT",run:()=>pwht(),h:{l:"TTAT • Alívio de tensões",t:"Calculadora de <span>TTAT</span>",d:"Temperatura, patamar e taxas de aquecimento e resfriamento do alívio de tensões pós-solda pela ASME VIII Div. 1 (UCS-56) e AWS D1.1, com gráfico do ciclo e equivalência Hollomon-Jaffe."}},
+    {id:"ttat-ce",label:"CE e Pré-aquecimento",run:()=>ce(),h:{l:"TTAT • Soldabilidade",t:"Carbono Equivalente e <span>Pré-aquecimento</span>",d:"CE IIW, Pcm e CET, pré-aquecimento pela EN 1011-2, temperaturas críticas Ac1, Ac3 e Ms e temperabilidade pela composição química."}},
   {g:"Elementos de Máquina"},
     {id:"rol",label:"Rolamentos e Mancais",run:()=>{rolamentos();mancais()},h:{l:"Elementos de Máquina • Rolamentos",t:"Tabela de <span>Rolamentos</span>",d:"Dimensões d × D × B dos rolamentos rígidos de esferas, rolos cilíndricos, rolos cônicos e autocompensadores de rolos, com leitura do código e cálculo de vida."}},
     {id:"polia",label:"Polias e Correias",run:()=>polias(),h:{l:"Elementos de Máquina • Transmissão",t:"Polias e <span>Correias em V</span>",d:"Dimensões do canal por perfil de correia, diâmetro mínimo e cálculo de comprimento da correia e relação de transmissão."}},
@@ -2406,7 +2415,7 @@ const VIEWS=[
   {g:"Configurações"},
     {id:"config",label:"Configurações",run:()=>config(),h:{l:"Guia Técnico • Ajustes",t:"Configurações",d:"Seu nome, aparência do site e informações sobre o Guia Técnico e o autor."}}
 ];
-const VIEW_ALIAS={tabelas:"mp-perfis",tol:"tol2768"};
+const VIEW_ALIAS={tabelas:"mp-perfis",tol:"tol2768","g-solda":"g-caldeiraria"};
 const slug=t=>"g-"+t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const GROUPS=[];VIEWS.forEach(v=>{if(v.g)GROUPS.push({id:slug(v.g),g:v.g,items:[]});else{GROUPS[GROUPS.length-1].items.push(v);v.grp=GROUPS[GROUPS.length-1].id}});
 const GICON={"g-inicio":"inicio","g-calculo":"calc","g-caldeiraria":"cone","g-tabelas-de-mp":"mp-chapas","g-solda":"processos","g-ttat":"ttat","g-usinagem":"iso286","g-elementos-de-maquina":"rol","g-materiais":"mat-equiv","g-normas":"normas","g-configuracoes":"config"};
@@ -2425,7 +2434,9 @@ function renderNav(){
   $("nav").querySelectorAll(".nav-item").forEach(b=>b.onclick=()=>{show(b.dataset.v);closeDrawer()});
 }
 function renderGroup(G){
-  $("grpGrid").innerHTML=vis(G).map(v=>`<button class="grp-card" data-v="${v.id}"><span class="gc-ico"><svg viewBox="0 0 24 24">${ICON[v.id]||ICON.tabela}</svg></span><b>${v.label}</b><small>${esc(shortDesc(v.h.d))}</small><i aria-hidden="true">→</i></button>`).join("");
+  const its=vis(G),cardH=v=>`<button class="grp-card" data-v="${v.id}"><span class="gc-ico"><svg viewBox="0 0 24 24">${ICON[v.id]||ICON.tabela}</svg></span><b>${v.label}</b><small>${esc(shortDesc(v.h.d))}</small><i aria-hidden="true">→</i></button>`;
+  const subs=[...new Set(its.map(v=>v.sub||""))];
+  $("grpGrid").innerHTML=subs.map(sb=>`${sb?`<div class="grp-sec">${sb}</div>`:""}<div class="grp-row">${its.filter(v=>(v.sub||"")===sb).map(cardH).join("")}</div>`).join("");
   $("grpGrid").querySelectorAll(".grp-card").forEach(b=>b.onclick=()=>show(b.dataset.v));
 }
 function badges(){
