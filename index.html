@@ -975,7 +975,7 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
   body.pp-printing .pp-t td{padding:2px 4px}
   body.pp-printing::before,body.pp-printing::after{display:none!important}
   body.pp-printing .pp-page{font-size:10px;zoom:.86}
-  body.pp-printing .pp-img{height:150px}body.pp-printing .pp-img img{max-height:144px}
+  body.pp-printing .pp-n1{--h:150px}body.pp-printing .pp-n2{--h:140px}
   body.pp-printing .pp-grid{break-inside:avoid}
 }
 .tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;margin-top:10px}
@@ -992,6 +992,24 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
 .pp-thumb{cursor:pointer;transition:box-shadow .15s,border-color .15s}
 .pp-thumb:focus{outline:none}.pp-thumb.pp-alvo,.pp-thumb:focus-visible{border:2px solid var(--accent);box-shadow:0 0 0 3px var(--royal-claro)}
 .pp-thumb.pp-ok{border:2px solid #1E9E5A;box-shadow:0 0 0 3px rgba(30,158,90,.2)}
+.pp-gal-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;font-size:13px}.pp-gal-h .c-hint{margin:0}.pp-gal-h label.btn{cursor:pointer}
+.pp-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px;padding:4px;border-radius:12px;transition:box-shadow .2s}
+.pp-gal.pp-ok{box-shadow:0 0 0 3px rgba(30,158,90,.35)}
+.pp-fig{margin:0;border:1px solid var(--line2);border-radius:10px;background:var(--campo);overflow:hidden}
+.pp-fimg{position:relative;height:100px;background:#fff;display:grid;place-items:center}.pp-fimg img{max-width:100%;max-height:100%;object-fit:contain}
+.pp-fimg span{position:absolute;left:6px;top:6px;background:var(--accent);color:#fff;font-size:11px;font-weight:600;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center}
+.pp-x{position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(20,37,74,.75);color:#fff;cursor:pointer;font-size:14px;line-height:1}
+.pp-x:hover{background:#C62828}
+.pp-fbar{display:flex;gap:4px;padding:6px}.pp-fbar .link-btn{padding:2px 7px}.pp-fbar .link-btn:disabled{opacity:.35;cursor:default}
+.pp-cap{flex:1;min-width:0;font:inherit;font-size:11.5px;padding:3px 6px;border:1px solid var(--line2);border-radius:6px;background:var(--bg);color:var(--text)}
+.pp-add{border:1.5px dashed var(--line2);border-radius:10px;min-height:136px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:var(--muted);font-size:12px;text-align:center;padding:8px}
+.pp-add b{font-size:26px;font-weight:300;color:var(--accent)}.pp-add:hover{border-color:var(--accent);color:var(--accent)}
+.pp-img{height:auto!important;min-height:120px;padding:6px!important}
+.pp-igrid{display:grid;gap:6px;grid-template-columns:repeat(var(--c,1),1fr)}
+.pp-igrid figure{margin:0;text-align:center}.pp-igrid figure>div{height:var(--h,240px);display:grid;place-items:center}
+.pp-igrid img{max-width:100%;max-height:100%!important;object-fit:contain}
+.pp-igrid figcaption{font-size:9.5px;color:#333;margin-top:2px}
+.pp-n1{--c:1;--h:240px}.pp-n2{--c:2;--h:210px}.pp-n3,.pp-n4{--c:2;--h:150px}.pp-n5,.pp-n6{--c:3;--h:130px}.pp-n7,.pp-n8,.pp-n9{--c:3;--h:105px}.pp-n10,.pp-n11,.pp-n12{--c:4;--h:95px}
 </style>
 </head>
 <body>
@@ -1007,7 +1025,7 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
     </div>
     <button class="sb-search" id="sbSearch" title="Pesquisar (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Pesquisar</span><kbd>Ctrl K</kbd></button>
     <nav class="sb-nav" id="nav"></nav>
-    <div class="sb-foot">v9.2 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="sb-foot">v9.3 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
     <div class="sb-resize" id="sbResize" role="separator" aria-orientation="vertical" aria-label="Ajustar largura do menu" tabindex="0" title="Arraste para ajustar a largura · duplo clique volta ao padrão"></div>
   </aside>
   <div class="scrim" id="scrim"></div>
@@ -1474,9 +1492,11 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
     </div>
     <div class="pp-ups">
       <div class="pp-up"><b>Logo da empresa</b><div class="pp-thumb" id="ppLogoPrev"></div><label class="btn ghost">Escolher imagem<input type="file" id="ppLogo" accept="image/*" hidden></label><button class="link-btn" id="ppLogoDel" type="button">remover</button></div>
-      <div class="pp-up"><b>Imagem da peça</b><div class="pp-thumb" id="ppImgPrev"></div><label class="btn ghost">Escolher imagem<input type="file" id="ppImg" accept="image/*" hidden></label><button class="link-btn" id="ppImgDel" type="button">remover</button></div>
     </div>
-    <p class="c-hint">Tirou um print? É só apertar Ctrl+V nesta aba que ele vira a imagem da peça. Para colar no logo, clique antes no quadro do logo. O logo e a imagem ficam salvos só neste navegador. Na impressão, escolha “Salvar como PDF” para gerar o arquivo.</p>
+    <div class="pp-gal-h"><b>Imagens das peças</b> <span class="c-hint" id="ppImgN"></span>
+      <label class="btn ghost">Adicionar imagens<input type="file" id="ppImg" accept="image/*" multiple hidden></label><button class="link-btn" id="ppImgDel" type="button">remover todas</button></div>
+    <div class="pp-gal" id="ppGal"></div>
+    <p class="c-hint">Tirou um print? Aperte Ctrl+V nesta aba e ele entra como mais uma imagem de peça (até 12). Para trocar o logo, clique antes no quadro do logo e cole. O logo fica salvo como padrão. O logo e a imagem ficam salvos só neste navegador. Na impressão, escolha “Salvar como PDF” para gerar o arquivo.</p>
     <div class="mini-in" style="justify-content:center;margin-top:10px">
       <button class="btn ghost" id="ppGerar" type="button">Pré-visualizar</button>
       <button class="btn" id="ppImprimir" type="button">Imprimir / salvar PDF</button>
@@ -3582,19 +3602,34 @@ function ppLoad(){if(!PP.elab)PP.elab=(store.get("gt_nome")||"").trim();if(!PP.d
   PPF.forEach(k=>{$("pp_"+k).value=PP[k]||""});ppImgs()}
 function ppLive(){if($("ppPrev")&&!$("ppPrev").hidden)$("ppPrevBox").innerHTML=ppHtml()}
 PPF.forEach(k=>$("pp_"+k).addEventListener("input",()=>{PP[k]=$("pp_"+k).value;tnSave();ppLive()}));
-function ppImgs(){const lg=store.get("gt_pp_logo"),im=store.get("gt_pp_img");
-  $("ppLogoPrev").innerHTML=lg?`<img src="${lg}" alt="Logo">`:"<span>sem logo</span>";$("ppImgPrev").innerHTML=im?`<img src="${im}" alt="Imagem da peça">`:"<span>sem imagem</span>";
-  $("ppLogoDel").hidden=!lg;$("ppImgDel").hidden=!im;if(typeof ppHtml==="function")ppLive()}
-function ppRead(file,max,key,type){if(!file)return;const fr=new FileReader();fr.onload=()=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");
+const PP_MAX=12;
+function ppList(){let L=store.get("gt_pp_imgs");if(!Array.isArray(L)){L=[];const o=store.get("gt_pp_img");if(o)L.push({src:o,cap:""});store.set("gt_pp_imgs",L)}return L}
+function ppImgs(){const lg=store.get("gt_pp_logo"),L=ppList();
+  $("ppLogoPrev").innerHTML=lg?`<img src="${lg}" alt="Logo">`:"<span>sem logo</span>";$("ppLogoDel").hidden=!lg;
+  $("ppImgN").textContent=`${L.length} de ${PP_MAX}`;$("ppImgDel").hidden=!L.length;
+  $("ppGal").innerHTML=L.map((m,i)=>`<figure class="pp-fig" data-i="${i}"><div class="pp-fimg"><img src="${m.src}" alt="Peça ${i+1}"><span>${i+1}</span>
+      <button class="pp-x" data-x="${i}" title="Remover" type="button">×</button></div>
+      <div class="pp-fbar"><button class="link-btn" data-mv="-1" title="Mover para a esquerda" type="button"${i?"":" disabled"}>‹</button><input class="pp-cap" data-c="${i}" value="${esc(m.cap||"")}" placeholder="Legenda (opcional)"><button class="link-btn" data-mv="1" title="Mover para a direita" type="button"${i<L.length-1?"":" disabled"}>›</button></div></figure>`).join("")
+    +(L.length<PP_MAX?`<label class="pp-add"><input type="file" accept="image/*" multiple hidden class="pp-addin"><b>+</b><span>Adicionar ou colar (Ctrl+V)</span></label>`:"");
+  $("ppGal").querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{const L=ppList();L.splice(+b.dataset.x,1);store.set("gt_pp_imgs",L);ppImgs()});
+  $("ppGal").querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{const i=+b.closest("figure").dataset.i,j=i+ +b.dataset.mv,L=ppList();[L[i],L[j]]=[L[j],L[i]];store.set("gt_pp_imgs",L);ppImgs()});
+  $("ppGal").querySelectorAll("[data-c]").forEach(inp=>inp.addEventListener("input",()=>{const L=ppList();L[+inp.dataset.c].cap=inp.value;store.set("gt_pp_imgs",L);ppLive()}));
+  const ad=$("ppGal").querySelector(".pp-addin");if(ad)ad.onchange=e=>{ppAddFiles(e.target.files)};
+  if(typeof ppHtml==="function")ppLive()}
+function ppRead(file,max,type,q,cb){if(!file)return;const fr=new FileReader();fr.onload=()=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");
   c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const g=c.getContext("2d");if(type==="image/jpeg"){g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height)}g.drawImage(img,0,0,c.width,c.height);
-  try{store.set(key,c.toDataURL(type,.85))}catch(e){}ppImgs()};img.src=fr.result};fr.readAsDataURL(file)}
-$("ppLogo").onchange=e=>ppRead(e.target.files[0],480,"gt_pp_logo","image/png");
-$("ppImg").onchange=e=>ppRead(e.target.files[0],1400,"gt_pp_img","image/jpeg");
-$("ppLogoDel").onclick=()=>{store.set("gt_pp_logo",null);ppImgs()};$("ppImgDel").onclick=()=>{store.set("gt_pp_img",null);ppImgs()};
+  cb(c.toDataURL(type,q))};img.src=fr.result};fr.readAsDataURL(file)}
+function ppSetLogo(f){ppRead(f,480,"image/png",1,u=>{store.set("gt_pp_logo",u);ppImgs()})}
+function ppAddFiles(files){[...files].filter(f=>f&&f.type.startsWith("image/")).forEach(f=>ppRead(f,1100,"image/jpeg",.8,u=>{const L=ppList();
+  if(L.length>=PP_MAX){$("ppImgN").textContent=`Limite de ${PP_MAX} imagens`;return}L.push({src:u,cap:""});
+  try{localStorage.setItem("gt_pp_imgs",JSON.stringify(L))}catch(e){$("ppImgN").textContent="Sem espaço no navegador: remova alguma imagem";return}ppImgs()}))}
+$("ppLogo").onchange=e=>ppSetLogo(e.target.files[0]);
+$("ppImg").onchange=e=>{ppAddFiles(e.target.files);e.target.value=""};
+$("ppLogoDel").onclick=()=>{store.set("gt_pp_logo",null);ppImgs()};$("ppImgDel").onclick=()=>{store.set("gt_pp_imgs",[]);ppImgs()};
 
 /* ---- relatório: Procedimento de Pintura (A4) ---- */
 function ppHtml(){
-  const A=parseNum(TN.a),pd=parseNum(TN.perda),lg=store.get("gt_pp_logo"),im=store.get("gt_pp_img"),e=s=>esc(s||""),dt=PP.data?PP.data.split("-").reverse().join("/"):"";
+  const A=parseNum(TN.a),pd=parseNum(TN.perda),lg=store.get("gt_pp_logo"),ims=ppList(),e=s=>esc(s||""),dt=PP.data?PP.data.split("-").reverse().join("/"):"";
   const lab=[];let ni=0;const rows=TN.rows.map(r=>{const L=tnFind(r.tid);return {r,L,c:tnCalc(r,A,pd)}});
   const ord={"Fundo":0,"Intermediária":1,"Acabamento":2};rows.sort((a,b)=>ord[a.r.fn]-ord[b.r.fn]);
   const it=rows.map((x,i)=>`<tr class="pp-it"><td rowspan="3" class="c b">${i+1}</td><td class="b" style="white-space:nowrap">${x.r.fn} :</td><td colspan="2" class="b">${e(x.L?x.L.nome:x.r.nome)}</td><td class="c b">Fabricante</td><td class="c b r">${nf(x.c.n,0)}</td><td class="c b r">${nf(x.c.eps,0)}</td><td class="c b r">${nf(x.c.tot,0)}</td></tr>
@@ -3613,7 +3648,7 @@ function ppHtml(){
   <table class="pp-t"><tr><td class="pp-sec">Preparação da Superfície</td></tr>${prep.map(s=>`<tr><td class="c sm">${e(s)}</td></tr>`).join("")||`<tr><td>&nbsp;</td></tr>`}</table>
   <table class="pp-t"><tr><td colspan="8" class="pp-bar">Revestimento ( Aplicação das Tintas )</td></tr>
    <tr class="pp-th"><td class="c" style="width:6%">Item</td><td colspan="4" class="c">Descrição</td><td class="c" style="width:9%">Nº D</td><td class="c" style="width:9%">µm / D</td><td class="c" style="width:10%">Total µm</td></tr>${it}</table>
-  <table class="pp-t"><tr><td class="pp-bar">Imagem da peça a ser pintada</td></tr><tr><td class="pp-img">${im?`<img src="${im}" alt="">`:""}</td></tr></table>
+  <table class="pp-t"><tr><td class="pp-bar">${ims.length>1?"Imagens das peças a serem pintadas":"Imagem da peça a ser pintada"}</td></tr><tr><td class="pp-img">${ims.length?`<div class="pp-igrid pp-n${Math.min(ims.length,12)}">${ims.map((m,i)=>`<figure><div><img src="${m.src}" alt=""></div>${ims.length>1||m.cap?`<figcaption>${ims.length>1?(i+1)+(m.cap?" · ":""):""}${e(m.cap)}</figcaption>`:""}</figure>`).join("")}</div>`:""}</td></tr></table>
   <table class="pp-t"><tr><td class="pp-bar">NOTAS</td></tr>${notas.map(s=>`<tr><td class="c r b sm">${e(s)}</td></tr>`).join("")}${fichas.map(s=>`<tr><td class="c xs">${e(s)}</td></tr>`).join("")}${!notas.length&&!fichas.length?"<tr><td>&nbsp;</td></tr>":""}</table>
   <div class="pp-grid">
    <table class="pp-t"><tr><td colspan="3" class="pp-sec2">Cálculo para Quantidade de Tintas</td></tr>
@@ -3665,15 +3700,14 @@ $("tlExp").onclick=()=>{const blob=new Blob([JSON.stringify(tnUser(),null,1)],{t
 $("tlImp").onchange=e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{try{const L=JSON.parse(fr.result);if(!Array.isArray(L))throw 0;
   const cur=tnUser(),ids=new Set(cur.map(t=>t.id));L.forEach(t=>{if(t&&t.nome&&t.sv){if(!t.id||ids.has(t.id))t.id="u"+Math.random().toString(36).slice(2,9);cur.push(t)}});store.set("gt_tintas",cur);$("tlMsg").textContent=`${L.length} tinta(s) importada(s).`;tnLib()}catch(_){$("tlMsg").textContent="Arquivo inválido: use o JSON exportado por este site."}};fr.readAsText(f);e.target.value=""};
 /* colar print (Ctrl+V) no logo ou na imagem da peça */
-let ppAlvo="img";
-[["ppLogoPrev","logo"],["ppImgPrev","img"]].forEach(([id,k])=>{const el=$(id);el.tabIndex=0;el.title="Clique aqui e cole com Ctrl+V";
-  el.addEventListener("click",()=>{ppAlvo=k;el.focus()});el.addEventListener("focus",()=>{ppAlvo=k;ppMarca()});el.addEventListener("blur",ppMarca)});
-function ppMarca(){["ppLogoPrev","ppImgPrev"].forEach(id=>$(id).classList.toggle("pp-alvo",document.activeElement===$(id)))}
+$("ppLogoPrev").tabIndex=0;$("ppLogoPrev").title="Clique aqui e cole com Ctrl+V para trocar o logo";
+$("ppLogoPrev").addEventListener("click",()=>$("ppLogoPrev").focus());
+["focus","blur"].forEach(ev=>$("ppLogoPrev").addEventListener(ev,()=>$("ppLogoPrev").classList.toggle("pp-alvo",document.activeElement===$("ppLogoPrev"))));
 document.addEventListener("paste",e=>{if(current!=="tinta"||$("tnPaneRel").hidden)return;
-  const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(i=>i.type.startsWith("image/"));if(!it)return;
-  e.preventDefault();const f=it.getAsFile(),logo=document.activeElement===$("ppLogoPrev");
-  if(logo)ppRead(f,480,"gt_pp_logo","image/png");else ppRead(f,1400,"gt_pp_img","image/jpeg");
-  const box=$(logo?"ppLogoPrev":"ppImgPrev");box.classList.add("pp-ok");setTimeout(()=>box.classList.remove("pp-ok"),900)});
+  const fs=[...(e.clipboardData&&e.clipboardData.items||[])].filter(i=>i.type.startsWith("image/")).map(i=>i.getAsFile());if(!fs.length)return;
+  e.preventDefault();const logo=document.activeElement===$("ppLogoPrev");
+  if(logo){ppSetLogo(fs[0]);$("ppLogoPrev").classList.add("pp-ok");setTimeout(()=>$("ppLogoPrev").classList.remove("pp-ok"),900)}
+  else{ppAddFiles(fs);$("ppGal").classList.add("pp-ok");setTimeout(()=>$("ppGal").classList.remove("pp-ok"),900)}});
 function ppResumo(){const A=parseNum(TN.a),pd=parseNum(TN.perda),t=TN.rows.reduce((a,r)=>a+(tnCalc(r,A,pd).Lp||0),0);
   $("ppResumo").innerHTML=`O relatório usa o esquema da aba <b>Cálculo de tinta</b>: ${TN.rows.length} tinta(s) · ${nf(A,1)} m² · perda ${nf(pd,0)}% · ${nf(t,1)} L de tinta.`}
 ppLoad();
