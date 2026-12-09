@@ -4022,7 +4022,14 @@ function cone(){
   $("cnSvg").innerHTML=coneDev(RM,Rm,tp,W,B,cM);
 }
 function coneSide(D,k){ // vista lateral simples para o painel
-  const bot=140;return `<svg viewBox="0 0 180 170"><style>.k{font:700 11px var(--f-mono);fill:var(--on-accent)}</style>
+  const bot=140;return `<svg viewBox="0 0 180 170"><style>.k{font:700 11px var(--f-mono);fill:var(--on-accent)}
+/* uma barra de rolagem só: nada rola por dentro da página */
+.scroll-table{max-height:none!important;overflow-x:auto;overflow-y:visible}
+.scroll-table thead th{position:static}
+.tt-list{max-height:none!important;overflow:visible}
+@media (max-width:900px){.tt-list{overflow-x:auto;overflow-y:hidden}}
+.sb-nav{scrollbar-width:thin}
+</style>
     <polygon points="${90-55*k},40 ${90+55*k},40 145,${bot} 35,${bot}" ${SEC}/>
     ${dimH(35,145,156,"D")}${dimH(90-55*k,90+55*k,22,"d")}${dimV(163,40,bot,"h")}</svg>`}
 function coneDev(RM,Rm,tp,W,B,cM){
