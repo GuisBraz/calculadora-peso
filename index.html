@@ -905,6 +905,16 @@ td.calc,span.calc{color:var(--muted)!important;font-style:italic;font-weight:400
 .calc-tag{color:var(--muted);font-weight:400}
 #catBody.pickable tr{cursor:pointer}
 .pg-tabs{margin-bottom:18px}
+
+.cld-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px 14px;align-items:end}
+.db-segs{display:grid;gap:8px;margin-top:14px}
+.db-row{display:grid;grid-template-columns:26px 1fr 1fr 34px;gap:10px;align-items:end}
+.db-row .c-k{align-self:center;justify-self:center}
+.db-x{height:38px;border:1px solid var(--divisor);background:var(--campo);color:var(--muted);border-radius:var(--r-s);cursor:pointer;font-size:18px}
+.db-x:hover:not(:disabled){color:var(--red);border-color:var(--red)}.db-x:disabled{opacity:.35;cursor:default}
+.db-pair{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:24px;align-items:center}
+.db-cap{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+@media (max-width:900px){.db-pair{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -920,7 +930,7 @@ td.calc,span.calc{color:var(--muted)!important;font-style:italic;font-weight:400
     </div>
     <button class="sb-search" id="sbSearch" title="Pesquisar (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Pesquisar</span><kbd>Ctrl K</kbd></button>
     <nav class="sb-nav" id="nav"></nav>
-    <div class="sb-foot">v7 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="sb-foot">v8 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
     <div class="sb-resize" id="sbResize" role="separator" aria-orientation="vertical" aria-label="Ajustar largura do menu" tabindex="0" title="Arraste para ajustar a largura · duplo clique volta ao padrão"></div>
   </aside>
   <div class="scrim" id="scrim"></div>
@@ -1797,7 +1807,7 @@ td.calc,span.calc{color:var(--muted)!important;font-style:italic;font-weight:400
       <a class="btn" href="https://guisbraz.github.io/portifolio/" target="_blank" rel="noopener">Ver meu portfólio ↗</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
-    <p class="cf-sub">Versão 7</p>
+    <p class="cf-sub">Versão 8</p>
   </div>
 </section>
 
@@ -2090,6 +2100,113 @@ td.calc,span.calc{color:var(--muted)!important;font-style:italic;font-weight:400
   <p class="note" style="margin-top:14px">Baseado na planilha "Tronco de cone" (Fabiano, 02/09/04). Para traçar: risque o arco RM e o arco Rm com o mesmo centro, marque a corda maior e ligue as pontas ao centro. Se o ângulo passar de 180° ou o blank não couber na chapa, divida em partes. Para chapas grossas use os diâmetros médios. Se você tem as medidas externas ou internas, o guia converte.</p>
 </section>
 
+<!-- ============================================================ QUADRADO PARA REDONDO -->
+<section class="view" id="v-qrr" hidden>
+  <div class="c-bench">
+    <div class="c-panel">
+      <h3>Quadrado para redondo</h3>
+      <div class="c-profile">
+        <div class="c-drawing" id="qrDraw" aria-hidden="true"></div>
+        <div>
+          <div class="c-fields">
+            <label class="c-f"><span><span class="c-k">A</span>Lado A</span><div class="c-inp"><input id="qrA" type="text" inputmode="decimal" value="800"><span>mm</span></div></label><label class="c-f"><span><span class="c-k">B</span>Lado B</span><div class="c-inp"><input id="qrB" type="text" inputmode="decimal" value="800"><span>mm</span></div></label><label class="c-f"><span><span class="c-k">Ø</span>Ø redondo</span><div class="c-inp"><input id="qrD" type="text" inputmode="decimal" value="500"><span>mm</span></div></label><label class="c-f"><span><span class="c-k">h</span>Altura</span><div class="c-inp"><input id="qrH" type="text" inputmode="decimal" value="600"><span>mm</span></div></label>
+          </div>
+          <p class="c-msg" id="qrMsg" hidden></p>
+        </div>
+      </div>
+      <div class="c-row2 cld-row">
+        <label class="c-f"><span><span class="c-k">e</span>Espessura</span><div class="c-inp"><input id="qrE" type="text" inputmode="decimal" value="6,35"><span>mm</span></div></label>
+        <label class="c-f c-mat">As medidas são<select class="c-sel" id="qrRef"><option value="m">Médias (linha neutra)</option><option value="e">Externas</option><option value="i">Internas</option></select></label>
+        <label class="c-f">Dividir em<select class="c-sel" id="qrN"><option value="1">1 parte</option><option value="2">2 partes</option><option value="4">4 partes</option></select></label>
+        <label class="c-f">Divisões do círculo<select class="c-sel" id="qrDiv"><option value="12">12</option><option value="16" selected>16</option><option value="24">24</option><option value="32">32</option></select></label>
+        <label class="c-f"><span>Desvio do centro x</span><div class="c-inp"><input id="qrEx" type="text" inputmode="decimal" value="0"><span>mm</span></div></label><label class="c-f"><span>Desvio do centro y</span><div class="c-inp"><input id="qrEy" type="text" inputmode="decimal" value="0"><span>mm</span></div></label><label class="c-f"><span>Densidade</span><div class="c-inp"><input id="qrRho" type="text" inputmode="decimal" value="7,85"><span>g/cm³</span></div></label>
+        <label class="c-f" id="qrPartF" hidden>Desenhar<select class="c-sel" id="qrPart"><option value="1">Parte 1</option></select></label>
+      </div>
+    </div>
+    <div class="c-panel c-result">
+      <h3>Planificação</h3>
+      <div class="c-big"><div><small>Costura (meio do lado → círculo)</small><b id="qrBig1">–</b><i>mm</i></div><div><small>Maior linha de traçagem</small><b id="qrBig2">–</b><i>mm</i></div></div>
+      <div class="c-big cn-kg"><div><small id="qrKgPL">Peso da peça</small><b id="qrKgP">–</b><i>kg</i></div><div><small id="qrKgBL">Peso do blank</small><b id="qrKgB">–</b><i>kg</i></div></div>
+      <div class="c-sub" id="qrSub"></div>
+    </div>
+  </div>
+  <div class="section-title" style="margin-top:28px">Linhas de traçagem em verdadeira grandeza</div>
+  <p class="note" style="margin:0 0 10px">Cada canto do quadrado liga a um quarto dos pontos do círculo (colunas 0 a N/4). Meça do canto até a marca no arco desenvolvido.</p>
+  <div class="scroll-table"><table class="cat-t" id="qrTab"></table></div>
+  <div class="section-title" style="margin-top:28px">Desenho da planificação <span id="qrSvgL"></span></div>
+  <div class="cn-draw"><div id="qrSvg"></div></div>
+  <p class="note" style="margin-top:14px">Método da triangulação: a peça é dividida em triângulos planos (os 4 lados) e em leques de triângulos nos cantos. As linhas tracejadas azuis são as linhas de dobra/calandragem. A costura fica no meio de um lado. Use as medidas médias para chapas grossas — o guia converte se você informar externas ou internas.</p>
+</section>
+
+<!-- ============================================================ CURVA DE GOMOS -->
+<section class="view" id="v-gomos" hidden>
+  <div class="c-bench">
+    <div class="c-panel">
+      <h3>Curva de gomos</h3>
+      <div class="c-profile">
+        <div class="c-drawing" id="gmDraw" aria-hidden="true"></div>
+        <div>
+          <div class="c-fields">
+            <label class="c-f"><span><span class="c-k">Ø</span>Ø do tubo</span><div class="c-inp"><input id="gmD" type="text" inputmode="decimal" value="406,4"><span>mm</span></div></label><label class="c-f"><span><span class="c-k">R</span>Raio da curva</span><div class="c-inp"><input id="gmR" type="text" inputmode="decimal" value="610"><span>mm</span></div></label><label class="c-f"><span><span class="c-k">α</span>Ângulo total</span><div class="c-inp"><input id="gmAng" type="text" inputmode="decimal" value="90"><span>°</span></div></label><label class="c-f"><span><span class="c-k">n</span>Nº de peças</span><div class="c-inp"><input id="gmN" type="text" inputmode="decimal" value="5"><span>pç</span></div></label>
+          </div>
+          <p class="c-msg" id="gmMsg" hidden></p>
+        </div>
+      </div>
+      <div class="c-row2 cld-row">
+        <label class="c-f"><span><span class="c-k">e</span>Espessura</span><div class="c-inp"><input id="gmE" type="text" inputmode="decimal" value="6,35"><span>mm</span></div></label>
+        <label class="c-f c-mat">O Ø é<select class="c-sel" id="gmRef"><option value="m">Médias (linha neutra)</option><option value="e">Externas</option><option value="i">Internas</option></select></label>
+        <label class="c-f">Divisões do perímetro<select class="c-sel" id="gmDiv"><option value="12">12</option><option value="16" selected>16</option><option value="24">24</option><option value="32">32</option></select></label>
+        <label class="c-f"><span>Reto nas pontas</span><div class="c-inp"><input id="gmReto" type="text" inputmode="decimal" value="0"><span>mm</span></div></label><label class="c-f"><span>Densidade</span><div class="c-inp"><input id="gmRho" type="text" inputmode="decimal" value="7,85"><span>g/cm³</span></div></label>
+      </div>
+    </div>
+    <div class="c-panel c-result">
+      <h3>Planificação</h3>
+      <div class="c-big"><div><small>Ângulo de corte de cada face</small><b id="gmBig1">–</b><i>°</i></div><div><small>Gomo inteiro na costa</small><b id="gmBig2">–</b><i>mm</i></div></div>
+      <div class="c-big cn-kg"><div><small id="gmKgPL">Peso da curva</small><b id="gmKgP">–</b><i>kg</i></div><div><small id="gmKgBL">Peso dos blanks</small><b id="gmKgB">–</b><i>kg</i></div></div>
+      <div class="c-sub" id="gmSub"></div>
+    </div>
+  </div>
+  <div class="section-title" style="margin-top:28px">Ordenadas para traçar o gomo</div>
+  <p class="note" style="margin:0 0 10px">Divida o perímetro (π × Dm) em partes iguais e marque a altura de cada divisão a partir da base reta (meio gomo) ou a partir da linha de centro, para cima e para baixo (gomo inteiro). Divisão 0 = costa da curva (extradorso).</p>
+  <div class="scroll-table"><table class="cat-t" id="gmTab"></table></div>
+  <div class="section-title" style="margin-top:28px">Gabarito do gomo inteiro</div>
+  <div class="cn-draw"><div id="gmSvg"></div></div>
+  <p class="note" style="margin-top:14px">Nº de peças conta os dois meios gomos das pontas: com n peças a curva tem n − 2 gomos inteiros, 2 meios gomos e n − 1 soldas. Cada face corta a ½ do ângulo do gomo. Corte os gomos alternando a posição no tubo/chapa (costa com barriga) para quase não ter perda.</p>
+</section>
+
+<!-- ============================================================ DOBRA -->
+<section class="view" id="v-dobra" hidden>
+  <div class="c-bench">
+    <div class="c-panel">
+      <h3>Dobra de chapa</h3>
+      <div class="cld-row" style="border-top:0;padding-top:0">
+        <label class="c-f"><span><span class="c-k">e</span>Espessura</span><div class="c-inp"><input id="dbE" type="text" inputmode="decimal" value="6,35"><span>mm</span></div></label><label class="c-f"><span><span class="c-k">r</span>Raio interno</span><div class="c-inp"><input id="dbR" type="text" inputmode="decimal" value="6,35"><span>mm</span></div></label><label class="c-f"><span><span class="c-k">L</span>Comprimento da dobra</span><div class="c-inp"><input id="dbL" type="text" inputmode="decimal" value="1000"><span>mm</span></div></label>
+        <label class="c-f c-mat">As abas são cotadas pela face<select class="c-sel" id="dbRef"><option value="m">Médias (linha neutra)</option><option value="e">Externas</option><option value="i">Internas</option></select></label>
+      </div>
+      <div class="db-segs" id="dbSegs"></div>
+      <button class="btn ghost" type="button" id="dbAdd" style="margin-top:8px">+ Aba</button>
+      <p class="c-msg" id="dbMsg" hidden></p>
+      <div class="c-row2 cld-row">
+        <label class="c-f c-mat">Material<select class="c-sel" id="dbMat"></select></label>
+        <label class="c-f"><span>Resistência Rm</span><div class="c-inp"><input id="dbRm" type="text" inputmode="decimal" value="450"><span>MPa</span></div></label><label class="c-f"><span>Densidade</span><div class="c-inp"><input id="dbRho" type="text" inputmode="decimal" value="7,85"><span>g/cm³</span></div></label>
+        <label class="c-f">Fator K<div class="c-inp"><input id="dbK" type="text" inputmode="decimal" value="" placeholder="auto"><span>K</span></div></label>
+        <label class="c-f">Abertura do V<div class="c-inp"><input id="dbV" type="text" inputmode="decimal" value="" placeholder="auto"><span>mm</span></div></label>
+      </div>
+    </div>
+    <div class="c-panel c-result">
+      <h3>Planificação</h3>
+      <div class="c-big"><div><small>Desenvolvido</small><b id="dbBig1">–</b><i>mm</i></div><div><small>Força na dobradeira</small><b id="dbBig2">–</b><i>tf</i></div></div>
+      <div class="c-big cn-kg"><div><small id="dbKgPL">Peso da peça</small><b id="dbKgP">–</b><i>kg</i></div><div><small id="dbKgBL">Força por metro</small><b id="dbKgB">–</b><i>tf/m</i></div></div>
+      <div class="c-sub" id="dbSub"></div>
+    </div>
+  </div>
+  <div class="section-title" style="margin-top:28px">Linhas de dobra no desenvolvimento</div>
+  <div class="scroll-table"><table class="cat-t" id="dbTab"></table></div>
+  <div class="section-title" style="margin-top:28px">Desenho</div>
+  <div id="dbSvg"></div>
+  <p class="note" style="margin-top:14px">Ângulo de dobra = quanto a chapa gira (90° = esquadro; 0° = reta). Desenvolvido = soma das abas − deduções; BA = (π/180) × ângulo × (r + K × e). Fator K pela DIN 6935 quando o campo fica vazio. Força em V: F = 1,33 × Rm × e² × L / V (estimativa; confira com a tabela da sua dobradeira e do ferramental).</p>
+</section>
+
 <!-- ============================================================ FURAÇÃO -->
 <section class="view" id="v-furo" hidden>
   <div class="tol-in" style="max-width:900px">
@@ -2224,6 +2341,9 @@ const ICON={
   "mat-sobremetal":'<circle cx="12" cy="12" r="9" stroke-dasharray="3 2.5"/><circle cx="12" cy="12" r="5.5"/>',
   inicio:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
   cone:'<path d="M7 4h10l4 16H3L7 4z"/><path d="M5 12h14"/>',
+  qrr:'<rect x="3" y="13" width="18" height="8" rx="1"/><ellipse cx="12" cy="5.5" rx="5" ry="2.5"/><path d="M3 13l4-7.5M21 13l-4-7.5"/>',
+  gomos:'<path d="M4 20V12l3-5 5-3h8"/><path d="M9 20v-6l2-3 3-2h6"/><path d="M4 12h5M7 7l4 4M12 4l2 5"/>',
+  dobra:'<path d="M3 18h7l8-8"/><path d="M3 14h5l7-7"/><path d="M18 10l3-3"/>',
   furo:'<path d="M12 2v11"/><path d="M9 5l3 2 3-2M9 9l3 2 3-2"/><path d="M8 13h8l-4 5-4-5z"/><path d="M4 21h16"/>',
   gdt:'<path d="M3 6h18v12H3z"/><path d="M9 6v12M15 6v12"/><circle cx="6" cy="12" r="1.8"/><path d="M11 12h2"/>',
   expandido:'<path d="M2 8l4-4 4 4-4 4zM10 8l4-4 4 4-4 4zM6 16l4-4 4 4-4 4zM14 16l4-4 4 4-4 4z"/>',
@@ -2237,9 +2357,13 @@ const VIEWS=[
   {g:"Cálculo"},
     {id:"calc",label:"Calculadora de Peso",h:{l:"Cálculo • Matéria-prima",t:"Calculadora de <span>Peso</span>",d:"Peso e área de pintura de chapas, barras, tubos, sextavados, cantoneiras, vigas soldadas, perfis U dobrados e perfis de catálogo. Cotas em mm, densidade em g/cm³."}},
     {id:"tinta",label:"Consumo de Tinta",run:()=>tinta(),h:{l:"Cálculo • Pintura",t:"Consumo de <span>Tinta</span>",d:"Litros e embalagens por esquema de pintura, a partir da área, dos sólidos por volume, da espessura seca e do método de aplicação."}},
-    {id:"cone",label:"Tronco de Cone",run:()=>cone(),h:{l:"Cálculo • Caldeiraria",t:"Planificação de <span>Tronco de Cone</span>",d:"Raios, ângulo, cordas e blank de chapa para traçar um tronco de cone (redução concêntrica), inteiro ou dividido em partes."}},
     {id:"furo",label:"Furação",run:()=>furacao(),h:{l:"Cálculo • Usinagem",t:"Parâmetros de <span>Furação</span>",d:"Rotação, avanço e tempo de furação com broca HSS por material e diâmetro."}},
     {id:"conv",hidden:true,label:"Conversão de Unidades",h:{l:"Cálculo • Unidades",t:"Conversão de <span>Unidades</span>",d:"Força, pressão, torque, comprimento, massa, temperatura e mais. Digite um valor e veja em todas as unidades da grandeza."}},
+  {g:"Caldeiraria"},
+    {id:"cone",label:"Tronco de Cone",run:()=>cone(),h:{l:"Caldeiraria • Planificação",t:"Planificação de <span>Tronco de Cone</span>",d:"Raios, ângulo, cordas e blank de chapa para traçar um tronco de cone (redução concêntrica), inteiro ou dividido em partes."}},
+    {id:"qrr",label:"Quadrado para Redondo",run:()=>qrr(),h:{l:"Caldeiraria • Planificação",t:"Quadrado para <span>Redondo</span>",d:"Transição de seção quadrada ou retangular para redonda por triangulação: linhas de traçagem, desenvolvimento com cotas, peso da peça e do blank."}},
+    {id:"gomos",label:"Curva de Gomos",run:()=>gomos(),h:{l:"Caldeiraria • Planificação",t:"Curva de <span>Gomos</span>",d:"Curva segmentada de chapa ou tubo: ângulo de corte, ordenadas do gabarito, comprimentos na costa e na barriga, peso da curva e dos blanks."}},
+    {id:"dobra",label:"Dobra de Chapas",run:()=>dobra(),h:{l:"Caldeiraria • Conformação",t:"Dobra de <span>Chapas</span>",d:"Desenvolvimento de peças dobradas com fator K, linhas de dobra, peso e força na dobradeira com matriz em V."}},
   {g:"Tabelas de MP"},
     {id:"mp-chapas",tb:"chapas",pg:[["Aço carbono",{tb:1}],["Aço inox",{cat:"chapa_inox"}]],label:"Chapas",h:{l:"Tabelas de MP • Chapas",t:"Tabela de <span>Chapas</span>",d:"Chapas de aço carbono por espessura (CSN e Usiminas) e chapas de aço inox com peso por chapa nos formatos padrão."}},
     {id:"mp-perfis",tb:"perfis",label:"Perfis",h:{l:"Tabelas de MP • Perfis",t:"Tabela de <span>Perfis</span>",d:"Perfis W e HP, I, U laminado, U simples e U enrijecido dobrados com propriedades, cantoneira L e cantoneira inox."}},
@@ -2285,7 +2409,7 @@ const VIEWS=[
 const VIEW_ALIAS={tabelas:"mp-perfis",tol:"tol2768"};
 const slug=t=>"g-"+t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const GROUPS=[];VIEWS.forEach(v=>{if(v.g)GROUPS.push({id:slug(v.g),g:v.g,items:[]});else{GROUPS[GROUPS.length-1].items.push(v);v.grp=GROUPS[GROUPS.length-1].id}});
-const GICON={"g-inicio":"inicio","g-calculo":"calc","g-tabelas-de-mp":"mp-chapas","g-solda":"processos","g-ttat":"ttat","g-usinagem":"iso286","g-elementos-de-maquina":"rol","g-materiais":"mat-equiv","g-normas":"normas","g-configuracoes":"config"};
+const GICON={"g-inicio":"inicio","g-calculo":"calc","g-caldeiraria":"cone","g-tabelas-de-mp":"mp-chapas","g-solda":"processos","g-ttat":"ttat","g-usinagem":"iso286","g-elementos-de-maquina":"rol","g-materiais":"mat-equiv","g-normas":"normas","g-configuracoes":"config"};
 const isView=k=>VIEWS.some(v=>v.id===k)||!!VIEW_ALIAS[k]||GROUPS.some(G=>G.id===k);
 function shortDesc(t){t=String(t).split(/(?<=\.)\s/)[0];return t.length>110?t.slice(0,107).replace(/\s\S*$/,"")+"…":t}
 let current="inicio";
@@ -4287,6 +4411,230 @@ function coneDev(RM,Rm,tp,W,B,cM){
     <path d="${d}" fill="rgba(36,83,199,.10)" stroke="var(--accent)" stroke-width="1.8"/>
     ${dims}</svg>`;
 }
+
+/* ======================= CALDEIRARIA */
+/* ======================= CALDEIRARIA: QUADRADO P/ REDONDO, CURVA DE GOMOS, DOBRA ======================= */
+/* desenho técnico com cotas no estilo CAD (mundo em mm, y para cima) */
+function cadFrame(minx,maxx,miny,maxy,o){
+  o=Object.assign({W:760,L:110,R:30,T:24,B:96,Hmax:330},o||{});
+  const s=Math.min((o.W-o.L-o.R)/Math.max(maxx-minx,1e-6),o.Hmax/Math.max(maxy-miny,1e-6));
+  const H=(maxy-miny)*s+o.T+o.B,ox=o.L+((o.W-o.L-o.R)-(maxx-minx)*s)/2;
+  const X=x=>ox+(x-minx)*s,Y=y=>o.T+(maxy-y)*s,DC="var(--dim)",f0=v=>nf(Math.round(v),0);
+  const arr=(x,y,ang)=>{const l=9,w=3.2,c=Math.cos(ang),sn=Math.sin(ang);return `<polygon points="${x},${y} ${x-l*c+w*sn},${y-l*sn-w*c} ${x-l*c-w*sn},${y-l*sn+w*c}" fill="${DC}"/>`};
+  const ln=(x1,y1,x2,y2,w)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${DC}" stroke-width="${w||1}"/>`;
+  // cota horizontal entre xa e xb (px) na altura y (px), chamadas a partir de yFrom
+  const dimH=(xa,xb,y,yFrom,txt)=>{if(Math.abs(xb-xa)<2)return "";const o2=[];if(yFrom!=null){const d=y>yFrom?1:-1;o2.push(ln(xa,yFrom+3*d,xa,y+7*d),ln(xb,yFrom+3*d,xb,y+7*d))}
+    o2.push(ln(xa,y,xb,y,1.1),arr(Math.min(xa,xb),y,Math.PI),arr(Math.max(xa,xb),y,0));const fits=Math.abs(xb-xa)>txt.length*8+14;
+    o2.push(`<text x="${fits?(xa+xb)/2:Math.max(xa,xb)+6}" y="${y-5}" text-anchor="${fits?"middle":"start"}" class="cn-dt">${txt}</text>`);return o2.join("")};
+  const dimV=(ya,yb,x,xFrom,txt)=>{if(Math.abs(yb-ya)<2)return "";const o2=[];if(xFrom!=null){const d=x>xFrom?1:-1;o2.push(ln(xFrom+3*d,ya,x+7*d,ya),ln(xFrom+3*d,yb,x+7*d,yb))}
+    o2.push(ln(x,ya,x,yb,1.1),arr(x,Math.min(ya,yb),-Math.PI/2),arr(x,Math.max(ya,yb),Math.PI/2));const xt=x-6;
+    o2.push(`<text x="${xt}" y="${(ya+yb)/2}" text-anchor="middle" class="cn-dt" transform="rotate(-90 ${xt} ${(ya+yb)/2})">${txt}</text>`);return o2.join("")};
+  // cota alinhada entre dois pontos (px), deslocada "off" px para a esquerda do sentido a→b
+  const dimA=(x1,y1,x2,y2,off,txt)=>{const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<4)return "";const nx=-dy/L,ny=dx/L,a1=[x1+nx*off,y1+ny*off],a2=[x2+nx*off,y2+ny*off],ang=Math.atan2(dy,dx);
+    let deg=ang*180/Math.PI;if(deg>90)deg-=180;if(deg<-90)deg+=180;const mx=(a1[0]+a2[0])/2+nx*5,my=(a1[1]+a2[1])/2+ny*5;
+    return ln(x1+nx*3*Math.sign(off),y1+ny*3*Math.sign(off),a1[0]+nx*6*Math.sign(off),a1[1]+ny*6*Math.sign(off))+ln(x2+nx*3*Math.sign(off),y2+ny*3*Math.sign(off),a2[0]+nx*6*Math.sign(off),a2[1]+ny*6*Math.sign(off))+
+      ln(a1[0],a1[1],a2[0],a2[1],1.1)+arr(a1[0],a1[1],ang+Math.PI)+arr(a2[0],a2[1],ang)+
+      `<text x="${mx}" y="${my}" text-anchor="middle" dominant-baseline="middle" class="cn-dt" transform="rotate(${deg.toFixed(1)} ${mx} ${my})">${txt}</text>`};
+  return {s,X,Y,H,W:o.W,dimH,dimV,dimA,f0,ln}
+}
+const cadPath=(pts,X,Y,close)=>"M"+pts.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" L")+(close?" Z":"");
+// retângulo envolvente de menor área (gira de 0 a 179°) → {ang,w,h,pts}
+function minRect(pts){let best=null;
+  for(let d=0;d<180;d+=0.5){const a=d*Math.PI/180,c=Math.cos(a),s=Math.sin(a);let x0=1e18,x1=-1e18,y0=1e18,y1=-1e18;
+    pts.forEach(([x,y])=>{const u=x*c-y*s,v=x*s+y*c;if(u<x0)x0=u;if(u>x1)x1=u;if(v<y0)y0=v;if(v>y1)y1=v});
+    const A=(x1-x0)*(y1-y0);if(!best||A<best.A-1e-9)best={A,a,w:x1-x0,h:y1-y0}}
+  const c=Math.cos(best.a),s=Math.sin(best.a);let r=pts.map(([x,y])=>[x*c-y*s,x*s+y*c]);
+  if(best.h>best.w){r=r.map(([x,y])=>[y,-x]);const t=best.w;best.w=best.h;best.h=t}
+  const mx=Math.min(...r.map(p=>p[0])),my=Math.min(...r.map(p=>p[1]));best.pts=r.map(([x,y])=>[x-mx,y-my]);return best}
+const refAdj=(v,e,ref)=>ref==="e"?v-e:ref==="i"?v+e:v;
+const kv=(rows)=>rows.filter(Boolean).map(([k,v])=>`<span>${k}</span><em>${v}</em>`).join("");
+function cldFail(p,m){$(p+"Msg").hidden=false;$(p+"Msg").textContent=m;["KgP","KgB","Big1","Big2"].forEach(k=>{const el=$(p+k);if(el)el.textContent="–"});$(p+"Sub").innerHTML="";$(p+"Svg").innerHTML="";const t=$(p+"Tab");if(t)t.innerHTML=""}
+
+/* ---------- QUADRADO PARA REDONDO ---------- */
+function qrr(){
+  const ids=["qrA","qrB","qrD","qrH","qrE","qrRef","qrN","qrDiv","qrEx","qrEy","qrRho","qrPart"];store.set("gt_qrr",ids.map(id=>$(id).value));
+  let A=parseNum($("qrA").value),B=parseNum($("qrB").value),D=parseNum($("qrD").value);const h=parseNum($("qrH").value),e=parseNum($("qrE").value),ref=$("qrRef").value,
+    n=+$("qrN").value,N=+$("qrDiv").value,ex=parseNum($("qrEx").value)||0,ey=parseNum($("qrEy").value)||0,rho=parseNum($("qrRho").value);
+  if(!(A>0&&B>0&&D>0&&h>0&&e>0&&rho>0))return cldFail("qr","Preencha A, B, Ø, altura, espessura e densidade com valores maiores que zero.");
+  A=refAdj(A,e,ref);B=refAdj(B,e,ref);D=refAdj(D,e,ref);
+  if(A<=0||B<=0||D<=0)return cldFail("qr","Com essa espessura alguma medida média fica zero ou negativa.");
+  $("qrMsg").hidden=true;$("qrDraw").innerHTML=qrSide(A,B,D,ex,ey);
+  const R=D/2,q=N/4,P=i=>{const t=(i%N)*2*Math.PI/N;return [ex+R*Math.cos(t),ey+R*Math.sin(t),h]};
+  // lados: 0 (y=-B/2, costura no ponto 3q), 1 (x=+A/2, ponto 0), 2 (y=+B/2, ponto q), 3 (x=-A/2, ponto 2q)
+  const S=[[0,-B/2,0],[A/2,0,0],[0,B/2,0],[-A/2,0,0]],Sp=[3*q,0,q,2*q],Cn=[[A/2,-B/2,0],[A/2,B/2,0],[-A/2,B/2,0],[-A/2,-B/2,0]];
+  const len=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+  // linhas verdadeiras por canto: canto k atende os pontos de Sp[k] até Sp[k]+q
+  const lines=Cn.map((C,k)=>{const out=[];for(let j=0;j<=q;j++){const i=(Sp[k]+j)%N;out.push([i,len(C,P(i))])}return out});
+  const seams=S.map((s,k)=>len(s,P(Sp[k])));
+  // partes: lista de lados de início
+  const starts=n===1?[0]:n===2?[0,2]:[0,1,2,3],per=4/n;
+  const parts=starts.map(s0=>{const tris=[];const sc=k=>Cn[k%4];
+    tris.push([S[s0],sc(s0),P(Sp[s0])]);
+    for(let m=0;m<per;m++){const k=(s0+m)%4;for(let j=0;j<q;j++)tris.push([sc(k),P(Sp[k]+j),P(Sp[k]+j+1)]);
+      const nk=(k+1)%4;if(m<per-1)tris.push([sc(k),sc(nk),P(Sp[nk])]);else tris.push([sc(k),S[nk],P(Sp[nk])])}
+    if(per===4){const same=(u,v)=>Math.abs(u[0]-v[0])+Math.abs(u[1]-v[1])+Math.abs(u[2]-v[2])<1e-9,a=S[s0],b=P(Sp[s0]);
+      for(let t=tris.length-q-1;t<tris.length;t++)tris[t]=tris[t].map(v=>same(v,a)||same(v,b)?[...v,"fim"]:v)}
+    return tris});
+  // desenvolvimento: desdobra triângulo a triângulo
+  const unfold=tris=>{const key=p=>p.map(v=>typeof v==="number"?v.toFixed(4):v).join(","),pos=new Map(),seg=[];let area=0;
+    const [a0,b0,c0]=tris[0],lab=len(a0,b0),lac=len(a0,c0),lbc=len(b0,c0);
+    const put=(p,xy)=>pos.set(key(p),xy);put(a0,[0,0]);put(b0,[lab,0]);
+    const third=(pa,pb,la,lb,sideRef)=>{const [x1,y1]=pa,[x2,y2]=pb,d=Math.hypot(x2-x1,y2-y1),aa=(la*la-lb*lb+d*d)/(2*d),hh=Math.sqrt(Math.max(0,la*la-aa*aa)),
+      mx=x1+aa*(x2-x1)/d,my=y1+aa*(y2-y1)/d,c1=[mx-hh*(y2-y1)/d,my+hh*(x2-x1)/d],c2=[mx+hh*(y2-y1)/d,my-hh*(x2-x1)/d];
+      if(!sideRef)return c1;const sgn=p=>Math.sign((x2-x1)*(p[1]-y1)-(y2-y1)*(p[0]-x1));return sgn(c1)!==sgn(sideRef)?c1:c2};
+    put(c0,third(pos.get(key(a0)),pos.get(key(b0)),lac,lbc,null));
+    const tri2=[];let prev=tris[0];tri2.push([a0,b0,c0]);
+    for(let t=1;t<tris.length;t++){const T=tris[t],known=T.filter(p=>pos.has(key(p))),nw=T.find(p=>!pos.has(key(p)));
+      if(!nw||known.length<2){tri2.push(T);prev=T;continue}
+      const opp=prev.find(p=>!known.some(k=>key(k)===key(p)));
+      put(nw,third(pos.get(key(known[0])),pos.get(key(known[1])),len(known[0],nw),len(known[1],nw),opp?pos.get(key(opp)):null));tri2.push(T);prev=T}
+    tri2.forEach(([a,b,c])=>{const s=(len(a,b)+len(b,c)+len(a,c))/2;area+=Math.sqrt(Math.max(0,s*(s-len(a,b))*(s-len(b,c))*(s-len(a,c))))});
+    // contorno: base (pontos z=0 em ordem) + topo (z=h em ordem inversa)
+    const bot=[],top=[];tris.forEach(T=>T.forEach(p=>{const k=key(p),arr=p[2]===0?bot:top;if(!arr.includes(k))arr.push(k)}));
+    const outline=[...bot,...top.reverse()].map(k=>pos.get(k));
+    tris.forEach(T=>{for(let i=0;i<3;i++){const p1=T[i],p2=T[(i+1)%3];if(p1[2]!==p2[2])seg.push([pos.get(key(p1)),pos.get(key(p2))])}});
+    return {outline,seg,area,pos,key}};
+  const pi=Math.max(0,Math.min(n-1,(+$("qrPart").value||1)-1)),U=parts.map(unfold),Up=U[pi];
+  const all=U.map(u=>minRect(u.outline)),mr=all[pi];
+  const areaT=U.reduce((a,u)=>a+u.area,0),blankT=all.reduce((a,r)=>a+r.w*r.h,0);
+  const kgP=areaT*e*rho/1e6,kgB=blankT*e*rho/1e6;
+  $("qrPart").innerHTML=Array.from({length:n},(_,i)=>`<option value="${i+1}">Parte ${i+1} de ${n}</option>`).join("");$("qrPart").value=String(pi+1);$("qrPartF").hidden=n===1;
+  $("qrBig1").textContent=nf(seams[0],1);$("qrBig2").textContent=nf(Math.max(...lines.flat().map(l=>l[1])),1);
+  $("qrKgP").textContent=nf(kgP,1);$("qrKgB").textContent=nf(kgB,1);
+  $("qrKgBL").textContent=n>1?`Peso dos ${n} blanks`:"Peso do blank";$("qrKgPL").textContent=n>1?`Peso da peça (${n} partes)`:"Peso da peça";
+  $("qrSub").innerHTML=kv([["Medidas médias usadas",`${nf(A,1)} × ${nf(B,1)} · Ø ${nf(D,1)} mm`],["Divisões do círculo",`${N} (${q} por canto)`],
+    ["Perímetro da boca redonda",nf(Math.PI*D,1)+" mm"],["Perímetro da boca quadrada",nf(2*(A+B),1)+" mm"],
+    [`Blank${n>1?" (parte "+(pi+1)+")":""}`,`${nf(mr.w,0)} × ${nf(mr.h,0)} mm`],["Chapa (soma dos blanks)",`${nf(blankT/1e6,3)} m² · ${nf(kgB,1)} kg`],
+    ["Área desenvolvida",`${nf(areaT/1e6,3)} m²`],ex||ey?["Excentricidade",`x ${nf(ex,1)} · y ${nf(ey,1)} mm`]:null]);
+  // tabela de linhas verdadeiras
+  const nm=["Canto 1 (+x −y)","Canto 2 (+x +y)","Canto 3 (−x +y)","Canto 4 (−x −y)"];
+  $("qrTab").innerHTML=`<thead><tr><th>Linha</th>${Array.from({length:q+1},(_,j)=>`<th class="n">${j}</th>`).join("")}</tr></thead><tbody>`+
+    lines.map((L,k)=>`<tr><td>${nm[k]}</td>${L.map(([i,v])=>`<td class="n">${nf(v,1)}</td>`).join("")}</tr>`).join("")+
+    `<tr class="cat-g"><td>Costuras (meio do lado → círculo)</td>${seams.map((v,k)=>`<td class="n">${["L1","L2","L3","L4"][k]} ${nf(v,1)}</td>`).join("")}${"<td></td>".repeat(Math.max(0,q+1-4))}</tr></tbody>`;
+  // desenho da parte escolhida (girada no menor retângulo)
+  const c=Math.cos(mr.a),s=Math.sin(mr.a),rot0=p=>[p[0]*c-p[1]*s,p[0]*s+p[1]*c];let O=Up.outline.map(rot0),Sg=Up.seg.map(([a,b])=>[rot0(a),rot0(b)]);
+  const xs0=O.map(p=>p[0]),ys0=O.map(p=>p[1]);let rx=[Math.min(...xs0),Math.max(...xs0)],ry=[Math.min(...ys0),Math.max(...ys0)];
+  if(ry[1]-ry[0]>rx[1]-rx[0]){O=O.map(([x,y])=>[y,-x]);Sg=Sg.map(([a,b])=>[[a[1],-a[0]],[b[1],-b[0]]]);const xs=O.map(p=>p[0]),ys=O.map(p=>p[1]);rx=[Math.min(...xs),Math.max(...xs)];ry=[Math.min(...ys),Math.max(...ys)]}
+  const F=cadFrame(rx[0],rx[1],ry[0],ry[1]);
+  const fold=Sg.map(([a,b])=>`<line x1="${F.X(a[0]).toFixed(1)}" y1="${F.Y(a[1]).toFixed(1)}" x2="${F.X(b[0]).toFixed(1)}" y2="${F.Y(b[1]).toFixed(1)}" stroke="var(--accent)" stroke-width=".8" stroke-dasharray="5 4" opacity=".75"/>`).join("");
+  const bx0=F.X(rx[0]),bx1=F.X(rx[1]),by0=F.Y(ry[1]),by1=F.Y(ry[0]);
+  $("qrSvg").innerHTML=`<svg viewBox="0 0 ${F.W} ${F.H.toFixed(0)}" class="cn-svg" role="img" aria-label="Planificação do quadrado para redondo">
+    <rect x="${bx0}" y="${by0}" width="${bx1-bx0}" height="${by1-by0}" fill="none" stroke="var(--strong)" stroke-width="1.2" opacity=".55"/>
+    <path d="${cadPath(O,F.X,F.Y,true)}" fill="rgba(36,83,199,.10)" stroke="var(--accent)" stroke-width="1.8"/>${fold}
+    ${F.dimH(bx0,bx1,by1+44,by1,F.f0(rx[1]-rx[0]))}${F.dimV(by0,by1,bx0-44,bx0,F.f0(ry[1]-ry[0]))}</svg>`;
+  $("qrSvgL").textContent=n>1?`(parte ${pi+1} de ${n})`:"(peça inteira)";
+}
+function qrSide(A,B,D,ex,ey){const k=Math.max(A,B,D),sx=110/k,cx=90,cy=86;
+  return `<svg viewBox="0 0 180 170"><rect x="${cx-A*sx/2}" y="${cy-B*sx/2}" width="${A*sx}" height="${B*sx}" ${SEC}/>
+    <circle cx="${cx+ex*sx}" cy="${cy-ey*sx}" r="${D*sx/2}" fill="none" stroke="var(--accent)" stroke-width="2"/>
+    ${[[1,-1],[1,1],[-1,1],[-1,-1]].map(([a,b])=>`<line x1="${cx+a*A*sx/2}" y1="${cy-b*B*sx/2}" x2="${cx+ex*sx+a*D*sx/2*Math.SQRT1_2}" y2="${cy-ey*sx-b*D*sx/2*Math.SQRT1_2}" stroke="var(--strong)" stroke-width="1" stroke-dasharray="3 3"/>`).join("")}
+    ${dimH(cx-A*sx/2,cx+A*sx/2,cy+B*sx/2+16,"A")}${dimV(cx+A*sx/2+14,cy-B*sx/2,cy+B*sx/2,"B")}<text x="${cx+ex*sx}" y="${cy-ey*sx+4}" text-anchor="middle" style="font:700 11px var(--f-mono);fill:var(--accent)">Ø</text></svg>`}
+
+/* ---------- CURVA DE GOMOS ---------- */
+function gomos(){
+  const ids=["gmD","gmR","gmAng","gmN","gmE","gmRef","gmDiv","gmReto","gmRho"];store.set("gt_gm",ids.map(id=>$(id).value));
+  let D=parseNum($("gmD").value);const Rc=parseNum($("gmR").value),al=parseNum($("gmAng").value),N=Math.round(parseNum($("gmN").value)),e=parseNum($("gmE").value),ref=$("gmRef").value,
+    dv=+$("gmDiv").value,reto=parseNum($("gmReto").value)||0,rho=parseNum($("gmRho").value);
+  if(!(D>0&&Rc>0&&al>0&&al<=180&&N>=2&&e>0&&rho>0))return cldFail("gm","Preencha Ø, raio, ângulo (até 180°), nº de peças (2 ou mais), espessura e densidade.");
+  D=refAdj(D,e,ref);if(D<=0)return cldFail("gm","Com essa espessura o Ø médio fica zero ou negativo.");
+  if(Rc<D/2)return cldFail("gm","O raio da curva precisa ser maior que o raio do tubo (R ≥ Ø/2).");
+  $("gmMsg").hidden=true;
+  const beta=al/(N-1),t=Math.tan(beta/2*Math.PI/180),r=D/2,Lc=Rc*t,Le=(Rc+r)*t,Li=(Rc-r)*t,Pm=Math.PI*D;
+  $("gmDraw").innerHTML=gmSide(Rc,D,al,N);
+  const areaT=Pm*(2*Lc*(N-1)+2*reto),blankT=Pm*(2*Le*(N-2)+2*(Le+reto));
+  const kgP=areaT*e*rho/1e6,kgB=blankT*e*rho/1e6;
+  $("gmBig1").textContent=nf(beta/2,2);$("gmBig2").textContent=nf(2*Le,1);
+  $("gmKgP").textContent=nf(kgP,1);$("gmKgB").textContent=nf(kgB,1);
+  $("gmSub").innerHTML=kv([["Ângulo de cada gomo inteiro",nf(beta,2)+"°"],["Gomos inteiros + meios gomos",`${N-2} + 2`],["Perímetro desenvolvido (π × Dm)",nf(Pm,1)+" mm"],
+    ["Gomo inteiro: costa / eixo / barriga",`${nf(2*Le,1)} / ${nf(2*Lc,1)} / ${nf(2*Li,1)} mm`],["Meio gomo: costa / eixo / barriga",`${nf(Le+reto,1)} / ${nf(Lc+reto,1)} / ${nf(Li+reto,1)} mm`],
+    ["Blank do gomo inteiro",`${nf(Pm,0)} × ${nf(2*Le,0)} mm`],["Blank do meio gomo",`${nf(Pm,0)} × ${nf(Le+reto,0)} mm`],["Chapa (soma dos blanks)",`${nf(blankT/1e6,3)} m² · ${nf(kgB,1)} kg`],
+    ["Diâmetro médio usado",nf(D,1)+" mm"]]);
+  // ordenadas: a partir da linha de centro do gomo (meio gomo = ordenada; inteiro = 2×)
+  const rows=[];for(let k=0;k<=dv;k++){const ph=k*360/dv,y=Lc+r*Math.cos(ph*Math.PI/180)*t;rows.push([k,ph,k*Pm/dv,y+reto,2*(y-Lc)+2*Lc])}
+  $("gmTab").innerHTML=`<thead><tr><th class="n">Divisão</th><th class="n">Ângulo</th><th class="n">Posição no perímetro (mm)</th><th class="n">Meio gomo (mm)</th><th class="n">Gomo inteiro (mm)</th></tr></thead><tbody>`+
+    rows.map(([k,ph,x,y1,y2])=>`<tr><td class="n">${k}</td><td class="n">${nf(ph,1)}°</td><td class="n">${nf(x,1)}</td><td class="n s">${nf(y1,1)}</td><td class="n s">${nf(y2,1)}</td></tr>`).join("")+"</tbody>";
+  // gabarito do gomo inteiro: base reta? não — gomo inteiro é simétrico: curva superior e inferior
+  const M=96,top=[],bot=[];for(let i=0;i<=M;i++){const ph=i/M*2*Math.PI,x=i/M*Pm,y=r*Math.cos(ph)*t;top.push([x,Lc+y]);bot.push([x,-Lc-y])}
+  const out=[...top,...bot.reverse()],F=cadFrame(0,Pm,-Le,Le,{L:120,Hmax:300});
+  const ords=rows.map(([k,ph,x])=>{const y=Lc+r*Math.cos(ph*Math.PI/180)*t;return `<line x1="${F.X(x).toFixed(1)}" y1="${F.Y(y).toFixed(1)}" x2="${F.X(x).toFixed(1)}" y2="${F.Y(-y).toFixed(1)}" stroke="var(--accent)" stroke-width=".7" stroke-dasharray="4 4" opacity=".7"/>`+
+    `<text x="${F.X(x).toFixed(1)}" y="${(F.Y(-Le)+14).toFixed(1)}" text-anchor="middle" style="font:500 10px var(--f-mono);fill:var(--muted)">${k}</text>`}).join("");
+  const bx0=F.X(0),bx1=F.X(Pm),by0=F.Y(Le),by1=F.Y(-Le);
+  $("gmSvg").innerHTML=`<svg viewBox="0 0 ${F.W} ${F.H.toFixed(0)}" class="cn-svg" role="img" aria-label="Gabarito do gomo inteiro">
+    <rect x="${bx0}" y="${by0}" width="${bx1-bx0}" height="${by1-by0}" fill="none" stroke="var(--strong)" stroke-width="1.2" opacity=".55"/>
+    <line x1="${bx0}" y1="${F.Y(0)}" x2="${bx1}" y2="${F.Y(0)}" stroke="var(--muted)" stroke-width=".8" stroke-dasharray="14 4 3 4"/>
+    <path d="${cadPath(out,F.X,F.Y,true)}" fill="rgba(36,83,199,.10)" stroke="var(--accent)" stroke-width="1.8"/>${ords}
+    ${F.dimH(bx0,bx1,by1+50,by1,F.f0(Pm))}${F.dimV(by0,by1,bx0-40,bx0,F.f0(2*Le))}${F.dimV(F.Y(Li),F.Y(-Li),bx0-80,bx0,F.f0(2*Li))}</svg>`;
+}
+function gmSide(Rc,D,al,N){ // esboço da curva montada
+  const r=D/2,beta=al/(N-1)*Math.PI/180,cuts=[0];for(let i=0;i<N-1;i++)cuts.push(Math.min(al*Math.PI/180,beta/2+i*beta));cuts.push(al*Math.PI/180);
+  const ext=Rc+r,k=140/(ext*1.05),ox=22,oy=150,P=(rr,a)=>[ox+rr*k*Math.sin(a)*1,oy-(Rc-rr*Math.cos(a))*k*0+(-rr*k*(1-Math.cos(a)))*0];
+  let s="";const cy=162-ext*k,pt=(rr,a)=>[ox+rr*k*Math.sin(a),cy+rr*k*Math.cos(a)];
+  const segs=[];for(let i=0;i<cuts.length-1;i++){const a0=cuts[i],a1=cuts[i+1],am=(a0+a1)/2,c0=Math.cos(am),f=1/Math.cos((a1-a0)/2);
+    const poly=[[ext,a0],[ext,a1],[Rc-r,a1],[Rc-r,a0]].map(([rr,a])=>{const rad=rr;return pt(rad,a)});segs.push(poly)}
+  s=segs.map((p,i)=>`<polygon points="${p.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" ")}" fill="${i%2?"var(--section)":"rgba(36,83,199,.12)"}" stroke="var(--strong)" stroke-width="1.4"/>`).join("");
+  return `<svg viewBox="0 0 180 170">${s}<text x="150" y="160" text-anchor="end" style="font:700 11px var(--f-mono);fill:var(--accent)">${N} peças</text></svg>`}
+
+/* ---------- DOBRA DE CHAPAS ---------- */
+const DB_MAT=[["Aço carbono ASTM A36",450,7.85],["Aço SAE 1020",420,7.85],["Aço ASTM A572 Gr 50",450,7.85],["Aço inox 304",600,7.93],["Alumínio 5052",215,2.68],["Personalizado",0,0]];
+let dbSeg=store.get("gt_dbseg")||[[50,90],[100,90],[50,0]];
+function dbK(r,e){const q=r/e;if(q>=5)return .5;return Math.max(.25,Math.min(.5,(.65+.5*Math.log10(q))/2))}
+function dobra(){
+  const ids=["dbE","dbR","dbL","dbRef","dbMat","dbRm","dbRho","dbV"];store.set("gt_db",ids.map(id=>$(id).value));store.set("gt_dbseg",dbSeg);
+  const e=parseNum($("dbE").value),ri=parseNum($("dbR").value),Lb=parseNum($("dbL").value),ref=$("dbRef").value,Rm=parseNum($("dbRm").value),rho=parseNum($("dbRho").value);
+  const Kin=parseNum($("dbK").value),K=Kin>0&&Kin<=.5?Kin:dbK(ri,e);
+  $("dbK").placeholder=nf(dbK(ri,e),3);
+  if(!(e>0&&ri>=0&&Lb>0&&rho>0)||dbSeg.length<2)return cldFail("db","Preencha espessura, raio interno, comprimento da dobra e densidade, e pelo menos duas abas.");
+  $("dbMsg").hidden=true;
+  // segmentos: [aba, ângulo da dobra seguinte]
+  const S=dbSeg.map(([a,g])=>[Math.max(0,+a||0),Math.max(0,Math.min(179,+g||0))]),bends=S.slice(0,-1).map(s=>s[1]);
+  let flat=S.reduce((a,s)=>a+s[0],0);const det=[];
+  bends.forEach((g,i)=>{const A=g*Math.PI/180,BA=A*(ri+K*e),OS=Math.tan(A/2)*(ri+e),IS=Math.tan(A/2)*ri,ded=ref==="e"?2*OS-BA:ref==="i"?2*IS-BA:2*Math.tan(A/2)*(ri+e/2)-BA;
+    flat-=ded;det.push({g,BA,OS,IS,ded})});
+  // posição das linhas de dobra no desenvolvimento
+  const pos=[];let x=0;S.forEach((s,i)=>{let a=s[0];const sb=d=>ref==="e"?d.OS:ref==="i"?d.IS:Math.tan(d.g*Math.PI/360)*(ri+e/2);
+    if(i>0)a-=sb(det[i-1]);if(i<det.length)a-=sb(det[i]);x+=a;if(i<det.length){pos.push([x,x+det[i].BA]);x+=det[i].BA}});
+  const kg=flat*Lb*e*rho/1e6;
+  const V=parseNum($("dbV").value)||(e<=8?8*e:e<=20?10*e:12*e),Fk=1.33*Rm*e*e*Lb/V/1000,Ft=Fk/9.80665;
+  $("dbBig1").textContent=nf(flat,1);$("dbBig2").textContent=nf(Ft,1);$("dbKgP").textContent=nf(kg,2);$("dbKgB").textContent=nf(Ft*1000/Math.max(Lb,1),1);
+  $("dbSub").innerHTML=kv([["Fator K usado",nf(K,3)+(Kin>0?" (informado)":" (DIN 6935, r/e = "+nf(ri/e,2)+")")],["Desenvolvido (blank)",`${nf(flat,1)} × ${nf(Lb,0)} mm`],
+    ...det.map((d,i)=>[`Dobra ${i+1}: ${nf(d.g,0)}°`,`BA ${nf(d.BA,2)} · dedução ${nf(d.ded,2)} mm`]),
+    ["Abertura do V",`${nf(V,0)} mm${$("dbV").value?"":" (recomendada)"}`],["Força de dobra",`${nf(Fk,1)} kN · ${nf(Ft,1)} tf`],
+    ["Aba mínima (≈ 0,7 × V)",nf(.7*V,1)+" mm"],["Raio interno natural no V (≈ V/6)",nf(V/6,1)+" mm"]]);
+  $("dbTab").innerHTML=`<thead><tr><th class="n">Linha</th><th class="n">Do início (mm)</th><th class="n">Entre linhas (mm)</th><th class="n">Ângulo</th></tr></thead><tbody>`+
+    pos.map((p,i)=>{const c=(p[0]+p[1])/2;return `<tr><td class="n">${i+1}</td><td class="n s">${nf(c,1)}</td><td class="n">${nf(i?c-(pos[i-1][0]+pos[i-1][1])/2:c,1)}</td><td class="n">${nf(det[i].g,0)}°</td></tr>`}).join("")+"</tbody>";
+  // desenho 1: perfil (linha média, abas retas) — 2: desenvolvimento
+  let px=0,py=0,ang=0;const prof=[[0,0]];S.forEach((s,i)=>{px+=s[0]*Math.cos(ang);py+=s[0]*Math.sin(ang);prof.push([px,py]);if(i<bends.length)ang+=bends[i]*Math.PI/180});
+  const xs=prof.map(p=>p[0]),ys=prof.map(p=>p[1]),F1=cadFrame(Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys),{W:380,L:50,R:40,T:40,B:40,Hmax:220});
+  const dims1=prof.slice(0,-1).map((p,i)=>{const q=prof[i+1];return F1.dimA(F1.X(p[0]),F1.Y(p[1]),F1.X(q[0]),F1.Y(q[1]),-18,F1.f0(S[i][0]))}).join("");
+  const svg1=`<svg viewBox="0 0 ${F1.W} ${F1.H.toFixed(0)}" class="cn-svg"><path d="${cadPath(prof,F1.X,F1.Y,false)}" fill="none" stroke="var(--accent)" stroke-width="${Math.max(2,Math.min(8,e*F1.s))}" stroke-linejoin="round"/>${dims1}</svg>`;
+  const F2=cadFrame(0,flat,0,Math.min(Lb,flat*.35),{W:760,L:70,R:30,T:30,B:96,Hmax:150}),hh=Math.min(Lb,flat*.35);
+  const bl=pos.map(p=>{const c=(p[0]+p[1])/2;return `<line x1="${F2.X(c)}" y1="${F2.Y(hh)-8}" x2="${F2.X(c)}" y2="${F2.Y(0)+8}" stroke="var(--accent)" stroke-width="1.1" stroke-dasharray="8 4"/>`}).join("");
+  let dch="",prev=0;pos.forEach(p=>{const c=(p[0]+p[1])/2;dch+=F2.dimH(F2.X(prev),F2.X(c),F2.Y(0)+34,F2.Y(0),F2.f0(c-prev));prev=c});dch+=F2.dimH(F2.X(prev),F2.X(flat),F2.Y(0)+34,F2.Y(0),F2.f0(flat-prev));
+  const svg2=`<svg viewBox="0 0 ${F2.W} ${F2.H.toFixed(0)}" class="cn-svg"><rect x="${F2.X(0)}" y="${F2.Y(hh)}" width="${F2.X(flat)-F2.X(0)}" height="${F2.Y(0)-F2.Y(hh)}" fill="rgba(36,83,199,.10)" stroke="var(--accent)" stroke-width="1.8"/>${bl}
+    ${dch}${F2.dimH(F2.X(0),F2.X(flat),F2.Y(0)+72,F2.Y(0),F2.f0(flat))}${F2.dimV(F2.Y(hh),F2.Y(0),F2.X(0)-34,F2.X(0),F2.f0(Lb))}</svg>`;
+  $("dbSvg").innerHTML=`<div class="db-pair"><div><small class="db-cap">Perfil (cotas das abas ${ref==="e"?"externas":ref==="i"?"internas":"pela linha média"})</small>${svg1}</div><div><small class="db-cap">Desenvolvimento com as linhas de dobra</small>${svg2}</div></div>`;
+}
+function dbSegs(){
+  $("dbSegs").innerHTML=dbSeg.map((s,i)=>`<div class="db-row"><span class="c-k">${i+1}</span>
+    <label class="c-f">Aba ${i+1}<div class="c-inp"><input data-i="${i}" data-j="0" type="text" inputmode="decimal" value="${dec(String(s[0]))}"><span>mm</span></div></label>
+    ${i<dbSeg.length-1?`<label class="c-f">Dobra ${i+1}<div class="c-inp"><input data-i="${i}" data-j="1" type="text" inputmode="decimal" value="${dec(String(s[1]))}"><span>°</span></div></label>`:`<span></span>`}
+    <button class="db-x" type="button" data-x="${i}" aria-label="Remover aba ${i+1}" ${dbSeg.length<=2?"disabled":""}>×</button></div>`).join("");
+  $("dbSegs").querySelectorAll("input").forEach(inp=>inp.oninput=()=>{dbSeg[+inp.dataset.i][+inp.dataset.j]=parseNum(inp.value)||0;dobra()});
+  $("dbSegs").querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{dbSeg.splice(+b.dataset.x,1);if(dbSeg.length)dbSeg[dbSeg.length-1][1]=0;dbSegs();dobra()});
+}
+function dobraInit(){
+  $("dbMat").innerHTML=DB_MAT.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join("");
+  {const s=store.get("gt_db");if(Array.isArray(s))["dbE","dbR","dbL","dbRef","dbMat","dbRm","dbRho","dbV"].forEach((id,i)=>{if(s[i]!=null)$(id).value=s[i]})}
+  $("dbMat").onchange=()=>{const m=DB_MAT[+$("dbMat").value];if(m[1]){$("dbRm").value=String(m[1]);$("dbRho").value=dec(String(m[2]))}dobra()};
+  ["dbE","dbR","dbL","dbRm","dbRho","dbV","dbK"].forEach(id=>$(id).addEventListener("input",dobra));$("dbRef").addEventListener("change",dobra);
+  $("dbAdd").onclick=()=>{if(dbSeg.length>=10)return;if(dbSeg.length)dbSeg[dbSeg.length-1][1]=90;dbSeg.push([50,0]);dbSegs();dobra()};
+  dbSegs();
+}
+dobraInit();
+{const s=store.get("gt_qrr");if(Array.isArray(s))["qrA","qrB","qrD","qrH","qrE","qrRef","qrN","qrDiv","qrEx","qrEy","qrRho"].forEach((id,i)=>{if(s[i]!=null&&id!=="qrPart")$(id).value=s[i]})}
+["qrA","qrB","qrD","qrH","qrE","qrEx","qrEy","qrRho"].forEach(id=>$(id).addEventListener("input",qrr));["qrRef","qrN","qrDiv","qrPart"].forEach(id=>$(id).addEventListener("change",qrr));
+{const s=store.get("gt_gm");if(Array.isArray(s))["gmD","gmR","gmAng","gmN","gmE","gmRef","gmDiv","gmReto","gmRho"].forEach((id,i)=>{if(s[i]!=null)$(id).value=s[i]})}
+["gmD","gmR","gmAng","gmN","gmE","gmReto","gmRho"].forEach(id=>$(id).addEventListener("input",gomos));["gmRef","gmDiv"].forEach(id=>$(id).addEventListener("change",gomos));
 
 /* ======================= FURAÇÃO ======================= */
 // [material, Vc mín, Vc máx (m/min), avanços f (mm/rot) para Ø 1,59 · 3,17 · 6,35 · 9,52 · 12,70]
