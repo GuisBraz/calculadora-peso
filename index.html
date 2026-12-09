@@ -989,6 +989,9 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
 .tl-kv{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;border-top:1px solid var(--divisor);padding-top:10px}
 .tl-kv small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.tl-kv span{font-size:12.5px;color:var(--strong)}
 .tl-card footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:var(--muted);border-top:1px solid var(--divisor);padding-top:8px}
+.pp-thumb{cursor:pointer;transition:box-shadow .15s,border-color .15s}
+.pp-thumb:focus{outline:none}.pp-thumb.pp-alvo,.pp-thumb:focus-visible{border:2px solid var(--accent);box-shadow:0 0 0 3px var(--royal-claro)}
+.pp-thumb.pp-ok{border:2px solid #1E9E5A;box-shadow:0 0 0 3px rgba(30,158,90,.2)}
 </style>
 </head>
 <body>
@@ -1004,7 +1007,7 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
     </div>
     <button class="sb-search" id="sbSearch" title="Pesquisar (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Pesquisar</span><kbd>Ctrl K</kbd></button>
     <nav class="sb-nav" id="nav"></nav>
-    <div class="sb-foot">v9 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="sb-foot">v9.1 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
     <div class="sb-resize" id="sbResize" role="separator" aria-orientation="vertical" aria-label="Ajustar largura do menu" tabindex="0" title="Arraste para ajustar a largura · duplo clique volta ao padrão"></div>
   </aside>
   <div class="scrim" id="scrim"></div>
@@ -1470,7 +1473,7 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
       <div class="pp-up"><b>Logo da empresa</b><div class="pp-thumb" id="ppLogoPrev"></div><label class="btn ghost">Escolher imagem<input type="file" id="ppLogo" accept="image/*" hidden></label><button class="link-btn" id="ppLogoDel" type="button">remover</button></div>
       <div class="pp-up"><b>Imagem da peça</b><div class="pp-thumb" id="ppImgPrev"></div><label class="btn ghost">Escolher imagem<input type="file" id="ppImg" accept="image/*" hidden></label><button class="link-btn" id="ppImgDel" type="button">remover</button></div>
     </div>
-    <p class="c-hint">O logo e a imagem ficam salvos só neste navegador. Na impressão, escolha “Salvar como PDF” para gerar o arquivo.</p>
+    <p class="c-hint">Tirou um print? É só apertar Ctrl+V nesta página que ele vira a imagem da peça. Para colar no logo, clique antes no quadro do logo. O logo e a imagem ficam salvos só neste navegador. Na impressão, escolha “Salvar como PDF” para gerar o arquivo.</p>
     <div class="mini-in" style="justify-content:center;margin-top:10px">
       <button class="btn ghost" id="ppGerar" type="button">Pré-visualizar</button>
       <button class="btn" id="ppImprimir" type="button">Imprimir / salvar PDF</button>
@@ -3657,6 +3660,16 @@ $("tlQ").addEventListener("input",tnLib);
 $("tlExp").onclick=()=>{const blob=new Blob([JSON.stringify(tnUser(),null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="minhas-tintas.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 $("tlImp").onchange=e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{try{const L=JSON.parse(fr.result);if(!Array.isArray(L))throw 0;
   const cur=tnUser(),ids=new Set(cur.map(t=>t.id));L.forEach(t=>{if(t&&t.nome&&t.sv){if(!t.id||ids.has(t.id))t.id="u"+Math.random().toString(36).slice(2,9);cur.push(t)}});store.set("gt_tintas",cur);$("tlMsg").textContent=`${L.length} tinta(s) importada(s).`;tnLib()}catch(_){$("tlMsg").textContent="Arquivo inválido: use o JSON exportado por este site."}};fr.readAsText(f);e.target.value=""};
+/* colar print (Ctrl+V) no logo ou na imagem da peça */
+let ppAlvo="img";
+[["ppLogoPrev","logo"],["ppImgPrev","img"]].forEach(([id,k])=>{const el=$(id);el.tabIndex=0;el.title="Clique aqui e cole com Ctrl+V";
+  el.addEventListener("click",()=>{ppAlvo=k;el.focus()});el.addEventListener("focus",()=>{ppAlvo=k;ppMarca()});el.addEventListener("blur",ppMarca)});
+function ppMarca(){["ppLogoPrev","ppImgPrev"].forEach(id=>$(id).classList.toggle("pp-alvo",document.activeElement===$(id)))}
+document.addEventListener("paste",e=>{if(current!=="tinta"||$("tnPaneCalc").hidden)return;
+  const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(i=>i.type.startsWith("image/"));if(!it)return;
+  e.preventDefault();const f=it.getAsFile(),logo=document.activeElement===$("ppLogoPrev");
+  if(logo)ppRead(f,480,"gt_pp_logo","image/png");else ppRead(f,1400,"gt_pp_img","image/jpeg");
+  const box=$(logo?"ppLogoPrev":"ppImgPrev");box.classList.add("pp-ok");setTimeout(()=>box.classList.remove("pp-ok"),900)});
 ppLoad();
 
 /* ======================= CONVERSÃO ======================= */
