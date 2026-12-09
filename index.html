@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Guia Técnico - Caldeiraria e Usinagem</title>
+<link rel="icon" type="image/png" sizes="32x32" href="img/icone-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="img/icone-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icone-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#F7F9FC">
+<script>try{if(JSON.parse(localStorage.getItem("gt_theme"))==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap">
 <style>
@@ -689,6 +695,145 @@ header.page h1 span{color:var(--accent)}
 .content{padding-bottom:calc(var(--ft-h) + 40px)}
 @media (max-width:860px){.sidebar{height:100vh;height:100dvh}}
 @media (max-width:700px){.credits{font-size:11px}.ft-role{display:none}}
+
+/* ===================================================================
+   v6 — conteúdo direto na página (sem cartões), divisórias, fundo,
+   ícone, páginas de grupo e modo escuro
+   =================================================================== */
+:root{--veu:rgba(247,249,252,.88);--opaco:rgba(247,249,252,.97);--campo:#FFFFFF;--divisor:#CBD7E8;--divisor-forte:#9FB3D1}
+/* fundo */
+body{background:var(--bg)}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(var(--veu),var(--veu)),url(img/fundo.webp) center/cover no-repeat}
+.app,.main{background:transparent}
+header.page{background:transparent;border-bottom:1px solid var(--divisor)}
+/* cabeçalho: só categoria + título */
+#hDesc,#hMeta{display:none!important}
+header.page{padding-right:84px}
+/* ícone */
+img.sb-logo{width:40px;height:40px;background:none;border-radius:0;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(20,37,74,.18))}
+.top-logo{width:28px;height:28px;flex:none;object-fit:contain}
+.app.collapsed img.sb-logo{width:36px;height:36px}
+/* botão sol/lua */
+.theme-btn{position:absolute;top:18px;right:clamp(16px,2.6vw,48px);width:42px;height:42px;border-radius:50%;border:1px solid var(--divisor);
+  background:var(--campo);color:var(--accent);display:grid;place-items:center;cursor:pointer;box-shadow:var(--sombra);z-index:2}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent-hi)}
+.theme-btn svg{width:20px;height:20px;grid-area:1/1}
+.theme-btn .i-sun{display:none}
+:root[data-theme="dark"] .theme-btn .i-sun{display:block}
+:root[data-theme="dark"] .theme-btn .i-moon{display:none}
+
+/* títulos de seção: tracinho azul + divisória */
+.section-title{display:block;position:relative;font-family:var(--f-body);font-size:17px;font-weight:600;letter-spacing:-.01em;text-transform:none;
+  color:var(--strong);margin:34px 0 18px;padding:26px 0 10px;border-top:1px solid var(--divisor)}
+.section-title::before{display:none}
+.section-title::after{content:'';position:absolute;left:0;bottom:0;width:34px;height:3px;border-radius:3px;background:var(--accent);flex:none}
+.view>.section-title:first-child,.view>:first-child>.section-title:first-child,#hsHome>.section-title:first-child{border-top:0;padding-top:0;margin-top:8px}
+.st-note{font-size:12px;font-weight:300;color:var(--muted);margin-left:6px}
+
+/* sem cartões: painéis viram blocos da página */
+.card,.c-panel,.info-box,.table-wrap,.scroll-table,.answer,.cv-card,.sum-tiles div,.c-big div,.tol-card,.pl-card,.nm-item,.gd-c,.fcf-box,
+.ws-card,.tt-det,.tt-facts div,.fx,.tt-item{background:transparent;border:0;border-radius:0;box-shadow:none}
+/* painéis lado a lado com divisória vertical */
+.c-bench{gap:0}
+.c-bench>.c-panel{padding:4px 0 8px 32px;border-left:1px solid var(--divisor)}
+.c-bench>.c-panel:first-child{padding-left:0;padding-right:32px;border-left:0}
+.c-panel{padding:4px 0 8px}
+.c-panel h3{color:var(--accent);font-weight:500;letter-spacing:.14em}
+@media (max-width:1000px){.c-bench>.c-panel,.c-bench>.c-panel:first-child{padding:22px 0 6px;border-left:0;border-top:1px solid var(--divisor)}.c-bench>.c-panel:first-child{border-top:0;padding-top:4px}}
+.c-row2{border-top:1px solid var(--divisor)}
+/* números lado a lado separados por linha vertical */
+.c-big,.sum-tiles,.tt-facts{gap:0}
+.c-big div,.sum-tiles div,.tt-facts div{padding:4px 22px;border-left:1px solid var(--divisor)}
+.c-big div:first-child,.sum-tiles div:first-child,.tt-facts div:first-child{padding-left:0;border-left:0}
+.c-big b{font-size:30px;color:var(--accent)}
+.sum-tiles{padding:6px 0 16px;border-bottom:1px solid var(--divisor)}
+/* listas de itens: linha em cima de cada um */
+.cards,.pl-grid,.fx-grid,.tol-res,.ws-grid,.gd-grid,.cv-grid{gap:0 32px}
+.card,.pl-card,.fx,.tol-card,.ws-card,.gd-c,.cv-card{border-top:1px solid var(--divisor);padding:18px 0}
+.tol-card{border-top:2px solid var(--accent-hi)}
+.card:hover,.cv-card:hover,.ws-card:hover,.gd-c:hover{border-color:var(--accent);background:transparent}
+button.ws-card:hover b,.gd-c:hover b,.cv-card:hover b{color:var(--accent)}
+.gd-c[aria-pressed="true"]{box-shadow:none;border-top:2px solid var(--accent)}
+.cv-card.src-u{background:transparent;border-top:2px solid var(--accent-hi)}
+.nm-list{gap:0}
+.nm-item{border-bottom:1px solid var(--divisor);padding:14px 0}
+.nm-item:first-child{border-top:1px solid var(--divisor)}
+/* caixas de nota: só a barra lateral */
+.info-box,.answer{border-left:3px solid var(--accent-hi);padding:6px 0 6px 18px}
+.info-box.blue{border-left-color:var(--accent)} .info-box.purple{border-left-color:var(--accent3)} .info-box.green{border-left-color:var(--accent4)}
+.two-col{gap:0}.two-col>*{padding:0 28px}.two-col>*:first-child{padding-left:0}.two-col>*+*{border-left:1px solid var(--divisor)}
+.two-col>.info-box+.info-box{border-left:3px solid var(--accent-hi)}
+.two-col>.info-box,.two-col>.info-box:first-child{padding:6px 0 6px 18px}.two-col{column-gap:40px}
+@media (max-width:700px){.two-col>*{padding:0}.two-col>*+*{border-left:0;margin-top:18px}}
+.fcf-box{padding:0 0 10px}
+.tt-layout{gap:0}
+.tt-det{padding:4px 0 4px 28px;border-left:1px solid var(--divisor)}
+@media (max-width:900px){.tt-det{padding:18px 0 0;border-left:0;border-top:1px solid var(--divisor)}}
+.tt-item{border-bottom:1px solid var(--divisor);padding:10px 8px}
+.tt-item[aria-pressed="true"]{background:var(--royal-claro);box-shadow:inset 3px 0 0 var(--accent)}
+.c-drawing,.ws-draw,.tt-cyc,.tt3d{background:transparent;border:1px dashed var(--divisor);border-radius:var(--r-s);box-shadow:none}
+/* tabelas: sem moldura, linhas finas */
+.table-wrap,.scroll-table{border-top:2px solid var(--strong);border-bottom:1px solid var(--divisor)}
+thead tr,.scroll-table thead th{background:transparent}
+.scroll-table thead th{background:var(--opaco)}
+thead tr{border-bottom:1px solid var(--divisor-forte)}
+.scroll-table thead th{border-bottom:1px solid var(--divisor-forte)}
+tbody tr,.scroll-table tbody td{border-bottom-color:var(--divisor)}
+tbody tr:hover{background:rgba(36,83,199,.05)}
+th{color:var(--accent)}
+tfoot td{background:transparent;border-top:2px solid var(--strong)}
+
+/* campos sempre sólidos */
+.c-inp,.c-sel,.c-add input,.search-bar input,.search-bar select,.tn-in{background:var(--campo)!important}
+.hs-box{background:var(--campo)}
+.sr-list{background:var(--campo);border-radius:var(--r)}
+.c-formula,.fx .eq{background:var(--campo)}
+
+/* páginas de grupo */
+.grp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding-top:6px}
+.grp-card{position:relative;display:grid;grid-template-columns:46px 1fr;grid-template-rows:auto 1fr;gap:4px 14px;align-items:start;text-align:left;
+  padding:18px 40px 18px 18px;border:1px solid var(--divisor);border-radius:var(--r);background:var(--campo);color:var(--text);font:inherit;cursor:pointer;
+  box-shadow:var(--sombra);transition:border-color .15s,transform .15s,box-shadow .15s}
+.grp-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 24px rgba(36,83,199,.14)}
+.gc-ico{grid-row:1/3;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-hi))}
+.gc-ico svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.grp-card b{font-size:15px;font-weight:600;color:var(--strong);line-height:1.3;padding-top:2px}
+.grp-card small{font-size:12.5px;font-weight:300;color:var(--muted);line-height:1.5}
+.grp-card i{position:absolute;right:16px;top:16px;font-style:normal;color:var(--muted)}
+.grp-card:hover i{color:var(--accent)}
+/* acesso rápido */
+.qa small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* sidebar só com itens */
+.sb-nav{padding-top:12px;gap:2px}
+.nav-item{padding:10px 12px}
+.sb-search{background:var(--campo)}
+
+/* =================== MODO ESCURO =================== */
+:root[data-theme="dark"]{
+  --bg:#0B1428; --surface:#111D38; --surface2:#16264A; --border:#22345C; --line2:#2E4472;
+  --accent:#6E92F5; --accent-hi:#38C3E6; --accent2:#5AA9E6; --red:#F07B7B;
+  --text:#C9D4EA; --strong:#EEF3FC; --muted:#8C9CBB; --tag-bg:#16264A;
+  --section:#16264A; --hatch:#3C5482; --on-accent:#0B1428;
+  --navy:#0E1A36; --royal-claro:#1A2B55; --ciano-claro:#0F3346;
+  --veu:rgba(9,16,34,.9); --opaco:rgba(11,20,40,.97); --campo:#111D38; --divisor:#263A66; --divisor-forte:#3A5590;
+  --sombra:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+  color-scheme:dark}
+:root[data-theme="dark"] .sidebar,:root[data-theme="dark"] .topbar{--surface:#0E1932;--surface2:#1A2B55;--border:#22345C;--muted:#8C9CBB;--text:#C9D4EA;--strong:#EEF3FC;--tag-bg:#16264A;--accent:#7FA0F7}
+:root[data-theme="dark"] .sb-group,:root[data-theme="dark"] .nav-item{color:#AEBBD6}
+:root[data-theme="dark"] .nav-item[aria-current="page"]{color:#fff;background:#1F3366}
+:root[data-theme="dark"] .nav-item[aria-current="page"] svg{color:#7FD8EF}
+:root[data-theme="dark"] .credits{background:rgba(11,20,40,.94)}
+:root[data-theme="dark"] .btn{background:#3D63D6;border-color:#3D63D6;color:#fff}
+:root[data-theme="dark"] .btn.ghost,:root[data-theme="dark"] .btn.warn{background:transparent}
+:root[data-theme="dark"] .btn.ghost{color:var(--accent);border-color:var(--accent)}
+:root[data-theme="dark"] .c-shape[aria-pressed="true"],:root[data-theme="dark"] .filter-chip,:root[data-theme="dark"] .c-k{background:#3D63D6;border-color:#3D63D6;color:#fff}
+:root[data-theme="dark"] .qa{background:linear-gradient(140deg,#16264A 0%,#22408F 100%)}
+:root[data-theme="dark"] .qa:hover{background:linear-gradient(140deg,#1C3060 0%,#2D52B8 100%)}
+:root[data-theme="dark"] tbody tr:hover{background:rgba(110,146,245,.08)}
+:root[data-theme="dark"] .pal{background:rgba(3,8,20,.6)}
+:root[data-theme="dark"] img.sb-logo{filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
 </style>
 </head>
 <body>
@@ -696,7 +841,7 @@ header.page h1 span{color:var(--accent)}
 <div class="app" id="app">
   <aside class="sidebar" id="sidebar" aria-label="Navegação">
     <div class="sb-head">
-      <div class="sb-logo">GB</div>
+      <img class="sb-logo" src="img/icone-96.png" alt="" width="40" height="40">
       <div class="sb-brand"><b>Guia Técnico</b><small>caldeiraria e usinagem</small></div>
       <button class="sb-toggle" id="sbToggle" aria-label="Recolher menu" title="Recolher / expandir menu">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
@@ -704,7 +849,7 @@ header.page h1 span{color:var(--accent)}
     </div>
     <button class="sb-search" id="sbSearch" title="Pesquisar (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Pesquisar</span><kbd>Ctrl K</kbd></button>
     <nav class="sb-nav" id="nav"></nav>
-    <div class="sb-foot">v5 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="sb-foot">v6 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
     <div class="sb-resize" id="sbResize" role="separator" aria-orientation="vertical" aria-label="Ajustar largura do menu" tabindex="0" title="Arraste para ajustar a largura · duplo clique volta ao padrão"></div>
   </aside>
   <div class="scrim" id="scrim"></div>
@@ -714,11 +859,15 @@ header.page h1 span{color:var(--accent)}
       <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
-      <b id="topTitle">Guia Técnico - Caldeiraria e Usinagem</b>
+      <img class="top-logo" src="img/icone-48.png" alt="" width="28" height="28"><b id="topTitle">Guia Técnico - Caldeiraria e Usinagem</b>
       <button class="top-search" id="topSearch" aria-label="Pesquisar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></button>
     </div>
 
     <header class="page">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar modo escuro" title="Modo claro / escuro">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>
+      </button>
       <div class="header-label" id="hLabel"></div>
       <h1 id="hTitle"></h1>
       <p id="hDesc"></p>
@@ -1538,23 +1687,19 @@ header.page h1 span{color:var(--accent)}
   <p class="src">CE IIW (ISO/TR 15608 e AWS D1.1 Anexo B), Pcm de Ito-Bessyo (AWS D1.1 Anexo H), CET e pré-aquecimento pelo método B da EN 1011-2 (válido para CET 0,20–0,50, espessura 10–90 mm, HD 1–20, aporte 0,5–4 kJ/mm). Temperaturas críticas por Andrews (1965), dureza máxima por Just, temperabilidade por Grossmann (fatores multiplicativos, grão ASTM 7). São estimativas: o pré-aquecimento final é o da EPS qualificada e do código de projeto.</p>
 </section>
 
+<!-- ============================================================ GRUPO -->
+<section class="view" id="v-grupo" hidden>
+  <div class="grp-grid" id="grpGrid"></div>
+</section>
+
 <!-- ============================================================ INÍCIO -->
 <section class="view" id="v-inicio" hidden>
   <div class="hs-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><input id="hsQ" type="search" autocomplete="off" placeholder="Pesquisar: W 310, EPS 004, M16, 4140, 6205, 2 1/2&quot;, ISO 13920…" aria-label="Pesquisar no guia"><kbd>Ctrl K</kbd></div>
   <div id="hsRes"></div>
   <p class="hs-hint" id="hsHint">Exemplos: <button>W 250</button> <button>tubo 4"</button> <button>M20</button> <button>A36</button> <button>6206</button> <button>nylon</button> <button>filete</button> <button>3/8"</button> <button>13920</button></p>
   <div id="hsHome">
-    <div class="section-title">Acesso rápido</div>
+    <div class="section-title">Acesso rápido <small class="st-note" id="qaNote"></small></div>
     <div class="qa-grid" id="qaGrid"></div>
-    <div class="section-title">Conversor rápido mm ↔ polegada</div>
-    <div class="mc">
-      <label class="c-f">Milímetros<div class="c-inp"><input id="mcMm" type="text" inputmode="decimal" value="25,4"><span>mm</span></div></label>
-      <div class="sw" aria-hidden="true">⇄</div>
-      <label class="c-f">Polegadas<div class="c-inp"><input id="mcIn" type="text" inputmode="decimal" value="1"><span>pol</span></div></label>
-      <div class="mc-out" id="mcOut"></div>
-    </div>
-    <div class="section-title">Todas as consultas</div>
-    <div class="cat-grid" id="catGrid"></div>
   </div>
 </section>
 
@@ -1974,22 +2119,25 @@ const VIEWS=[
     {id:"normas",label:"Índice de Normas",run:()=>normas(),h:{l:"Normas • Índice",t:"Índice <span>de Normas</span>",d:"Todas as normas citadas no guia, o que cada uma cobre e onde encontrar aqui."}}
 ];
 const VIEW_ALIAS={tabelas:"mp-perfis",tol:"tol2768"};
+const slug=t=>"g-"+t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const GROUPS=[];VIEWS.forEach(v=>{if(v.g)GROUPS.push({id:slug(v.g),g:v.g,items:[]});else{GROUPS[GROUPS.length-1].items.push(v);v.grp=GROUPS[GROUPS.length-1].id}});
+const GICON={"g-inicio":"inicio","g-calculo":"calc","g-tabelas-de-mp":"mp-chapas","g-solda":"processos","g-ttat":"ttat","g-usinagem":"iso286","g-elementos-de-maquina":"rol","g-materiais":"mat-equiv","g-normas":"normas"};
+const isView=k=>VIEWS.some(v=>v.id===k)||!!VIEW_ALIAS[k]||GROUPS.some(G=>G.id===k);
+function shortDesc(t){t=String(t).split(/(?<=\.)\s/)[0];return t.length>110?t.slice(0,107).replace(/\s\S*$/,"")+"…":t}
 let current="inicio";
 const SRC=[];let IDX=null;
-let navClosed=new Set(store.get("gt_navclosed")||[]);
 function renderNav(){
-  const secs=[];VIEWS.forEach(v=>{if(v.g)secs.push({g:v.g,items:[]});else secs[secs.length-1].items.push(v)});
-  $("nav").innerHTML=secs.map(S=>{const closed=navClosed.has(S.g)&&!S.items.some(v=>v.id===current);
-    return `<div class="sb-sec${closed?" closed":""}"><button class="sb-group" data-g="${S.g}" aria-expanded="${!closed}" title="${closed?"Mostrar":"Ocultar"} ${S.g}"><span>${S.g}</span>
-      <svg class="sb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="sb-items">${S.items.map(v=>`<button class="nav-item" data-v="${v.id}" title="${v.label}" ${v.id===current?'aria-current="page"':""}>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[v.id]||ICON.tabela}</svg>
-      <span class="nav-label">${v.label}</span>${v.count?`<span class="nav-count">${v.count()}</span>`:""}
-      </button>`).join("")}</div></div>`}).join("");
+  const cur=VIEWS.find(v=>v.id===current),act=cur?cur.grp:current;
+  $("nav").innerHTML=GROUPS.map(G=>{const target=G.items.length===1?G.items[0].id:G.id,on=G.id===act;
+    return `<button class="nav-item" data-v="${target}" title="${G.g}" ${on?'aria-current="page"':""}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[GICON[G.id]]||ICON.tabela}</svg>
+      <span class="nav-label">${G.g}</span>${G.items.length>1?`<span class="nav-count">${G.items.length}</span>`:""}
+      </button>`}).join("");
   $("nav").querySelectorAll(".nav-item").forEach(b=>b.onclick=()=>{show(b.dataset.v);closeDrawer()});
-  $("nav").querySelectorAll(".sb-group").forEach(h=>h.onclick=()=>{const g=h.dataset.g,sec=h.parentElement,open=sec.classList.contains("closed");
-    sec.classList.toggle("closed",!open);h.setAttribute("aria-expanded",open);h.title=(open?"Ocultar ":"Mostrar ")+g;
-    open?navClosed.delete(g):navClosed.add(g);store.set("gt_navclosed",[...navClosed])});
+}
+function renderGroup(G){
+  $("grpGrid").innerHTML=G.items.map(v=>`<button class="grp-card" data-v="${v.id}"><span class="gc-ico"><svg viewBox="0 0 24 24">${ICON[v.id]||ICON.tabela}</svg></span><b>${v.label}</b><small>${esc(shortDesc(v.h.d))}</small><i aria-hidden="true">→</i></button>`).join("");
+  $("grpGrid").querySelectorAll(".grp-card").forEach(b=>b.onclick=()=>show(b.dataset.v));
 }
 function badges(){
   const n=EPS.length,asme=EPS.filter(r=>r[3]==="ASME").length,aws=EPS.filter(r=>r[3]==="AWS").length,din=EPS.filter(r=>r[3]==="DIN").length;
@@ -2029,8 +2177,12 @@ function badges(){
 }
 function show(id,opt){
   if(VIEW_ALIAS[id])id=VIEW_ALIAS[id];
-  if(!VIEWS.some(v=>v.id===id))id="inicio";
-  current=id;const v=VIEWS.find(x=>x.id===id),sec=v.tb?"v-tabelas":"v-"+id;
+  const G=GROUPS.find(x=>x.id===id);
+  if(!G&&!VIEWS.some(v=>v.id===id))id="inicio";
+  current=id;
+  const v=G?{id,label:G.g,run:()=>renderGroup(G),h:{l:"Guia Técnico • "+G.g,t:G.g.replace(/^(\S+)(.*)$/,(m,a,b)=>b?a+"<span>"+b+"</span>":"<span>"+a+"</span>"),d:""}}:VIEWS.find(x=>x.id===id),
+    sec=G?"v-grupo":v.tb?"v-tabelas":"v-"+id;
+  if(!G&&id!=="inicio"){const u=store.get("gt_uso")||{};u[id]=(u[id]||0)+1;store.set("gt_uso",u)}
   document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!==sec);
   $("hLabel").textContent=v.h.l;$("hTitle").innerHTML=v.h.t;$("hDesc").textContent=v.h.d;
   $("hMeta").innerHTML=badges().map(([a,b])=>`<div class="badge">${a}: <strong>${b}</strong></div>`).join("");
@@ -4318,25 +4470,23 @@ function hsRun(){const q=$("hsQ").value;
 $("hsQ").addEventListener("input",hsRun);
 $("hsQ").addEventListener("keydown",e=>{if(e.key==="Enter"&&hsRes[0])hsRes[0].go();if(e.key==="Escape"){$("hsQ").value="";hsRun()}});
 $("hsHint").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("hsQ").value=b.textContent;hsRun();$("hsQ").focus()});
-const QA=[["calc","Peso de materiais","Chapa, barra, tubo, viga, cantoneira e perfil de catálogo"],["tabela","Tabela de EPS","Procedimentos de solda por processo, norma e material"],
-  ["simb","Simbologia de solda","Como ler o símbolo de solda do desenho"],["conv","mm ↔ polegada","Frações de polegada e todas as unidades"]];
-$("qaGrid").innerHTML=QA.map(([id,t,d])=>`<button class="qa" data-v="${id}"><svg viewBox="0 0 24 24">${ICON[id]}</svg><b>${t}</b><small>${d}</small></button>`).join("");
-$("qaGrid").querySelectorAll(".qa").forEach(b=>b.onclick=()=>show(b.dataset.v));
-{const G=[];VIEWS.forEach(v=>{if(v.g)G.push({g:v.g,it:[]});else if(v.id!=="inicio")G[G.length-1].it.push(v)});
- $("catGrid").innerHTML=G.map(g=>`<div class="cat"><h4>${g.g}</h4>${g.it.map(v=>`<button data-v="${v.id}"><svg viewBox="0 0 24 24">${ICON[v.id]}</svg>${v.label}</button>`).join("")}</div>`).join("");
- $("catGrid").querySelectorAll("button").forEach(b=>b.onclick=()=>show(b.dataset.v));}
-function mcCalc(from){
-  const mmEl=$("mcMm"),inEl=$("mcIn");let mm;
-  if(from==="in"){const v=parseNum(inEl.value);mm=v*25.4;mmEl.value=Number.isFinite(mm)?dec(String(+mm.toFixed(3))):""}
-  else{mm=parseNum(mmEl.value);inEl.value=Number.isFinite(mm)?dec(String(+(mm/25.4).toFixed(4))):""}
-  store.set("gt_mc",mmEl.value);
-  if(!(mm>0)){$("mcOut").innerHTML="Digite um valor em mm ou em polegada (aceita 1 1/4).";return}
-  const i=mm/25.4,f64=frac(i),e64=(parseNum(f64)*25.4-mm),f16=frac(i,16);
-  $("mcOut").innerHTML=`<span>Fração: <b>${f64}</b> (${e64===0||Math.abs(e64)<.005?"exata":(e64>0?"+":"−")+nf(Math.abs(e64),2)+" mm"})</span><span>Em 1/16: <b>${f16}</b></span><span>Decimal: <b>${nf(i,4)}"</b></span><span>Pés: <b>${nf(i/12,4)} ft</b></span>`;
+const QA_DEF=["calc","tabela","simb","conv"];
+function renderQA(){
+  const u=store.get("gt_uso")||{},ok=id=>VIEWS.some(v=>v.id===id&&id!=="inicio");
+  const top=Object.keys(u).filter(ok).sort((a,b)=>u[b]-u[a]).slice(0,4);
+  QA_DEF.forEach(id=>{if(top.length<4&&!top.includes(id))top.push(id)});
+  $("qaNote").textContent=Object.keys(u).some(ok)?"· os que você mais usa":"";
+  $("qaGrid").innerHTML=top.map(id=>{const v=VIEWS.find(x=>x.id===id),G=GROUPS.find(g=>g.id===v.grp);
+    return `<button class="qa" data-v="${id}"><svg viewBox="0 0 24 24">${ICON[id]||ICON.tabela}</svg><b>${v.label}</b><small>${G?G.g+" · ":""}${esc(shortDesc(v.h.d))}</small></button>`}).join("");
+  $("qaGrid").querySelectorAll(".qa").forEach(b=>b.onclick=()=>show(b.dataset.v));
 }
-$("mcMm").addEventListener("input",()=>mcCalc("mm"));$("mcIn").addEventListener("input",()=>mcCalc("in"));
-{const s=store.get("gt_mc");if(s)$("mcMm").value=s}
-function home(){mcCalc("mm")}
+function home(){renderQA()}
+/* Tema claro / escuro */
+function setTheme(t){const r=document.documentElement;if(t==="dark")r.dataset.theme="dark";else delete r.dataset.theme;
+  store.set("gt_theme",t);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#0D1730":"#F7F9FC";
+  $("themeBtn").setAttribute("aria-label",t==="dark"?"Mudar para modo claro":"Mudar para modo escuro")}
+$("themeBtn").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+setTheme(document.documentElement.dataset.theme==="dark"?"dark":"light");
 /* Paleta (Ctrl+K) */
 let palRes=[],palSel=0;
 function openPal(){$("pal").hidden=false;$("palQ").value="";palRun();setTimeout(()=>$("palQ").focus(),0)}
@@ -4361,8 +4511,8 @@ setTb(tbCur);
 renderEPS();
 setShape(SHAPES[store.get("gt_shape")]?store.get("gt_shape"):"chapa");
 const h=(location.hash||"").slice(1);
-show(VIEWS.some(v=>v.id===h)||VIEW_ALIAS[h]?h:"inicio");
-window.addEventListener("hashchange",()=>{const k=(location.hash||"").slice(1);if(k&&k!==current&&(VIEWS.some(v=>v.id===k)||VIEW_ALIAS[k]))show(k)});
+show(isView(h)?h:"inicio");
+window.addEventListener("hashchange",()=>{const k=(location.hash||"").slice(1);if(k&&k!==current&&isView(k))show(k)});
 })();
 </script>
 
