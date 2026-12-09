@@ -834,6 +834,45 @@ tfoot td{background:transparent;border-top:2px solid var(--strong)}
 :root[data-theme="dark"] tbody tr:hover{background:rgba(110,146,245,.08)}
 :root[data-theme="dark"] .pal{background:rgba(3,8,20,.6)}
 :root[data-theme="dark"] img.sb-logo{filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+
+/* uma barra de rolagem só: nada rola por dentro da página */
+.scroll-table{max-height:none!important;overflow-x:auto;overflow-y:visible}
+.scroll-table thead th{position:static}
+.tt-list{max-height:none!important;overflow:visible}
+@media (max-width:900px){.tt-list{overflow-x:auto;overflow-y:hidden}}
+.sb-nav{scrollbar-width:thin}
+
+/* saudação do início */
+body[data-view="inicio"] #hLabel,body[data-view="inicio"] #hTitle{display:none}
+body[data-view="inicio"] header.page{border-bottom:0;min-height:72px;padding-top:12px;padding-bottom:0}
+body[data-view="inicio"] header.page::after{display:none}
+.hello{text-align:center;margin:-36px 0 34px}
+.hello h2{display:inline-block;margin:0;padding-bottom:8px;border-bottom:2px solid var(--accent);font-size:clamp(28px,3.2vw,38px);font-weight:600;letter-spacing:-.02em;color:var(--strong)}
+.hello-dt{margin-top:14px;font-size:19px;font-weight:400;color:var(--strong);font-variant-numeric:tabular-nums}
+.hello-wk{margin-top:6px;font-size:18px;font-weight:500;color:var(--accent)}
+@media (max-width:700px){.hello{margin:-20px 0 26px}.hello-dt{font-size:16px}.hello-wk{font-size:15px}}
+/* configurações */
+.cf-tabs{display:flex;justify-content:center;gap:8px;margin:4px 0 30px}
+.cf-pane{max-width:640px;margin:0 auto;text-align:center}
+.cf-av{width:68px;height:68px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-hi))}
+.cf-name{margin:0;font-size:22px;font-weight:600;color:var(--strong)}
+.cf-sub{font-size:12.5px;font-weight:300;color:var(--muted);margin:8px 0 0}
+.cf-row{display:flex;gap:10px;align-items:flex-end;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.cf-in{flex:1 1 260px;max-width:340px;text-align:left}
+.cf-ok{color:var(--accent4);font-size:12.5px;font-weight:500;margin:10px 0 0}
+.cf-sep{height:1px;background:var(--divisor);margin:30px 0 24px}
+.cf-pane h4{margin:0 0 12px;font-size:15px;font-weight:600;color:var(--strong)}
+.cf-opts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.cf-opts a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.cf-logo{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(20,37,74,.18))}
+.cf-brand{margin:10px 0 0;font-size:30px;font-weight:600;color:var(--accent);letter-spacing:-.02em}
+.cf-brand2{font-size:20px;font-weight:500;color:var(--accent-hi);margin-top:2px}
+.cf-txt{font-size:14.5px;font-weight:300;line-height:1.75;color:var(--text);margin:18px auto 20px;max-width:560px}
+
+.cf-tab{border:1px solid var(--line2);background:var(--campo);color:var(--muted);padding:9px 18px;border-radius:999px;cursor:pointer;font:inherit;font-size:13.5px;font-weight:500}
+.cf-tab:hover{color:var(--accent);border-color:var(--accent)}
+.cf-tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .cf-tab[aria-pressed="true"]{background:#3D63D6;border-color:#3D63D6}
 </style>
 </head>
 <body>
@@ -849,7 +888,7 @@ tfoot td{background:transparent;border-top:2px solid var(--strong)}
     </div>
     <button class="sb-search" id="sbSearch" title="Pesquisar (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Pesquisar</span><kbd>Ctrl K</kbd></button>
     <nav class="sb-nav" id="nav"></nav>
-    <div class="sb-foot">v6 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="sb-foot">v6.1 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
     <div class="sb-resize" id="sbResize" role="separator" aria-orientation="vertical" aria-label="Ajustar largura do menu" tabindex="0" title="Arraste para ajustar a largura · duplo clique volta ao padrão"></div>
   </aside>
   <div class="scrim" id="scrim"></div>
@@ -1687,6 +1726,42 @@ tfoot td{background:transparent;border-top:2px solid var(--strong)}
   <p class="src">CE IIW (ISO/TR 15608 e AWS D1.1 Anexo B), Pcm de Ito-Bessyo (AWS D1.1 Anexo H), CET e pré-aquecimento pelo método B da EN 1011-2 (válido para CET 0,20–0,50, espessura 10–90 mm, HD 1–20, aporte 0,5–4 kJ/mm). Temperaturas críticas por Andrews (1965), dureza máxima por Just, temperabilidade por Grossmann (fatores multiplicativos, grão ASTM 7). São estimativas: o pré-aquecimento final é o da EPS qualificada e do código de projeto.</p>
 </section>
 
+<!-- ============================================================ CONFIGURAÇÕES -->
+<section class="view" id="v-config" hidden>
+  <div class="cf-tabs" role="tablist">
+    <button class="cf-tab" data-cf="conta" aria-pressed="true">Conta</button>
+    <button class="cf-tab" data-cf="sobre" aria-pressed="false">Sobre</button>
+  </div>
+  <div class="cf-pane" id="cfConta">
+    <div class="cf-av" id="cfAv">?</div>
+    <h3 class="cf-name" id="cfNameShow">Visitante</h3>
+    <p class="cf-sub">O nome aparece na saudação da página Início.</p>
+    <div class="cf-row">
+      <label class="c-f cf-in">Nome<div class="c-inp"><input id="cfName" type="text" maxlength="40" autocomplete="given-name" placeholder="Seu nome"></div></label>
+      <button class="btn" id="cfSave" type="button">Salvar nome</button>
+    </div>
+    <p class="cf-ok" id="cfOk" hidden>Nome salvo ✓</p>
+    <div class="cf-sep"></div>
+    <h4>Aparência</h4>
+    <div class="cf-opts">
+      <button class="cf-tab" data-th="light" type="button">☀ Claro</button>
+      <button class="cf-tab" data-th="dark" type="button">☾ Escuro</button>
+    </div>
+    <p class="cf-sub">Nome e tema ficam salvos neste aparelho.</p>
+  </div>
+  <div class="cf-pane" id="cfSobre" hidden>
+    <img class="cf-logo" src="img/icone-192.png" alt="" width="96" height="96">
+    <h3 class="cf-brand">Guia Técnico</h3>
+    <div class="cf-brand2">Caldeiraria e Usinagem</div>
+    <p class="cf-txt">O Guia Técnico reúne num só lugar as consultas do dia a dia da caldeiraria e da usinagem: calculadoras de peso, tinta e planificação, tabelas de matéria-prima, procedimentos e simbologia de solda, tratamentos térmicos, tolerâncias, elementos de máquina, materiais e normas. Desenvolvido por Guilherme dos Santos Braz, Técnico de processos de caldeiraria e graduando de Engenharia Mecânica pelo IFMG.</p>
+    <div class="cf-opts">
+      <a class="btn" href="https://guisbraz.github.io/portifolio/" target="_blank" rel="noopener">Ver meu portfólio ↗</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <p class="cf-sub">Versão 6.1</p>
+  </div>
+</section>
+
 <!-- ============================================================ GRUPO -->
 <section class="view" id="v-grupo" hidden>
   <div class="grp-grid" id="grpGrid"></div>
@@ -1694,6 +1769,11 @@ tfoot td{background:transparent;border-top:2px solid var(--strong)}
 
 <!-- ============================================================ INÍCIO -->
 <section class="view" id="v-inicio" hidden>
+  <div class="hello">
+    <h2 id="helloT">Bom dia</h2>
+    <div class="hello-dt" id="helloDt"></div>
+    <div class="hello-wk" id="helloWk"></div>
+  </div>
   <div class="hs-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><input id="hsQ" type="search" autocomplete="off" placeholder="Pesquisar: W 310, EPS 004, M16, 4140, 6205, 2 1/2&quot;, ISO 13920…" aria-label="Pesquisar no guia"><kbd>Ctrl K</kbd></div>
   <div id="hsRes"></div>
   <p class="hs-hint" id="hsHint">Exemplos: <button>W 250</button> <button>tubo 4"</button> <button>M20</button> <button>A36</button> <button>6206</button> <button>nylon</button> <button>filete</button> <button>3/8"</button> <button>13920</button></p>
@@ -2070,6 +2150,7 @@ const ICON={
   gdt:'<path d="M3 6h18v12H3z"/><path d="M9 6v12M15 6v12"/><circle cx="6" cy="12" r="1.8"/><path d="M11 12h2"/>',
   expandido:'<path d="M2 8l4-4 4 4-4 4zM10 8l4-4 4 4-4 4zM6 16l4-4 4 4-4 4zM14 16l4-4 4 4-4 4z"/>',
   plast:'<path d="M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z"/>',
+  config:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',
   normas:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h7"/>'
 };
 const VIEWS=[
@@ -2116,12 +2197,14 @@ const VIEWS=[
     {id:"mat-sobremetal",tb:"sobremetal",label:"Sobremetal Forjado",h:{l:"Materiais • Forjados",t:"Sobremetal de <span>Forjado</span>",d:"Bitola bruta de forjado a comprar para cada bitola usinada (DIN 7527)."}},
     {id:"plast",label:"Plásticos Técnicos",run:()=>plast(),h:{l:"Materiais • Polímeros",t:"Plásticos <span>Técnicos</span>",d:"Nylon, poliuretano, UHMW, POM, PTFE e outros: propriedades típicas, aplicação e peso de tarugos e placas."}},
   {g:"Normas"},
-    {id:"normas",label:"Índice de Normas",run:()=>normas(),h:{l:"Normas • Índice",t:"Índice <span>de Normas</span>",d:"Todas as normas citadas no guia, o que cada uma cobre e onde encontrar aqui."}}
+    {id:"normas",label:"Índice de Normas",run:()=>normas(),h:{l:"Normas • Índice",t:"Índice <span>de Normas</span>",d:"Todas as normas citadas no guia, o que cada uma cobre e onde encontrar aqui."}},
+  {g:"Configurações"},
+    {id:"config",label:"Configurações",run:()=>config(),h:{l:"Guia Técnico • Ajustes",t:"Configurações",d:"Seu nome, aparência do site e informações sobre o Guia Técnico e o autor."}}
 ];
 const VIEW_ALIAS={tabelas:"mp-perfis",tol:"tol2768"};
 const slug=t=>"g-"+t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const GROUPS=[];VIEWS.forEach(v=>{if(v.g)GROUPS.push({id:slug(v.g),g:v.g,items:[]});else{GROUPS[GROUPS.length-1].items.push(v);v.grp=GROUPS[GROUPS.length-1].id}});
-const GICON={"g-inicio":"inicio","g-calculo":"calc","g-tabelas-de-mp":"mp-chapas","g-solda":"processos","g-ttat":"ttat","g-usinagem":"iso286","g-elementos-de-maquina":"rol","g-materiais":"mat-equiv","g-normas":"normas"};
+const GICON={"g-inicio":"inicio","g-calculo":"calc","g-tabelas-de-mp":"mp-chapas","g-solda":"processos","g-ttat":"ttat","g-usinagem":"iso286","g-elementos-de-maquina":"rol","g-materiais":"mat-equiv","g-normas":"normas","g-configuracoes":"config"};
 const isView=k=>VIEWS.some(v=>v.id===k)||!!VIEW_ALIAS[k]||GROUPS.some(G=>G.id===k);
 function shortDesc(t){t=String(t).split(/(?<=\.)\s/)[0];return t.length>110?t.slice(0,107).replace(/\s\S*$/,"")+"…":t}
 let current="inicio";
@@ -2182,11 +2265,11 @@ function show(id,opt){
   current=id;
   const v=G?{id,label:G.g,run:()=>renderGroup(G),h:{l:"Guia Técnico • "+G.g,t:G.g.replace(/^(\S+)(.*)$/,(m,a,b)=>b?a+"<span>"+b+"</span>":"<span>"+a+"</span>"),d:""}}:VIEWS.find(x=>x.id===id),
     sec=G?"v-grupo":v.tb?"v-tabelas":"v-"+id;
-  if(!G&&id!=="inicio"){const u=store.get("gt_uso")||{};u[id]=(u[id]||0)+1;store.set("gt_uso",u)}
+  if(!G&&id!=="inicio"&&id!=="config"){const u=store.get("gt_uso")||{};u[id]=(u[id]||0)+1;store.set("gt_uso",u)}
   document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!==sec);
   $("hLabel").textContent=v.h.l;$("hTitle").innerHTML=v.h.t;$("hDesc").textContent=v.h.d;
   $("hMeta").innerHTML=badges().map(([a,b])=>`<div class="badge">${a}: <strong>${b}</strong></div>`).join("");
-  $("topTitle").textContent=v.label;
+  $("topTitle").textContent=v.label;document.body.dataset.view=id;
   renderNav();store.set("gt_view",id);
   try{history.replaceState(null,"","#"+id)}catch(e){}
   window.scrollTo(0,0);
@@ -4022,14 +4105,7 @@ function cone(){
   $("cnSvg").innerHTML=coneDev(RM,Rm,tp,W,B,cM);
 }
 function coneSide(D,k){ // vista lateral simples para o painel
-  const bot=140;return `<svg viewBox="0 0 180 170"><style>.k{font:700 11px var(--f-mono);fill:var(--on-accent)}
-/* uma barra de rolagem só: nada rola por dentro da página */
-.scroll-table{max-height:none!important;overflow-x:auto;overflow-y:visible}
-.scroll-table thead th{position:static}
-.tt-list{max-height:none!important;overflow:visible}
-@media (max-width:900px){.tt-list{overflow-x:auto;overflow-y:hidden}}
-.sb-nav{scrollbar-width:thin}
-</style>
+  const bot=140;return `<svg viewBox="0 0 180 170"><style>.k{font:700 11px var(--f-mono);fill:var(--on-accent)}</style>
     <polygon points="${90-55*k},40 ${90+55*k},40 145,${bot} 35,${bot}" ${SEC}/>
     ${dimH(35,145,156,"D")}${dimH(90-55*k,90+55*k,22,"d")}${dimV(163,40,bot,"h")}</svg>`}
 function coneDev(RM,Rm,tp,W,B,cM){
@@ -4479,7 +4555,7 @@ $("hsQ").addEventListener("keydown",e=>{if(e.key==="Enter"&&hsRes[0])hsRes[0].go
 $("hsHint").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("hsQ").value=b.textContent;hsRun();$("hsQ").focus()});
 const QA_DEF=["calc","tabela","simb","conv"];
 function renderQA(){
-  const u=store.get("gt_uso")||{},ok=id=>VIEWS.some(v=>v.id===id&&id!=="inicio");
+  const u=store.get("gt_uso")||{},ok=id=>VIEWS.some(v=>v.id===id&&id!=="inicio"&&id!=="config");
   const top=Object.keys(u).filter(ok).sort((a,b)=>u[b]-u[a]).slice(0,4);
   QA_DEF.forEach(id=>{if(top.length<4&&!top.includes(id))top.push(id)});
   $("qaNote").textContent=Object.keys(u).some(ok)?"· os que você mais usa":"";
@@ -4487,12 +4563,28 @@ function renderQA(){
     return `<button class="qa" data-v="${id}"><svg viewBox="0 0 24 24">${ICON[id]||ICON.tabela}</svg><b>${v.label}</b><small>${G?G.g+" · ":""}${esc(shortDesc(v.h.d))}</small></button>`}).join("");
   $("qaGrid").querySelectorAll(".qa").forEach(b=>b.onclick=()=>show(b.dataset.v));
 }
-function home(){renderQA()}
+function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);
+  const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y0)/864e5+1)/7)}
+function hello(){const d=new Date(),h=d.getHours(),nm=(store.get("gt_nome")||"").trim(),p=n=>String(n).padStart(2,"0");
+  $("helloT").textContent=(h<12?"Bom dia":h<18?"Boa tarde":"Boa noite")+(nm?" "+nm:"");
+  $("helloDt").textContent=`${p(d.getDate())}/${p(d.getMonth()+1)}/${String(d.getFullYear()).slice(2)} – ${p(d.getHours())}:${p(d.getMinutes())}`;
+  $("helloWk").textContent="Semana "+isoWeek(d)}
+setInterval(()=>{if(current==="inicio")hello()},20000);
+function home(){hello();renderQA()}
+function cfTab(k){document.querySelectorAll("[data-cf]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cf===k));$("cfConta").hidden=k!=="conta";$("cfSobre").hidden=k!=="sobre"}
+function cfPaint(){const nm=(store.get("gt_nome")||"").trim();$("cfName").value=nm;$("cfNameShow").textContent=nm||"Visitante";
+  $("cfAv").textContent=nm?nm.split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase():"?";
+  const th=document.documentElement.dataset.theme==="dark"?"dark":"light";document.querySelectorAll("[data-th]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.th===th))}
+function config(){cfPaint();$("cfOk").hidden=true}
+document.querySelectorAll("[data-cf]").forEach(b=>b.onclick=()=>cfTab(b.dataset.cf));
+document.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{setTheme(b.dataset.th);cfPaint()});
+const cfSaveName=()=>{store.set("gt_nome",$("cfName").value.trim().slice(0,40));cfPaint();$("cfOk").hidden=false};
+$("cfSave").onclick=cfSaveName;$("cfName").addEventListener("keydown",e=>{if(e.key==="Enter")cfSaveName()});
 /* Tema claro / escuro */
 function setTheme(t){const r=document.documentElement;if(t==="dark")r.dataset.theme="dark";else delete r.dataset.theme;
   store.set("gt_theme",t);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#0D1730":"#F7F9FC";
   $("themeBtn").setAttribute("aria-label",t==="dark"?"Mudar para modo claro":"Mudar para modo escuro")}
-$("themeBtn").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+$("themeBtn").onclick=()=>{setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");if(current==="config")cfPaint()};
 setTheme(document.documentElement.dataset.theme==="dark"?"dark":"light");
 /* Paleta (Ctrl+K) */
 let palRes=[],palSel=0;
