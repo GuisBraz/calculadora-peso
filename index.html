@@ -978,10 +978,7 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
   body.pp-printing .pp-t td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .pp-t tr{break-inside:avoid}
   html.pp-printing,html.pp-printing body{background:#fff!important;color-scheme:light!important}
-  body.pp-printing .pp-t td{padding:2px 4px}
   body.pp-printing::before,body.pp-printing::after{display:none!important}
-  body.pp-printing .pp-page{font-size:10px;zoom:.86}
-  body.pp-printing .pp-n1{--h:150px}body.pp-printing .pp-n2{--h:140px}
   body.pp-printing .pp-grid{break-inside:avoid}
 }
 .tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;margin-top:10px}
@@ -1011,13 +1008,16 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
 .pp-add{border:1.5px dashed var(--line2);border-radius:10px;min-height:136px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:var(--muted);font-size:12px;text-align:center;padding:8px}
 .pp-add b{font-size:26px;font-weight:300;color:var(--accent)}.pp-add:hover{border-color:var(--accent);color:var(--accent)}
 .pp-img{height:auto!important;min-height:120px;padding:6px!important}
-.pp-igrid{display:grid;gap:6px;grid-template-columns:repeat(var(--c,1),1fr)}
-.pp-igrid figure{margin:0;text-align:center}.pp-igrid figure>div{height:var(--h,240px);display:grid;place-items:center}
-.pp-igrid img{max-width:100%;max-height:100%!important;object-fit:contain}
+.pp-igrid{--H:250px;display:grid;gap:6px;grid-template-columns:repeat(var(--c,1),minmax(0,1fr));height:var(--H);grid-template-rows:repeat(var(--r,1),minmax(0,1fr))}
+.pp-igrid figure{margin:0;text-align:center;min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column}.pp-igrid figure>div{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pp-igrid img{display:block;max-width:100%;max-height:calc((var(--H) - (var(--r,1) - 1)*6px)/var(--r,1) - var(--cap,0px))!important;object-fit:contain}
 .pp-igrid figcaption{font-size:9.5px;color:#333;margin-top:2px}
-.pp-n1{--c:1;--h:240px}.pp-n2{--c:2;--h:210px}.pp-n3,.pp-n4{--c:2;--h:150px}.pp-n5,.pp-n6{--c:3;--h:130px}.pp-n7,.pp-n8,.pp-n9{--c:3;--h:105px}.pp-n10,.pp-n11,.pp-n12{--c:4;--h:95px}
 .tn-eps{margin:0;font-size:13px;color:var(--text)}.tn-eps b{color:var(--strong);font-size:15px}
 .pp-t td.pp-img:empty{height:120px!important}
+.pp-pm{font-size:10px}.pp-pm .pp-t td{padding:2px 4px}.pp-pm .pp-igrid{--H:205px}
+.pp-measure{position:absolute;left:-10000px;top:0;width:192mm;visibility:hidden}
+.pp-add:focus{outline:none;border:2px solid var(--accent);color:var(--accent);background:var(--royal-claro,rgba(37,84,199,.08));box-shadow:0 0 0 3px rgba(37,84,199,.15)}
+.pp-add .pp-add-t2{display:none}.pp-add:focus .pp-add-t1{display:none}.pp-add:focus .pp-add-t2{display:block}.pp-add small{font-size:10.5px;opacity:.8}
 </style>
 </head>
 <body>
@@ -1033,7 +1033,7 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
     </div>
     <button class="sb-search" id="sbSearch" title="Pesquisar (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Pesquisar</span><kbd>Ctrl K</kbd></button>
     <nav class="sb-nav" id="nav"></nav>
-    <div class="sb-foot">v9.4 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="sb-foot">v9.5 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
     <div class="sb-resize" id="sbResize" role="separator" aria-orientation="vertical" aria-label="Ajustar largura do menu" tabindex="0" title="Arraste para ajustar a largura · duplo clique volta ao padrão"></div>
   </aside>
   <div class="scrim" id="scrim"></div>
@@ -3620,11 +3620,16 @@ function ppImgs(){const lg=store.get("gt_pp_logo"),L=ppList();
   $("ppGal").innerHTML=L.map((m,i)=>`<figure class="pp-fig" data-i="${i}"><div class="pp-fimg"><img src="${m.src}" alt="Peça ${i+1}"><span>${i+1}</span>
       <button class="pp-x" data-x="${i}" title="Remover" type="button">×</button></div>
       <div class="pp-fbar"><button class="link-btn" data-mv="-1" title="Mover para a esquerda" type="button"${i?"":" disabled"}>‹</button><input class="pp-cap" data-c="${i}" value="${esc(m.cap||"")}" placeholder="Legenda (opcional)"><button class="link-btn" data-mv="1" title="Mover para a direita" type="button"${i<L.length-1?"":" disabled"}>›</button></div></figure>`).join("")
-    +(L.length<PP_MAX?`<label class="pp-add"><input type="file" accept="image/*" multiple hidden class="pp-addin"><b>+</b><span>Adicionar ou colar (Ctrl+V)</span></label>`:"");
+    +(L.length<PP_MAX?`<div class="pp-add" tabindex="0" role="button" title="1 clique: selecionar e colar com Ctrl+V · 2º clique ou Enter: escolher arquivo"><input type="file" accept="image/*" multiple hidden class="pp-addin"><b>+</b><span class="pp-add-t1">Clique para colar (Ctrl+V)</span><span class="pp-add-t2">Pronto: cole com Ctrl+V<br><small>clique de novo ou Enter para escolher arquivo</small></span></div>`:"");
   $("ppGal").querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{const L=ppList();L.splice(+b.dataset.x,1);store.set("gt_pp_imgs",L);ppImgs()});
   $("ppGal").querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{const i=+b.closest("figure").dataset.i,j=i+ +b.dataset.mv,L=ppList();[L[i],L[j]]=[L[j],L[i]];store.set("gt_pp_imgs",L);ppImgs()});
   $("ppGal").querySelectorAll("[data-c]").forEach(inp=>inp.addEventListener("input",()=>{const L=ppList();L[+inp.dataset.c].cap=inp.value;store.set("gt_pp_imgs",L);ppLive()}));
-  const ad=$("ppGal").querySelector(".pp-addin");if(ad)ad.onchange=e=>{ppAddFiles(e.target.files)};
+  const ad=$("ppGal").querySelector(".pp-addin"),tl=$("ppGal").querySelector(".pp-add");
+  if(ad){const foc=document.activeElement&&document.activeElement.classList.contains("pp-add");ad.onchange=e=>{ppAddFiles(e.target.files);e.target.value=""};let ja=false;
+    tl.addEventListener("mousedown",()=>{ja=document.activeElement===tl});
+    tl.addEventListener("click",e=>{if(e.target===ad)return;if(ja)ad.click();else tl.focus()});
+    tl.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();ad.click()}});
+    if(foc)tl.focus()}
   if(typeof ppHtml==="function")ppLive()}
 function ppRead(file,max,type,q,cb){if(!file)return;const fr=new FileReader();fr.onload=()=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");
   c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const g=c.getContext("2d");if(type==="image/jpeg"){g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height)}g.drawImage(img,0,0,c.width,c.height);
@@ -3638,6 +3643,7 @@ $("ppImg").onchange=e=>{ppAddFiles(e.target.files);e.target.value=""};
 $("ppLogoDel").onclick=()=>{store.set("gt_pp_logo",null);ppImgs()};$("ppImgDel").onclick=()=>{store.set("gt_pp_imgs",[]);ppImgs()};
 
 /* ---- relatório: Procedimento de Pintura (A4) ---- */
+function ppGrid(ims){const n=ims.length,c=n<2?1:n<5?2:n<10?3:4,r=Math.ceil(n/c),cap=ims.some(m=>m.cap)||n>1?13:0;return `--c:${c};--r:${r};--cap:${cap}px`}
 const PP_FOOT="Gerado no Guia Técnico — Caldeiraria e Usinagem · Desenvolvido por Guilherme dos Santos Braz — Técnico de processos e estudante de engenharia mecânica";
 function ppHtml(){
   const A=parseNum(TN.a),pd=parseNum(TN.perda),lg=store.get("gt_pp_logo"),ims=ppList(),e=s=>esc(s||""),dt=PP.data?PP.data.split("-").reverse().join("/"):"";
@@ -3659,7 +3665,7 @@ function ppHtml(){
   <table class="pp-t"><tr><td class="pp-sec">Preparação da Superfície</td></tr>${prep.map(s=>`<tr><td class="c sm">${e(s)}</td></tr>`).join("")||`<tr><td>&nbsp;</td></tr>`}</table>
   <table class="pp-t"><tr><td colspan="8" class="pp-bar">Revestimento ( Aplicação das Tintas )</td></tr>
    <tr class="pp-th"><td class="c" style="width:6%">Item</td><td colspan="4" class="c">Descrição</td><td class="c" style="width:9%">Nº D</td><td class="c" style="width:9%">µm / D</td><td class="c" style="width:10%">Total µm</td></tr>${it}${rows.length?`<tr class="pp-it"><td colspan="7" class="b" style="text-align:right;background:#D9E2F3">Espessura final do esquema (EPS total)</td><td class="c r b" style="background:#D9E2F3">${nf(rows.reduce((a,x)=>a+(x.c.tot||0),0),0)} µm</td></tr>`:""}</table>
-  <table class="pp-t"><tr><td class="pp-bar">${ims.length>1?"Imagens das peças a serem pintadas":"Imagem da peça a ser pintada"}</td></tr><tr><td class="pp-img">${ims.length?`<div class="pp-igrid pp-n${Math.min(ims.length,12)}">${ims.map((m,i)=>`<figure><div><img src="${m.src}" alt=""></div>${ims.length>1||m.cap?`<figcaption>${ims.length>1?(i+1)+(m.cap?" · ":""):""}${e(m.cap)}</figcaption>`:""}</figure>`).join("")}</div>`:""}</td></tr></table>
+  <table class="pp-t"><tr><td class="pp-bar">${ims.length>1?"Imagens das peças a serem pintadas":"Imagem da peça a ser pintada"}</td></tr><tr><td class="pp-img">${ims.length?`<div class="pp-igrid" style="${ppGrid(ims)}">${ims.map((m,i)=>`<figure><div><img src="${m.src}" alt=""></div>${ims.length>1||m.cap?`<figcaption>${ims.length>1?(i+1)+(m.cap?" · ":""):""}${e(m.cap)}</figcaption>`:""}</figure>`).join("")}</div>`:""}</td></tr></table>
   <table class="pp-t"><tr><td class="pp-bar">NOTAS</td></tr>${notas.map(s=>`<tr><td class="c r b sm">${e(s)}</td></tr>`).join("")}${fichas.map(s=>`<tr><td class="c xs">${e(s)}</td></tr>`).join("")}${!notas.length&&!fichas.length?"<tr><td>&nbsp;</td></tr>":""}</table>
   <div class="pp-grid">
    <table class="pp-t"><tr><td colspan="3" class="pp-sec2">Cálculo para Quantidade de Tintas</td></tr>
@@ -3678,7 +3684,11 @@ function ppHtml(){
   <div class="pp-foot">${PP_FOOT}</div></div>`;
 }
 $("ppGerar").onclick=()=>{$("ppPrev").hidden=false;$("ppPrevBox").innerHTML=ppHtml();$("ppPrev").scrollIntoView({block:"start"})};
-$("ppImprimir").onclick=()=>{$("ppPrint").innerHTML=`<table class="pp-wrap"><thead><tr><td class="pp-sp-t"></td></tr></thead><tfoot><tr><td class="pp-sp-b"></td></tr></tfoot><tbody><tr><td>${ppHtml()}</td></tr></tbody></table><div class="pp-pfoot">${PP_FOOT}</div>`;
+$("ppImprimir").onclick=()=>{const ms=document.createElement("div");ms.className="pp-measure";ms.innerHTML=ppHtml();document.body.appendChild(ms);
+  const pgEl=ms.querySelector(".pp-page");pgEl.classList.add("pp-pm");const avail=276*96/25.4-4,h=pgEl.scrollHeight;ms.remove();
+  const z=Math.min(1,avail/h);
+  $("ppPrint").innerHTML=`<table class="pp-wrap"><thead><tr><td class="pp-sp-t"></td></tr></thead><tfoot><tr><td class="pp-sp-b"></td></tr></tfoot><tbody><tr><td>${ppHtml()}</td></tr></tbody></table><div class="pp-pfoot">${PP_FOOT}</div>`;
+  const pe=$("ppPrint").querySelector(".pp-page");pe.classList.add("pp-pm");if(z<1)pe.style.zoom=z.toFixed(3);
   const tit=document.title,nome=(PP.num||"").trim().replace(/[\\/:*?"<>|]+/g,"-");if(nome)document.title=nome;
   document.body.classList.add("pp-printing");document.documentElement.classList.add("pp-printing");const done=()=>{document.title=tit;document.body.classList.remove("pp-printing");document.documentElement.classList.remove("pp-printing");window.removeEventListener("afterprint",done)};
   window.addEventListener("afterprint",done);setTimeout(()=>window.print(),60)};
