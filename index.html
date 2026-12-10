@@ -1024,6 +1024,12 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
 .tn-embl span{color:var(--text)}.tn-embl b{color:var(--strong);font-size:15px}.tn-embl small{color:var(--muted);text-align:right;font-size:11.5px}
 .tl-falta .c-inp,.tl-falta .c-sel{border-color:#E8A33A!important;box-shadow:0 0 0 3px rgba(232,163,58,.18)}
 .tl-card.tl-hl{box-shadow:0 0 0 3px var(--accent);transition:box-shadow .3s}
+.tl-busca{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;flex:1 1 520px}
+.tl-fil{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:2px}
+.tl-secs{margin-top:8px}.tl-secs .grp-sec{display:flex;align-items:center;justify-content:center;gap:8px}
+.tl-n{font-size:12px;font-weight:600;color:var(--accent);background:var(--ciano-claro);border-radius:999px;padding:2px 8px}
+.tl-row{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;padding-bottom:26px;border-bottom:1px solid var(--divisor)}
+.tl-row:last-child{border-bottom:0}.tl-row .tl-card{flex:0 1 330px;min-width:0}
 </style>
 </head>
 <body>
@@ -1039,7 +1045,7 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
     </div>
     <button class="sb-search" id="sbSearch" title="Pesquisar (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Pesquisar</span><kbd>Ctrl K</kbd></button>
     <nav class="sb-nav" id="nav"></nav>
-    <div class="sb-foot">v9.8 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="sb-foot">v9.9 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
     <div class="sb-resize" id="sbResize" role="separator" aria-orientation="vertical" aria-label="Ajustar largura do menu" tabindex="0" title="Arraste para ajustar a largura · duplo clique volta ao padrão"></div>
   </aside>
   <div class="scrim" id="scrim"></div>
@@ -1523,7 +1529,8 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
 
   <div id="tnPaneLib" hidden>
     <div class="mini-in" style="justify-content:space-between;align-items:flex-end">
-      <label class="c-f" style="flex:1 1 280px;max-width:420px">Buscar<div class="c-inp"><input id="tlQ" type="text" placeholder="nome, fabricante, tipo…"></div></label>
+      <div class="tl-busca"><label class="c-f" style="flex:1 1 260px;max-width:380px">Buscar<div class="c-inp"><input id="tlQ" type="text" placeholder="nome, fabricante, tipo…"></div></label>
+        <div class="tl-fil" role="group" aria-label="Filtrar por função"><button type="button" class="cf-tab" data-tlf="Fundo" aria-pressed="false">Fundo</button><button type="button" class="cf-tab" data-tlf="Intermediária" aria-pressed="false">Intermediária</button><button type="button" class="cf-tab" data-tlf="Acabamento" aria-pressed="false">Acabamento</button></div></div>
       <div class="mini-in">
         <button class="btn" id="tlNova" type="button">+ Cadastrar tinta</button>
         <label class="btn ghost" title="Lê o PDF da ficha técnica e preenche o cadastro para você conferir">Ler ficha técnica (PDF)<input type="file" id="tlPdf" accept="application/pdf,.pdf" hidden></label>
@@ -1537,7 +1544,7 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
       <div class="pp-form" id="tlFields"></div>
       <div class="mini-in" style="margin-top:12px"><button class="btn" id="tlSalvar" type="button">Salvar</button><button class="btn ghost" id="tlCancel" type="button">Cancelar</button></div>
     </div>
-    <div class="tl-grid" id="tlBody"></div>
+    <div id="tlBody" class="tl-secs"></div>
     <p class="src" style="margin-top:18px">Dados das fichas técnicas dos fabricantes (Sherwin-Williams e Renner) a 25 °C. Tintas cadastradas por você ficam neste navegador; use Exportar/Importar para levar para outro computador. Sempre confira a ficha técnica vigente do fabricante.</p>
   </div>
 </section>
@@ -3727,14 +3734,18 @@ $("ppImprimir").onclick=()=>{const ms=document.createElement("div");ms.className
 $("ppKg").value=PP.kg||"";$("ppKg").addEventListener("input",()=>{PP.kg=$("ppKg").value;tnSave();ppLive()});
 
 /* ---- biblioteca ---- */
+let TL_FIL=store.get("gt_tl_fil")||[];
+document.querySelectorAll("[data-tlf]").forEach(b=>{b.setAttribute("aria-pressed",TL_FIL.includes(b.dataset.tlf));b.onclick=()=>{const f=b.dataset.tlf;TL_FIL=TL_FIL.includes(f)?TL_FIL.filter(x=>x!==f):[...TL_FIL,f];
+  document.querySelectorAll("[data-tlf]").forEach(x=>x.setAttribute("aria-pressed",TL_FIL.includes(x.dataset.tlf)));store.set("gt_tl_fil",TL_FIL);tnLib()}});
 function tnLib(){
-  const q=sNorm($("tlQ").value),rows=tnAll().filter(t=>!q||sNorm([t.nome,t.fab,t.tipo,t.fn].join(" ")).includes(q));
+  const q=sNorm($("tlQ").value),fs=TL_FIL,rows=tnAll().filter(t=>(!q||sNorm([t.nome,t.fab,t.tipo,t.fn].join(" ")).includes(q))&&(!fs.length||fs.includes(t.fn)));
   const kv=(k,v)=>`<div><small>${k}</small><span>${v}</span></div>`;
-  $("tlBody").innerHTML=rows.map(t=>`<article class="tl-card"><header><div><b>${esc(t.nome)}</b><small>${esc(t.fab||"")}</small></div><span class="tl-fn tl-${sNorm(t.fn).slice(0,3)}">${t.fn}</span></header>
+  const card=t=>`<article class="tl-card"><header><div><b>${esc(t.nome)}</b><small>${esc(t.fab||"")}</small></div><span class="tl-fn tl-${sNorm(t.fn).slice(0,3)}">${t.fn}</span></header>
     <p class="tl-tipo">${esc(t.tipo||"")}${t.cor?` · <i>${esc(t.cor)}</i>`:""}</p>
     <div class="tl-kv">${kv("Sólidos por volume",nf(t.sv,0)+"%")}${kv("EPS",(t.epsMax>t.epsMin?nf(t.epsMin,0)+" a "+nf(t.epsMax,0):nf(t.epsMin,0))+" µm")}${kv("RT médio",nf(t.sv*10/((t.epsMin+t.epsMax)/2),1)+" m²/L")}
       ${kv("Mistura",esc(t.mist||"–"))}${kv("Diluente",esc(t.dil||"–")+(t.dilMax>0?" · até "+nf(t.dilMax,0)+"%":""))}${kv("Pot-life",esc(t.pot||"–"))}${kv("Repintura mín / máx",esc(t.repMin||"–")+" / "+esc(t.repMax||"–"))}${kv("Peso específico",t.pe?nf(t.pe,2)+" kg/L":"–")}</div>
-    <footer>${t.user?`<span class="ex-r">cadastrada por você</span><span><button class="link-btn" data-ed="${t.id}">editar</button> <button class="link-btn" data-rm="${t.id}">excluir</button></span>`:`<small>Ficha: ${esc(t.ficha)}</small>`}</footer></article>`).join("")||`<p class="empty">Nenhuma tinta encontrada.</p>`;
+    <footer>${t.user?`<span class="ex-r">cadastrada por você</span><span><button class="link-btn" data-ed="${t.id}">editar</button> <button class="link-btn" data-rm="${t.id}">excluir</button></span>`:`<small>Ficha: ${esc(t.ficha)}</small>`}</footer></article>`;
+  $("tlBody").innerHTML=TN_FN.map(fn=>{const R=rows.filter(t=>t.fn===fn);return R.length?`<div class="grp-sec">${fn==="Intermediária"?"Intermediárias":fn}<span class="tl-n">${R.length}</span></div><div class="tl-row">${R.map(card).join("")}</div>`:""}).join("")||`<p class="empty">Nenhuma tinta encontrada.</p>`;
   $("tlCount").textContent=`${rows.length} tinta${rows.length===1?"":"s"} · ${TN_LIB.length} das fichas técnicas + ${tnUser().length} cadastradas por você`;
   $("tlBody").querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>tlForm(tnUser().find(t=>t.id===b.dataset.ed)));
   $("tlBody").querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{store.set("gt_tintas",tnUser().filter(t=>t.id!==b.dataset.rm));tnLib()});
@@ -3752,7 +3763,7 @@ $("tlSalvar").onclick=()=>{const o={};$("tlFields").querySelectorAll("[data-f]")
   if(!o.epsMax)o.epsMax=o.epsMin;if(o.dilMax==null)o.dilMax=10;o.id=$("tlForm").dataset.id||"u"+Date.now().toString(36);
   const L=tnUser().filter(t=>t.id!==o.id);L.push(o);store.set("gt_tintas",L);$("tlForm").hidden=true;$("tlMsg").textContent="";tnLib()};
 $("tlQ").addEventListener("input",tnLib);
-function tlMostra(id){const t=tnAll().find(x=>x.id===id);if(!t)return;$("tlQ").value=t.nome;tnLib();const c=$("tlBody").querySelector(".tl-card");if(c){c.classList.add("tl-hl");setTimeout(()=>c.classList.remove("tl-hl"),1800)}}
+function tlMostra(id){const t=tnAll().find(x=>x.id===id);if(!t)return;if(TL_FIL.length&&!TL_FIL.includes(t.fn)){TL_FIL=[];store.set("gt_tl_fil",[]);document.querySelectorAll("[data-tlf]").forEach(x=>x.setAttribute("aria-pressed","false"))}$("tlQ").value=t.nome;tnLib();const c=$("tlBody").querySelector(".tl-card");if(c){c.classList.add("tl-hl");setTimeout(()=>c.classList.remove("tl-hl"),1800)}}
 $("tlExp").onclick=()=>{const blob=new Blob([JSON.stringify(tnUser(),null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="minhas-tintas.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 $("tlImp").onchange=e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{try{const L=JSON.parse(fr.result);if(!Array.isArray(L))throw 0;
   const cur=tnUser(),ids=new Set(cur.map(t=>t.id));let ok=0,rep=[];L.forEach(t=>{if(!(t&&t.nome&&t.sv))return;const k=tnKey(t.nome);if([...TN_LIB,...cur].some(x=>tnKey(x.nome)===k)){rep.push(t.nome);return}
