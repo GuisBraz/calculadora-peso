@@ -1033,7 +1033,7 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
     </div>
     <button class="sb-search" id="sbSearch" title="Pesquisar (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Pesquisar</span><kbd>Ctrl K</kbd></button>
     <nav class="sb-nav" id="nav"></nav>
-    <div class="sb-foot">v9.5 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="sb-foot">v9.6 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
     <div class="sb-resize" id="sbResize" role="separator" aria-orientation="vertical" aria-label="Ajustar largura do menu" tabindex="0" title="Arraste para ajustar a largura · duplo clique volta ao padrão"></div>
   </aside>
   <div class="scrim" id="scrim"></div>
@@ -3523,6 +3523,7 @@ document.body.appendChild($("ppPrint"));
 // Biblioteca fixa (fichas técnicas Sherwin-Williams enviadas pelo Gui). Tempos a 25 °C.
 const TN_LIB=[
  {id:"zc85",nome:"ZINC CLAD II (85)",fab:"Sherwin-Williams",tipo:"Fundo inorgânico rico em zinco (etil silicato de zinco), bicomponente",fn:"Fundo",cor:"Cinza esverdeado",sv:62,epsMin:50,epsMax:100,mist:"A (base) 2,720 L + B (pó de zinco) 6,291 kg",dil:"Diluente 930 (abaixo de 27 °C) / 927 (acima de 27 °C)",dilMax:10,pot:"8 h",repMin:"18 h",repMax:"sem limite",pe:2.5,ficha:"Zinc Clad II (85) — fundo"},
+ {id:"sp530",nome:"MACROPOXY SP 530",fab:"Sherwin-Williams",tipo:"Primer epóxi-isocianato promotor de aderência (galvanizado, não ferrosos, PRFV), bicomponente",fn:"Fundo",cor:"Branca, azul, cinza, preta e vermelho óxido",sv:24,epsMin:20,epsMax:30,mist:"15,4 : 1 em volume (17,7 : 1 em peso)",dil:"Diluente 198.908 (não necessita diluição)",dilMax:0,pot:"8 h",repMin:"6 h",repMax:"30 dias",pe:null,ficha:"Macropoxy SP 530 — rev. 03/08/2026"},
  {id:"sd80",nome:"SUMADUR 80 PRIMER",fab:"Sherwin-Williams",tipo:"Primer epóxi poliamida de alta espessura com fosfato de zinco",fn:"Intermediária",cor:"Vermelho, cinza, branco, amarelo",sv:78,epsMin:75,epsMax:125,mist:"1 : 1 em volume",dil:"Diluente 198.968",dilMax:10,pot:"4 h",repMin:"4 h",repMax:"20 h",pe:null,ficha:"Sumadur 80 Primer — rev. 30/11/2021"},
  {id:"mp646",nome:"MACROPOXY 646",fab:"Sherwin-Williams",tipo:"Epóxi mastic poliamida de cura rápida, alto sólidos, alta espessura",fn:"Intermediária",cor:"Branco, preto e ampla gama",sv:72,epsMin:125,epsMax:250,mist:"1 : 1 em volume",dil:"Diluente 198.908, 198.951 ou 198.968",dilMax:10,pot:"4 h",repMin:"8 h (4 h como intermediário)",repMax:"1 ano",pe:1.55,ficha:"Macropoxy 646 FC — rev. 25/02/2025 (75 a 250 µm como intermediário)"},
  {id:"mp4600",nome:"MACROPOXY 4600",fab:"Sherwin-Williams",tipo:"Primer epóxi inibidor de corrosão, alto sólidos",fn:"Fundo",cor:"Cinza e cores sob consulta",sv:80,epsMin:75,epsMax:250,mist:"4 : 1 em volume",dil:"Diluente 198.908",dilMax:2,pot:"1,5 h",repMin:"2 h",repMax:"6 meses",pe:1.6,ficha:"Macropoxy 4600 — rev. 08/03/2025"},
@@ -3573,7 +3574,7 @@ function tinta(){
       <td><button class="del" title="Remover" aria-label="Remover tinta ${i+1}">×</button></td></tr>`}).join("");
   $("tnBody").querySelectorAll(".tn-in").forEach(inp=>{const ev=inp.tagName==="SELECT"?"change":"input";inp.addEventListener(ev,()=>{const i=+inp.closest("tr").dataset.i,k=inp.dataset.k,r=TN.rows[i];r[k]=inp.value;
     if(k==="tid"){const L=tnFind(inp.value);if(L){r.nome=L.nome;r.sv=String(L.sv).replace(".",",");r.fn=L.fn;r.dil=String(Math.min(L.dilMax,parseNum(TN.dilPad)||L.dilMax));
-      const ep=parseNum(r.eps);if(!(ep>=L.epsMin&&ep<=L.epsMax))r.eps=String(L.epsMin);if(!r.cor)r.cor=L.cor.split(/[,e] /)[0]}tinta();return}
+      const ep=parseNum(r.eps);if(!(ep>=L.epsMin&&ep<=L.epsMax))r.eps=String(L.epsMin);r.cor=(L.cor||"").split(/,| e /)[0].trim()}tinta();return}
     if(k==="fn"){tnSave();return}tnRefresh()})});
   $("tnBody").querySelectorAll(".del").forEach(b=>b.onclick=()=>{TN.rows.splice(+b.closest("tr").dataset.i,1);tinta()});
   tnRefresh();
@@ -3701,9 +3702,9 @@ function tnLib(){
   $("tlBody").innerHTML=rows.map(t=>`<article class="tl-card"><header><div><b>${esc(t.nome)}</b><small>${esc(t.fab||"")}</small></div><span class="tl-fn tl-${sNorm(t.fn).slice(0,3)}">${t.fn}</span></header>
     <p class="tl-tipo">${esc(t.tipo||"")}${t.cor?` · <i>${esc(t.cor)}</i>`:""}</p>
     <div class="tl-kv">${kv("Sólidos por volume",nf(t.sv,0)+"%")}${kv("EPS",nf(t.epsMin,0)+" a "+nf(t.epsMax,0)+" µm")}${kv("RT médio",nf(t.sv*10/((t.epsMin+t.epsMax)/2),1)+" m²/L")}
-      ${kv("Mistura",esc(t.mist||"–"))}${kv("Diluente",esc(t.dil||"–")+" · até "+nf(t.dilMax,0)+"%")}${kv("Pot-life",esc(t.pot||"–"))}${kv("Repintura mín / máx",esc(t.repMin||"–")+" / "+esc(t.repMax||"–"))}${kv("Peso específico",t.pe?nf(t.pe,2)+" kg/L":"–")}</div>
+      ${kv("Mistura",esc(t.mist||"–"))}${kv("Diluente",esc(t.dil||"–")+(t.dilMax>0?" · até "+nf(t.dilMax,0)+"%":""))}${kv("Pot-life",esc(t.pot||"–"))}${kv("Repintura mín / máx",esc(t.repMin||"–")+" / "+esc(t.repMax||"–"))}${kv("Peso específico",t.pe?nf(t.pe,2)+" kg/L":"–")}</div>
     <footer>${t.user?`<span class="ex-r">cadastrada por você</span><span><button class="link-btn" data-ed="${t.id}">editar</button> <button class="link-btn" data-rm="${t.id}">excluir</button></span>`:`<small>Ficha: ${esc(t.ficha)}</small>`}</footer></article>`).join("")||`<p class="empty">Nenhuma tinta encontrada.</p>`;
-  $("tlCount").textContent=`${rows.length} tintas · ${TN_LIB.length} das fichas técnicas + ${tnUser().length} cadastradas por você`;
+  $("tlCount").textContent=`${rows.length} tinta${rows.length===1?"":"s"} · ${TN_LIB.length} das fichas técnicas + ${tnUser().length} cadastradas por você`;
   $("tlBody").querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>tlForm(tnUser().find(t=>t.id===b.dataset.ed)));
   $("tlBody").querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{store.set("gt_tintas",tnUser().filter(t=>t.id!==b.dataset.rm));tnLib()});
 }
