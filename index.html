@@ -1018,6 +1018,11 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
 .pp-measure{position:absolute;left:-10000px;top:0;width:192mm;visibility:hidden}
 .pp-add:focus{outline:none;border:2px solid var(--accent);color:var(--accent);background:var(--royal-claro,rgba(37,84,199,.08));box-shadow:0 0 0 3px rgba(37,84,199,.15)}
 .pp-add .pp-add-t2{display:none}.pp-add:focus .pp-add-t1{display:none}.pp-add:focus .pp-add-t2{display:block}.pp-add small{font-size:10.5px;opacity:.8}
+.mu{text-transform:none}
+.tn-embl{display:flex;flex-direction:column;gap:4px;margin:4px 0 2px}.tn-embl:empty{display:none}
+.tn-embl div{display:grid;grid-template-columns:1fr auto 64px;gap:12px;align-items:baseline;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--divisor)}
+.tn-embl span{color:var(--text)}.tn-embl b{color:var(--strong);font-size:15px}.tn-embl small{color:var(--muted);text-align:right;font-size:11.5px}
+.tl-falta .c-inp,.tl-falta .c-sel{border-color:#E8A33A!important;box-shadow:0 0 0 3px rgba(232,163,58,.18)}
 </style>
 </head>
 <body>
@@ -1033,7 +1038,7 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
     </div>
     <button class="sb-search" id="sbSearch" title="Pesquisar (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Pesquisar</span><kbd>Ctrl K</kbd></button>
     <nav class="sb-nav" id="nav"></nav>
-    <div class="sb-foot">v9.6 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="sb-foot">v9.7 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
     <div class="sb-resize" id="sbResize" role="separator" aria-orientation="vertical" aria-label="Ajustar largura do menu" tabindex="0" title="Arraste para ajustar a largura · duplo clique volta ao padrão"></div>
   </aside>
   <div class="scrim" id="scrim"></div>
@@ -1467,6 +1472,7 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
       <h3>Total do esquema</h3>
       <div class="c-big"><div><small>Tinta (prático)</small><b id="tnTot">–</b><i>L</i></div><div><small>Embalagens</small><b id="tnEmbN">–</b><i id="tnEmbU"></i></div></div>
       <div class="c-big"><div><small>Teórico (sem perda)</small><b id="tnTotT">–</b><i>L</i></div><div><small>Diluente</small><b id="tnDil">–</b><i>L</i></div></div>
+      <div class="tn-embl" id="tnEmbL"></div>
       <p class="tn-eps">Espessura final do esquema: <b id="tnEpsT">–</b> µm</p>
       <p class="tn-cus" id="tnCusT"></p>
       <div class="c-formula">RT = SV × 10 / EPS  ·  RP = RT × (1 − perda)  ·  EPU = EPS × 100 / SV  ·  Litros = Área / RP × demãos  ·  Diluente = % × litros</div>
@@ -1476,7 +1482,7 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
   <div class="section-title" style="margin-top:28px">Esquema de pintura</div>
   <div class="table-wrap"><table class="tn-t">
     <thead><tr><th class="n">#</th><th>Função</th><th>Tinta (biblioteca)</th><th>Cor</th><th class="n">SV %</th><th class="n">EPS µm/dem.</th><th class="n">Demãos</th><th class="n">Dil. %</th><th class="n tn-c">Tinta R$/L</th><th class="n tn-c">Dil. R$/L</th>
-      <th class="n bl">EPU µm</th><th class="n">RT m²/L</th><th class="n">RP m²/L</th><th class="n">Teórico L</th><th class="n">Prático L</th><th class="n">Embal.</th><th class="n">Diluente L</th><th class="n tn-c">Custo</th><th></th></tr></thead>
+      <th class="n bl">EPU µm</th><th class="n">RT m²/L</th><th class="n">RP m²/L</th><th class="n">Teórico L</th><th class="n">Prático L</th><th class="n" id="tnEmbH">Galões</th><th class="n">Diluente L</th><th class="n tn-c">Custo</th><th></th></tr></thead>
     <tbody id="tnBody"></tbody></table></div>
   <button class="btn ghost" id="tnAdd">+ Adicionar tinta</button>
   <p class="src" style="margin-top:18px">Escolha a tinta na biblioteca para preencher SV, função e diluente pela ficha técnica; a EPS em vermelho está fora da faixa da ficha. Método de Celso Gnecco (Sherwin-Williams). A primeira demão consome mais em superfície rugosa ou com pites.</p>
@@ -1519,6 +1525,7 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
       <label class="c-f" style="flex:1 1 280px;max-width:420px">Buscar<div class="c-inp"><input id="tlQ" type="text" placeholder="nome, fabricante, tipo…"></div></label>
       <div class="mini-in">
         <button class="btn" id="tlNova" type="button">+ Cadastrar tinta</button>
+        <label class="btn ghost" title="Lê o PDF da ficha técnica e preenche o cadastro para você conferir">Ler ficha técnica (PDF)<input type="file" id="tlPdf" accept="application/pdf,.pdf" hidden></label>
         <button class="btn ghost" id="tlExp" type="button">Exportar minhas tintas</button>
         <label class="btn ghost">Importar<input type="file" id="tlImp" accept=".json,application/json" hidden></label>
       </div>
@@ -3579,13 +3586,19 @@ function tinta(){
   $("tnBody").querySelectorAll(".del").forEach(b=>b.onclick=()=>{TN.rows.splice(+b.closest("tr").dataset.i,1);tinta()});
   tnRefresh();
 }
+function tnEmbNome(emb){return emb<1?{s:"quarto",p:"quartos"}:emb>10?{s:"balde",p:"baldes"}:{s:"galão",p:"galões"}}
 function tnRefresh(){
   const A=parseNum($("tnA").value),pd=parseNum($("tnPerda").value),emb=parseFloat($("tnEmb").value);let tLp=0,tLd=0,tC=0,tLt=0,ok=A>0&&pd>=0&&pd<100;
-  $("tnBody").querySelectorAll("tr").forEach((tr,i)=>{const c=tnCalc(TN.rows[i],A,pd),set=(k,v)=>{tr.querySelector(`[data-o="${k}"]`).textContent=v};
+  $("tnBody").querySelectorAll("tr").forEach((tr,i)=>{const L=tnFind(TN.rows[i].tid),ei=tr.querySelector('[data-k="eps"]'),ev=parseNum(ei.value),fora=!!L&&ev>0&&(ev<L.epsMin||ev>L.epsMax);
+    ei.classList.toggle("tn-warn",fora);ei.title=fora?`Fora da faixa da ficha: ${L.epsMin} a ${L.epsMax} µm por demão`:"";
+    const c=tnCalc(TN.rows[i],A,pd),set=(k,v)=>{tr.querySelector(`[data-o="${k}"]`).textContent=v};
     set("epu",nf(c.epu,0));set("rt",nf(c.Rt,2));set("rp",nf(c.Rp,2));set("lt",nf(c.Lt,1));set("lp",nf(c.Lp,1));set("gl",Number.isFinite(c.Lp)?String(Math.ceil(c.Lp/emb-1e-9)):"–");set("ld",nf(c.Ld,1));set("cus",c.cus>0?"R$ "+nf(c.cus,2):"–");
     if(Number.isFinite(c.Lp)){tLp+=c.Lp;tLt+=c.Lt;tLd+=c.Ld||0;tC+=c.cus}});
   $("tnTot").textContent=ok&&tLp>0?nf(tLp,1):"–";$("tnTotT").textContent=ok&&tLt>0?nf(tLt,1):"–";$("tnDil").textContent=ok?nf(tLd,1):"–";
   $("tnEmbN").textContent=ok&&tLp>0?String(TN.rows.reduce((a,r)=>{const c=tnCalc(r,A,pd);return a+(Number.isFinite(c.Lp)?Math.ceil(c.Lp/emb-1e-9):0)},0)):"–";$("tnEmbU").textContent=`× ${dec(String(emb))} L`;
+  const en=tnEmbNome(emb);$("tnEmbH").textContent=en.p.charAt(0).toUpperCase()+en.p.slice(1);
+  $("tnEmbL").innerHTML=ok?TN.rows.map(r=>{const c=tnCalc(r,A,pd),L=tnFind(r.tid),nm=esc(L?L.nome:(r.nome||"Tinta sem nome"));if(!Number.isFinite(c.Lp))return"";const k=Math.ceil(c.Lp/emb-1e-9);
+    return `<div><span>${nm}</span><b>${k} ${k===1?en.s:en.p}</b><small>${nf(c.Lp,1)} L</small></div>`}).join(""):"";
   $("tnEpsT").textContent=nf(TN.rows.reduce((a,r)=>{const c=tnCalc(r,A,pd);return a+(Number.isFinite(c.tot)?c.tot:0)},0),0);
   $("tnCusT").textContent=tC>0?"R$ "+nf(tC,2)+(A>0?` · R$ ${nf(tC/A,2)}/m²`:""):"";
   $("tnNote").textContent=ok?`${TN.rows.length} tinta(s) · perda ${nf(pd,0)}% (aproveitamento ${nf((100-pd)/100,2)}) · ${nf(A,1)} m² · embalagens contadas por tinta.`:"Informe a área e uma perda entre 0 e 99%.";
@@ -3653,7 +3666,8 @@ function ppHtml(){
   const it=rows.map((x,i)=>`<tr class="pp-it"><td rowspan="3" class="c b">${i+1}</td><td class="b" style="white-space:nowrap">${x.r.fn} :</td><td colspan="2" class="b">${e(x.L?x.L.nome:x.r.nome)}</td><td class="c b">Fabricante</td><td class="c b r">${nf(x.c.n,0)}</td><td class="c b r">${nf(x.c.eps,0)}</td><td class="c b r">${nf(x.c.tot,0)}</td></tr>
     <tr><td class="b">Descrição :</td><td colspan="2">${e(x.L?x.L.tipo:"")}</td><td rowspan="2" class="c b r">${e(x.L?x.L.fab:"")}</td><td></td><td></td><td></td></tr>
     <tr><td class="b">Cor :</td><td colspan="2">${e(x.r.cor)}</td><td></td><td></td><td></td></tr>`).join("")||`<tr><td colspan="8" class="c">Nenhuma tinta no esquema.</td></tr>`;
-  const calc=rows.map((x,i)=>`<tr><td class="c">${i+1}</td><td class="c r">${nf(x.c.sv,0)}</td><td class="c r">${nf(x.c.eps,0)}</td><td class="c r">${nf(x.c.epu,1)}</td><td class="c r">${nf(x.c.Rt,2)}</td><td class="c r">${nf(x.c.Rp,2)}</td><td class="c r">${nf(x.c.Lt,1)}</td><td class="c r">${nf(x.c.Lp,1)}</td></tr>`).join("");
+  const embR=parseFloat(TN.emb)||3.6,enR=tnEmbNome(embR);
+  const calc=rows.map((x,i)=>`<tr><td class="c">${i+1}</td><td class="c r">${nf(x.c.sv,0)}</td><td class="c r">${nf(x.c.eps,0)}</td><td class="c r">${nf(x.c.epu,1)}</td><td class="c r">${nf(x.c.Rt,2)}</td><td class="c r">${nf(x.c.Rp,2)}</td><td class="c r">${nf(x.c.Lt,1)}</td><td class="c r">${nf(x.c.Lp,1)}</td><td class="c r b">${Number.isFinite(x.c.Lp)?Math.ceil(x.c.Lp/embR-1e-9):"–"}</td></tr>`).join("");
   const solv=rows.map((x,i)=>`<tr><td class="c">${i+1}</td><td>${e(x.L?x.L.dil:"Diluente recomendado pelo fabricante")} · ${nf(x.c.dl,0)}%</td><td class="c r">${nf(x.c.Lp,1)}</td><td class="c r">${nf(x.c.Ld,1)}</td></tr>`).join("");
   const tLp=rows.reduce((a,x)=>a+(x.c.Lp||0),0),tLt=rows.reduce((a,x)=>a+(x.c.Lt||0),0),tLd=rows.reduce((a,x)=>a+(x.c.Ld||0),0),tC=rows.reduce((a,x)=>a+(x.c.cus||0),0);
   const fichas=rows.filter(x=>x.L).map((x,i)=>`${x.L.nome}: mistura ${x.L.mist} · pot-life ${x.L.pot} · repintura ${x.L.repMin} a ${x.L.repMax} (25 °C)`);
@@ -3675,9 +3689,9 @@ function ppHtml(){
     <tr><td colspan="3" class="pp-sec2">Fórmulas</td></tr><tr><td colspan="2" class="c b">Tintas</td><td class="c b">Solventes</td></tr>
     <tr><td colspan="2" class="sm">RT = SPV / EPS × 10 (m²/L)<br>RP = RT × (1 − A/100)<br>EPU = EPS × 100 / SPV<br>Litros = área / R × nº demãos</td><td class="sm c">VS = % diluição × VT</td></tr></table>
    <div>
-   <table class="pp-t"><tr class="pp-th"><td class="c" rowspan="2">Item</td><td colspan="4" class="c">TR ( m² / Litros )</td><td class="c" rowspan="2">RP (m²/L)</td><td colspan="2" class="c">Total em Litros</td></tr>
+   <table class="pp-t"><tr class="pp-th"><td class="c" rowspan="2">Item</td><td colspan="4" class="c">TR ( m² / Litros )</td><td class="c" rowspan="2">RP (m²/L)</td><td colspan="2" class="c">Total em Litros</td><td class="c" rowspan="2">${enR.p.charAt(0).toUpperCase()+enR.p.slice(1)}<br><span style="font-weight:400">(${dec(String(embR))} L)</span></td></tr>
     <tr class="pp-th"><td class="c">SPV %</td><td class="c">EPS</td><td class="c">EPU</td><td class="c">RT</td><td class="c">Teórico</td><td class="c">Prático</td></tr>${calc}
-    <tr><td colspan="6" class="c b">Total</td><td class="c r b">${nf(tLt,1)}</td><td class="c r b">${nf(tLp,1)}</td></tr></table>
+    <tr><td colspan="6" class="c b">Total</td><td class="c r b">${nf(tLt,1)}</td><td class="c r b">${nf(tLp,1)}</td><td class="c r b">${rows.reduce((a,x)=>a+(Number.isFinite(x.c.Lp)?Math.ceil(x.c.Lp/embR-1e-9):0),0)}</td></tr></table>
    <table class="pp-t"><tr><td colspan="4" class="pp-sec2">Cálculo de Solventes</td></tr><tr class="pp-th"><td class="c">Item</td><td class="c">Descrição</td><td class="c">VT</td><td class="c">VS</td></tr>${solv}
     <tr><td colspan="2" class="c b">Total</td><td class="c r b">${nf(tLp,1)}</td><td class="c r b">${nf(tLd,1)}</td></tr></table>
    ${tC>0?`<table class="pp-t"><tr><td class="pp-sec2">Custo estimado (sem impostos): R$ ${nf(tC,2)} · R$ ${nf(tC/Math.max(A,1e-9),2)}/m²</td></tr></table>`:""}
@@ -3734,6 +3748,79 @@ document.addEventListener("paste",e=>{if(current!=="tinta"||$("tnPaneRel").hidde
   else{ppAddFiles(fs);$("ppGal").classList.add("pp-ok");setTimeout(()=>$("ppGal").classList.remove("pp-ok"),900)}});
 function ppResumo(){const A=parseNum(TN.a),pd=parseNum(TN.perda),t=TN.rows.reduce((a,r)=>a+(tnCalc(r,A,pd).Lp||0),0);
   $("ppResumo").innerHTML=`O relatório usa o esquema da aba <b>Cálculo de tinta</b>: ${TN.rows.length} tinta(s) · ${nf(A,1)} m² · perda ${nf(pd,0)}% · ${nf(t,1)} L de tinta.`}
+/* ---- ler ficha técnica em PDF (pdf.js, no navegador) ---- */
+const PDFJS_CDN="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+let pdfjsP=null;
+function pdfjsLoad(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);
+  if(!pdfjsP)pdfjsP=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src=PDFJS_CDN+"pdf.min.js";
+    sc.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_CDN+"pdf.worker.min.js";res(window.pdfjsLib)};sc.onerror=()=>{pdfjsP=null;rej(new Error("net"))};document.head.appendChild(sc)});
+  return pdfjsP}
+async function pdfLinhas(buf){const lib=await pdfjsLoad(),doc=await lib.getDocument({data:buf}).promise,out=[];
+  for(let p=1;p<=Math.min(doc.numPages,3);p++){const pg=await doc.getPage(p),tc=await pg.getTextContent(),mid=pg.getViewport({scale:1}).width*0.5;
+    const cols=[[],[]];
+    tc.items.forEach(it=>{if(!it.str||!it.str.trim())return;const x=it.transform[4],y=it.transform[5],c=x<mid-4?0:1;
+      let r=cols[c].find(r=>Math.abs(r.y-y)<=2.5);if(!r){r={y,it:[]};cols[c].push(r)}r.it.push({x,s:it.str,w:it.width||0})});
+    cols.forEach(rows=>{rows.sort((a,b)=>b.y-a.y).forEach(r=>{r.it.sort((a,b)=>a.x-b.x);let t="",ex=null;
+      r.it.forEach(i=>{if(ex!==null){const g=i.x-ex;t+=g>12?"   ":g>1.2?" ":""}t+=i.s;ex=i.x+i.w});out.push(t.replace(/\s+$/,""))})})}
+  return out}
+function fichaParse(L){
+  const T=L.join("\n"),o={},f=s=>s.replace(/\s+/g," ").trim(),num=s=>parseFloat(String(s).replace(",","."));
+  const vals=s=>(s.match(/---|>?\s*\d+(?:[,.]\d+)?\s*(?:horas?|h\b|minutos?|min\b|dias?|meses|m[eê]s|anos?|semanas?)|sem limite|ilimitad[oa]|n[ãa]o h[áa]/gi)||[]).map(v=>f(v));
+  // coluna de 25 °C
+  let idx=-1,nT=3;for(const l of L){const t=[...l.matchAll(/(-?\d+(?:[,.]\d+)?)\s*[º°o]\s*C\b/g)].map(m=>num(m[1]));if(t.length>=3&&t.includes(25)){idx=t.indexOf(25);nT=t.length;break}}
+  const pick=v=>{if(!v.length)return"";let k=v.length===nT&&idx>=0?idx:v.length===3?1:v.length===4&&idx>=0?idx:Math.floor((v.length-1)/2);const r=v[k]||v[0];return r==="---"?(v.find(x=>x!=="---")||""):r};
+  const hm=s=>s.replace(/\s*horas?/i," h").replace(/\s*minutos?/i," min").replace(/^>\s*/,"> ");
+  // nome
+  const bl=/^(PROTECTIVE|MARINE|COATINGS|INFORMA|DESCRI|CARACTER|USOS|BOLETIM|PREPARA|CONDI|EQUIPA|PRECAU|RESPONS|GARANT|INSTRU|DADOS|FICHA|P[ÁA]GINA)/;
+  const caps=L.map(f).filter(l=>l.length>=4&&l.length<48&&/^[A-ZÀ-Ý0-9][A-ZÀ-Ý0-9 \-\.\/()®™&+]+$/.test(l)&&/[A-Z]{3}/.test(l)&&!bl.test(l));
+  if(caps[0])o.nome=caps[0].replace(/[®™]/g,"").trim();
+  const TJ=T.replace(/\n/g," ").replace(/\s+/g," ");let sm=TJ.match(/([A-ZÀ-Ý][A-ZÀ-Ý0-9 \-\.()®™]{3,60}?)\s+é\s+uma?\s+([^.]{8,160})\./);
+  if(sm){o.nome=f(sm[1].replace(/[®™]/g,"")).replace(/^.*?\b(?:DESCRI[ÇC][ÃA]O\s+DO\s+PRODUTO|PRODUTO)\s+/,"");const c0=caps[0]&&f(caps[0].replace(/[®™]/g,""));if(c0&&c0.length>o.nome.length&&c0.startsWith(o.nome))o.nome=c0;o.tipo=f(sm[2].split("•")[0]).replace(/[,;\s]+(de|e|com)?$/,"").replace(/^./,c=>c.toUpperCase())}
+  // fabricante
+  const fabs=[["Sherwin","Sherwin-Williams"],["WEG","WEG Tintas"],["Renner","Renner"],["International","International (AkzoNobel)"],["Jotun","Jotun"],["Hempel","Hempel"],["PPG","PPG"],["Sumar","Sumaré"],["Akzo","AkzoNobel"],["Tintas Coral","Coral"]];
+  const fb=fabs.find(([k])=>T.includes(k));if(fb)o.fab=fb[1];
+  // tipo / descrição
+  let m;if(!o.tipo&&caps[1])o.tipo=caps[1].charAt(0)+caps[1].slice(1).toLowerCase();
+  m=T.match(/\bCor(?:es)?\s*:\s*(.+)/i);if(m)o.cor=f(m[1].split(/\s{3,}/)[0]).replace(/\.$/,"");
+  m=T.match(/S[óo]lidos\s+por\s+volume\s*:?\s*(\d+(?:[,.]\d+)?)/i);if(m)o.sv=num(m[1]);
+  // EPS seca
+  for(let i=0;i<L.length;i++){const l=L[i];if(/filme\s+seco/i.test(l)&&!/%/.test(l)){for(let j=i;j<=i+4&&j<L.length;j++){const r=L[j].replace(/\([^)]*\)/g," ").match(/\b(\d{2,3})\s*-\s*(\d{2,3})\b/);if(r){o.epsMin=num(r[1]);o.epsMax=num(r[2]);break}}if(o.epsMin)break}
+    if(!/^\s*Sec[oa]/i.test(l))continue;
+    const seg=l.split(/\s{3,}/).slice(0,4).join(" ");const out=[...seg.replace(/\([^)]*\)/g," ").matchAll(/(\d+(?:[,.]\d+)?)/g)].map(x=>num(x[1])),inn=[...seg.matchAll(/\((\d+(?:[,.]\d+)?)\)/g)].map(x=>num(x[1]));
+    const a=out.filter(x=>x>0),b=inn;let s=(Math.max(...a,0)>=Math.max(...b,0)?a:b).filter(x=>x>=5);if(s.length>=1){o.epsMin=s[0];o.epsMax=s[1]||s[0];break}}
+  m=T.match(/Propor[çc][ãa]o\s+de\s+mistura\s*:?\s*([^\n]+)/i);
+  if(m){let t=m[1].split(/\s{3,}/)[0];const i=L.findIndex(l=>/Propor[çc][ãa]o\s+de\s+mistura/i.test(l)),nx=L[i+1]&&f(L[i+1].split(/\s{3,}/)[0]);if(nx&&/em peso/i.test(nx)&&!/em peso/i.test(t))t+=` (${nx})`;o.mist=f(t)}
+  m=T.match(/Dilui[çc][ãa]o\s*\/?\s*Limpeza\s*:?\s*([^\n]+)/i)||T.match(/Dilui[çc][ãa]o\s*:\s*(Diluente[^\n]+)/i)||T.match(/\b(Diluente\s+\d[\d.]*[^\n]*)/i);
+  if(m){o.dil=f(m[1].split(/\s{3,}/)[0]).replace(/^[.…·\s]+/,"").replace(/^DILUENTE/,"Diluente");if(/^\d/.test(o.dil))o.dil="Diluente "+o.dil;o.dil=o.dil.replace(/\s+(ou|e|,)$/,"")}
+  const ate=[...T.matchAll(/at[ée]\s*(\d+(?:[,.]\d+)?)\s*%/gi)].map(x=>num(x[1])).filter(x=>x<=30);
+  o.dilMax=ate.length?Math.max(...ate):/n[ãa]o\s+necess/i.test(T)?0:10;
+  // tempos
+  let li=L.findIndex(l=>/Vida\s+[úu]til\s+da\s+mistura|Pot[\s-]?life/i.test(l));
+  if(li>=0){let v=vals(L[li].split(/\s{3,}(?=[A-ZÀ-Ý][a-zà-ÿ]{3,}\s[a-z])/)[0]);if(!v.length&&L[li+1])v=vals(L[li+1]);const p=pick(v);if(p)o.pot=hm(p)}
+  let ri=L.findIndex(l=>/Repintura\s*:/i.test(l));if(ri<0)ri=L.findIndex(l=>/Repintura/i.test(l));
+  for(let i=Math.max(ri,0);i<L.length&&i<ri+8;i++){const l=L[i];if(!o.repMin&&/m[íi]nimo\s*:/i.test(l)){const p=pick(vals(l));if(p)o.repMin=hm(p)}
+    if(!o.repMax&&/m[áa]ximo\s*:/i.test(l)){const p=pick(vals(l));if(p)o.repMax=hm(p)}}
+  m=T.match(/Peso\s+espec[íi]fico\s*:?[^\n]*?(\d+[,.]\d+)\s*kg\s*\/\s*L/i);if(m)o.pe=num(m[1]);
+  // função
+  const tt=((o.nome||"")+" "+(o.tipo||"")).toLowerCase();
+  o.fn=/acabamento|poliuretano|\bpu\b|esmalte|alqu[íi]d/.test(tt)?"Acabamento":/primer|fundo|zinco|zinc\b|promotor de ader/.test(tt)?"Fundo":"Intermediária";
+  const MS=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  m=T.match(/Revisad[oa]\s*:?\s*(\d{1,2})\s+de\s+([a-zç]+),?\s+(\d{4})/i);
+  const rev=m&&MS.indexOf(m[2].toLowerCase())>=0?`${m[1].padStart(2,"0")}/${String(MS.indexOf(m[2].toLowerCase())+1).padStart(2,"0")}/${m[3]}`:"";
+  o.ficha=(o.nome?o.nome.replace(/\S+/g,w=>/\d/.test(w)||w.length<=3?w:w.charAt(0)+w.slice(1).toLowerCase()):"Ficha técnica")+(rev?` — rev. ${rev}`:"");
+  return o}
+$("tlPdf").onchange=async e=>{const fl=e.target.files[0];e.target.value="";if(!fl)return;$("tlMsg").textContent="Lendo a ficha técnica…";
+  try{const L=await pdfLinhas(await fl.arrayBuffer());if(L.join("").replace(/\s/g,"").length<80){$("tlMsg").textContent="Este PDF não tem texto (parece escaneado). Cadastre a tinta manualmente.";return}
+    const o=fichaParse(L),need=["nome","sv","epsMin","epsMax","mist","dil","pot","repMin","repMax"],falt=need.filter(k=>o[k]==null||o[k]==="");
+    tlForm(o);$("tlForm").dataset.id="";
+    $("tlFields").querySelectorAll("[data-f]").forEach(el=>{if(falt.includes(el.dataset.f))el.closest(".c-f").classList.add("tl-falta")});
+    $("tlMsg").textContent=falt.length?`Ficha lida. Confira os dados e complete os campos em destaque (${falt.length} não encontrado${falt.length>1?"s":""}) antes de salvar.`:"Ficha lida. Confira os dados antes de salvar: tempos considerados a 25 °C."}
+  catch(err){$("tlMsg").textContent=err&&err.message==="net"?"Não consegui carregar o leitor de PDF (precisa de internet na primeira vez).":"Não consegui ler este PDF. Cadastre a tinta manualmente."}};
+/* µ em textos com caixa alta: evita virar "Μ" (parece M) */
+function muFix(root){const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.includes("µ")&&n.parentElement&&!n.parentElement.classList.contains("mu")&&!/^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(n.parentElement.tagName)?1:2}),ns=[];
+  while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(n=>{if(getComputedStyle(n.parentElement).textTransform!=="uppercase")return;const fr=document.createDocumentFragment();n.nodeValue.split("µ").forEach((t,i)=>{if(i){const sp=document.createElement("span");sp.className="mu";sp.textContent="µ";fr.appendChild(sp)}if(t)fr.appendChild(document.createTextNode(t))});n.replaceWith(fr)})}
+let muT=0;new MutationObserver(()=>{clearTimeout(muT);muT=setTimeout(()=>muFix(),60)}).observe(document.body,{childList:true,subtree:true,characterData:true});setTimeout(()=>muFix(),0);
 ppLoad();
 
 /* ======================= CONVERSÃO ======================= */
