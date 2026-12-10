@@ -965,7 +965,13 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
 .pp-foot{margin-top:8px;font-size:8.5px;color:#666;text-align:center}
 #ppPrint{display:none}
 @media print{
-  @page{size:A4 portrait;margin:9mm}
+  @page{size:A4 portrait;margin:0}
+  body.pp-printing{margin:0!important;padding:0!important}
+  body.pp-printing #ppPrint{padding:0 9mm}
+  .pp-wrap{width:100%;border-collapse:collapse}.pp-wrap>*>tr>td{padding:0;border:0}
+  .pp-sp-t{height:9mm}.pp-sp-b{height:12mm}
+  body.pp-printing #ppPrint .pp-page>.pp-foot{display:none}
+  .pp-pfoot{position:fixed;left:0;right:0;bottom:5mm;text-align:center;font:8px Arial,Helvetica,sans-serif;color:#666}
   body.pp-printing>*:not(#ppPrint){display:none!important}
   body.pp-printing{background:#fff!important}
   body.pp-printing #ppPrint{display:block!important}
@@ -1010,6 +1016,8 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
 .pp-igrid img{max-width:100%;max-height:100%!important;object-fit:contain}
 .pp-igrid figcaption{font-size:9.5px;color:#333;margin-top:2px}
 .pp-n1{--c:1;--h:240px}.pp-n2{--c:2;--h:210px}.pp-n3,.pp-n4{--c:2;--h:150px}.pp-n5,.pp-n6{--c:3;--h:130px}.pp-n7,.pp-n8,.pp-n9{--c:3;--h:105px}.pp-n10,.pp-n11,.pp-n12{--c:4;--h:95px}
+.tn-eps{margin:0;font-size:13px;color:var(--text)}.tn-eps b{color:var(--strong);font-size:15px}
+.pp-t td.pp-img:empty{height:120px!important}
 </style>
 </head>
 <body>
@@ -1025,7 +1033,7 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
     </div>
     <button class="sb-search" id="sbSearch" title="Pesquisar (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Pesquisar</span><kbd>Ctrl K</kbd></button>
     <nav class="sb-nav" id="nav"></nav>
-    <div class="sb-foot">v9.3 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="sb-foot">v9.4 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
     <div class="sb-resize" id="sbResize" role="separator" aria-orientation="vertical" aria-label="Ajustar largura do menu" tabindex="0" title="Arraste para ajustar a largura · duplo clique volta ao padrão"></div>
   </aside>
   <div class="scrim" id="scrim"></div>
@@ -1459,6 +1467,7 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
       <h3>Total do esquema</h3>
       <div class="c-big"><div><small>Tinta (prático)</small><b id="tnTot">–</b><i>L</i></div><div><small>Embalagens</small><b id="tnEmbN">–</b><i id="tnEmbU"></i></div></div>
       <div class="c-big"><div><small>Teórico (sem perda)</small><b id="tnTotT">–</b><i>L</i></div><div><small>Diluente</small><b id="tnDil">–</b><i>L</i></div></div>
+      <p class="tn-eps">Espessura final do esquema: <b id="tnEpsT">–</b> µm</p>
       <p class="tn-cus" id="tnCusT"></p>
       <div class="c-formula">RT = SV × 10 / EPS  ·  RP = RT × (1 − perda)  ·  EPU = EPS × 100 / SV  ·  Litros = Área / RP × demãos  ·  Diluente = % × litros</div>
       <p class="note" id="tnNote"></p>
@@ -3576,6 +3585,7 @@ function tnRefresh(){
     if(Number.isFinite(c.Lp)){tLp+=c.Lp;tLt+=c.Lt;tLd+=c.Ld||0;tC+=c.cus}});
   $("tnTot").textContent=ok&&tLp>0?nf(tLp,1):"–";$("tnTotT").textContent=ok&&tLt>0?nf(tLt,1):"–";$("tnDil").textContent=ok?nf(tLd,1):"–";
   $("tnEmbN").textContent=ok&&tLp>0?String(TN.rows.reduce((a,r)=>{const c=tnCalc(r,A,pd);return a+(Number.isFinite(c.Lp)?Math.ceil(c.Lp/emb-1e-9):0)},0)):"–";$("tnEmbU").textContent=`× ${dec(String(emb))} L`;
+  $("tnEpsT").textContent=nf(TN.rows.reduce((a,r)=>{const c=tnCalc(r,A,pd);return a+(Number.isFinite(c.tot)?c.tot:0)},0),0);
   $("tnCusT").textContent=tC>0?"R$ "+nf(tC,2)+(A>0?` · R$ ${nf(tC/A,2)}/m²`:""):"";
   $("tnNote").textContent=ok?`${TN.rows.length} tinta(s) · perda ${nf(pd,0)}% (aproveitamento ${nf((100-pd)/100,2)}) · ${nf(A,1)} m² · embalagens contadas por tinta.`:"Informe a área e uma perda entre 0 e 99%.";
   tnSave();
@@ -3628,6 +3638,7 @@ $("ppImg").onchange=e=>{ppAddFiles(e.target.files);e.target.value=""};
 $("ppLogoDel").onclick=()=>{store.set("gt_pp_logo",null);ppImgs()};$("ppImgDel").onclick=()=>{store.set("gt_pp_imgs",[]);ppImgs()};
 
 /* ---- relatório: Procedimento de Pintura (A4) ---- */
+const PP_FOOT="Gerado no Guia Técnico — Caldeiraria e Usinagem · Desenvolvido por Guilherme dos Santos Braz — Técnico de processos e estudante de engenharia mecânica";
 function ppHtml(){
   const A=parseNum(TN.a),pd=parseNum(TN.perda),lg=store.get("gt_pp_logo"),ims=ppList(),e=s=>esc(s||""),dt=PP.data?PP.data.split("-").reverse().join("/"):"";
   const lab=[];let ni=0;const rows=TN.rows.map(r=>{const L=tnFind(r.tid);return {r,L,c:tnCalc(r,A,pd)}});
@@ -3647,7 +3658,7 @@ function ppHtml(){
    <tr><td class="pp-k">Elaborado por</td><td colspan="4" class="c">${e(PP.elab)}</td><td class="pp-k">Data :</td><td class="c r">${dt}</td></tr></table>
   <table class="pp-t"><tr><td class="pp-sec">Preparação da Superfície</td></tr>${prep.map(s=>`<tr><td class="c sm">${e(s)}</td></tr>`).join("")||`<tr><td>&nbsp;</td></tr>`}</table>
   <table class="pp-t"><tr><td colspan="8" class="pp-bar">Revestimento ( Aplicação das Tintas )</td></tr>
-   <tr class="pp-th"><td class="c" style="width:6%">Item</td><td colspan="4" class="c">Descrição</td><td class="c" style="width:9%">Nº D</td><td class="c" style="width:9%">µm / D</td><td class="c" style="width:10%">Total µm</td></tr>${it}</table>
+   <tr class="pp-th"><td class="c" style="width:6%">Item</td><td colspan="4" class="c">Descrição</td><td class="c" style="width:9%">Nº D</td><td class="c" style="width:9%">µm / D</td><td class="c" style="width:10%">Total µm</td></tr>${it}${rows.length?`<tr class="pp-it"><td colspan="7" class="b" style="text-align:right;background:#D9E2F3">Espessura final do esquema (EPS total)</td><td class="c r b" style="background:#D9E2F3">${nf(rows.reduce((a,x)=>a+(x.c.tot||0),0),0)} µm</td></tr>`:""}</table>
   <table class="pp-t"><tr><td class="pp-bar">${ims.length>1?"Imagens das peças a serem pintadas":"Imagem da peça a ser pintada"}</td></tr><tr><td class="pp-img">${ims.length?`<div class="pp-igrid pp-n${Math.min(ims.length,12)}">${ims.map((m,i)=>`<figure><div><img src="${m.src}" alt=""></div>${ims.length>1||m.cap?`<figcaption>${ims.length>1?(i+1)+(m.cap?" · ":""):""}${e(m.cap)}</figcaption>`:""}</figure>`).join("")}</div>`:""}</td></tr></table>
   <table class="pp-t"><tr><td class="pp-bar">NOTAS</td></tr>${notas.map(s=>`<tr><td class="c r b sm">${e(s)}</td></tr>`).join("")}${fichas.map(s=>`<tr><td class="c xs">${e(s)}</td></tr>`).join("")}${!notas.length&&!fichas.length?"<tr><td>&nbsp;</td></tr>":""}</table>
   <div class="pp-grid">
@@ -3664,10 +3675,12 @@ function ppHtml(){
     <tr><td colspan="2" class="c b">Total</td><td class="c r b">${nf(tLp,1)}</td><td class="c r b">${nf(tLd,1)}</td></tr></table>
    ${tC>0?`<table class="pp-t"><tr><td class="pp-sec2">Custo estimado (sem impostos): R$ ${nf(tC,2)} · R$ ${nf(tC/Math.max(A,1e-9),2)}/m²</td></tr></table>`:""}
    </div></div>
-  <div class="pp-foot">Gerado no Guia Técnico — Caldeiraria e Usinagem · Desenvolvido por Guilherme dos Santos Braz — Técnico de processos e estudante de engenharia mecânica</div></div>`;
+  <div class="pp-foot">${PP_FOOT}</div></div>`;
 }
 $("ppGerar").onclick=()=>{$("ppPrev").hidden=false;$("ppPrevBox").innerHTML=ppHtml();$("ppPrev").scrollIntoView({block:"start"})};
-$("ppImprimir").onclick=()=>{$("ppPrint").innerHTML=ppHtml();document.body.classList.add("pp-printing");document.documentElement.classList.add("pp-printing");const done=()=>{document.body.classList.remove("pp-printing");document.documentElement.classList.remove("pp-printing");window.removeEventListener("afterprint",done)};
+$("ppImprimir").onclick=()=>{$("ppPrint").innerHTML=`<table class="pp-wrap"><thead><tr><td class="pp-sp-t"></td></tr></thead><tfoot><tr><td class="pp-sp-b"></td></tr></tfoot><tbody><tr><td>${ppHtml()}</td></tr></tbody></table><div class="pp-pfoot">${PP_FOOT}</div>`;
+  const tit=document.title,nome=(PP.num||"").trim().replace(/[\\/:*?"<>|]+/g,"-");if(nome)document.title=nome;
+  document.body.classList.add("pp-printing");document.documentElement.classList.add("pp-printing");const done=()=>{document.title=tit;document.body.classList.remove("pp-printing");document.documentElement.classList.remove("pp-printing");window.removeEventListener("afterprint",done)};
   window.addEventListener("afterprint",done);setTimeout(()=>window.print(),60)};
 $("ppKg").value=PP.kg||"";$("ppKg").addEventListener("input",()=>{PP.kg=$("ppKg").value;tnSave();ppLive()});
 
