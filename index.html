@@ -1023,6 +1023,7 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
 .tn-embl div{display:grid;grid-template-columns:1fr auto 64px;gap:12px;align-items:baseline;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--divisor)}
 .tn-embl span{color:var(--text)}.tn-embl b{color:var(--strong);font-size:15px}.tn-embl small{color:var(--muted);text-align:right;font-size:11.5px}
 .tl-falta .c-inp,.tl-falta .c-sel{border-color:#E8A33A!important;box-shadow:0 0 0 3px rgba(232,163,58,.18)}
+.tl-card.tl-hl{box-shadow:0 0 0 3px var(--accent);transition:box-shadow .3s}
 </style>
 </head>
 <body>
@@ -1038,7 +1039,7 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
     </div>
     <button class="sb-search" id="sbSearch" title="Pesquisar (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Pesquisar</span><kbd>Ctrl K</kbd></button>
     <nav class="sb-nav" id="nav"></nav>
-    <div class="sb-foot">v9.7 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="sb-foot">v9.8 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
     <div class="sb-resize" id="sbResize" role="separator" aria-orientation="vertical" aria-label="Ajustar largura do menu" tabindex="0" title="Arraste para ajustar a largura · duplo clique volta ao padrão"></div>
   </aside>
   <div class="scrim" id="scrim"></div>
@@ -1537,7 +1538,7 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
       <div class="mini-in" style="margin-top:12px"><button class="btn" id="tlSalvar" type="button">Salvar</button><button class="btn ghost" id="tlCancel" type="button">Cancelar</button></div>
     </div>
     <div class="tl-grid" id="tlBody"></div>
-    <p class="src" style="margin-top:18px">Dados das fichas técnicas Sherwin-Williams a 25 °C. Tintas cadastradas por você ficam neste navegador; use Exportar/Importar para levar para outro computador. Sempre confira a ficha técnica vigente do fabricante.</p>
+    <p class="src" style="margin-top:18px">Dados das fichas técnicas dos fabricantes (Sherwin-Williams e Renner) a 25 °C. Tintas cadastradas por você ficam neste navegador; use Exportar/Importar para levar para outro computador. Sempre confira a ficha técnica vigente do fabricante.</p>
   </div>
 </section>
 <div id="ppPrint" aria-hidden="true"></div>
@@ -3538,12 +3539,28 @@ const TN_LIB=[
  {id:"sm228ar",nome:"SUMASTIC 228 AR",fab:"Sherwin-Williams",tipo:"Epóxi mastic alumínio modificado",fn:"Intermediária",cor:"Alumínio",sv:78,epsMin:100,epsMax:125,mist:"1 : 1 em volume",dil:"Diluente 198.908",dilMax:15,pot:"4 h",repMin:"16 h",repMax:"2 dias",pe:null,ficha:"Sumastic 228 AR — rev. 30/11/2021"},
  {id:"st2677",nome:"SUMATANE HS 2677",fab:"Sherwin-Williams",tipo:"Poliuretano acrílico alifático alto sólidos, brilhante",fn:"Acabamento",cor:"Branco e outras cores",sv:65,epsMin:60,epsMax:70,mist:"4 : 1 em volume",dil:"Diluente 198.972 ou 198.904",dilMax:20,pot:"2 h",repMin:"8 h",repMax:"24 h",pe:null,ficha:"Sumatane HS 2677 — rev. 25/02/2025 (trincha/rolo até 5%)"},
  {id:"ac355",nome:"ACROLON 355",fab:"Sherwin-Williams",tipo:"Poliuretano acrílico alifático, bicomponente",fn:"Acabamento",cor:"Branco e outras cores",sv:52,epsMin:40,epsMax:80,mist:"7,3 : 1 em volume",dil:"Diluente 198.972 ou 198.904",dilMax:20,pot:"5 h",repMin:"8 h",repMax:"36 h",pe:null,ficha:"Acrolon 355 — rev. 18/06/2025"},
- {id:"ac355hb",nome:"ACROLON 355 HB SB",fab:"Sherwin-Williams",tipo:"Poliuretano acrílico alifático de alta espessura, semibrilho",fn:"Acabamento",cor:"Branco e outras cores",sv:71,epsMin:75,epsMax:150,mist:"6,7 : 1 em volume",dil:"Diluente 198.972",dilMax:20,pot:"4 h",repMin:"6 h",repMax:"48 h",pe:null,ficha:"Acrolon 355 HB SB — rev. 12/01/2024"}
+ {id:"ac355hb",nome:"ACROLON 355 HB SB",fab:"Sherwin-Williams",tipo:"Poliuretano acrílico alifático de alta espessura, semibrilho",fn:"Acabamento",cor:"Branco e outras cores",sv:71,epsMin:75,epsMax:150,mist:"6,7 : 1 em volume",dil:"Diluente 198.972",dilMax:20,pot:"4 h",repMin:"6 h",repMax:"48 h",pe:null,ficha:"Acrolon 355 HB SB — rev. 12/01/2024"},
+ {id:"mp485",nome:"MACROPOXY 485",fab:"Sherwin-Williams",tipo:"Epóxi poliamina de alto desempenho, alta espessura, proteção de longo prazo em demão única",fn:"Fundo",cor:"Branco e cinza",sv:85,epsMin:350,epsMax:550,mist:"3 : 1 em volume (4,3 : 1 em massa)",dil:"Diluente 198.908",dilMax:5,pot:"90 min",repMin:"8 h",repMax:"168 h",pe:null,ficha:"Macropoxy 485 — rev. 12/09/2025"},
+ {id:"zc61",nome:"ZINC CLAD 61 BR",fab:"Sherwin-Williams",tipo:"Etil silicato de zinco, bicomponente (base + pó de zinco)",fn:"Fundo",cor:"Cinza esverdeado",sv:54,epsMin:65,epsMax:75,mist:"4,45 : 1 em volume",dil:"Diluente 198.902 ou 198.927 (baixa umidade)",dilMax:25,pot:"4 h",repMin:"4 h",repMax:"sem limite",pe:null,ficha:"Zinc Clad 61 BR — rev. 05/05/2025"},
+ {id:"hf600",nome:"HEAT-FLEX 600",fab:"Sherwin-Williams",tipo:"Primer/acabamento de silicone modificado, monocomponente, resiste até 600 °C",fn:"Acabamento",cor:"Alumínio",sv:52,epsMin:30,epsMax:70,mist:"Monocomponente",dil:"Diluente 198.905",dilMax:15,pot:"não se aplica",repMin:"–",repMax:"–",pe:null,ficha:"Heat-Flex 600 — rev. 27/01/2025 (demão única)"},
+ {id:"st3951",nome:"SUMATERM 3951",fab:"Sherwin-Williams",tipo:"Etil silicato pigmentado com alumínio, bicomponente, resiste até 500 °C",fn:"Acabamento",cor:"Alumínio",sv:52,epsMin:75,epsMax:80,mist:"1,88 : 1 em volume",dil:"Diluente 198.930 (198.927 com UR abaixo de 50%)",dilMax:15,pot:"4 h",repMin:"–",repMax:"–",pe:null,ficha:"Sumaterm 3951 — rev. 04/09/2024 (demão única)"},
+ {id:"phz528",nome:"REVRAN PHZ 528",fab:"Renner",tipo:"Primer epóxi modificado de alta espessura, altos sólidos (low VOC), bicomponente",fn:"Fundo",cor:"Vermelho óxido, cinza e branco",sv:82,epsMin:100,epsMax:150,mist:"1 : 1 em volume (100 : 101 em peso)",dil:"Redutor 420.0000",dilMax:10,pot:"2 h",repMin:"16 h (8 h com comp. B 870.2000)",repMax:"48 h",pe:1.45,ficha:"Revran PHZ 528 — BT 0583, rev. 07/2019 (N-2630)"},
+ {id:"ehs870",nome:"REVRAN EHS 870",fab:"Renner",tipo:"Revestimento de fundo epóxi (amina e poliamida), alta espessura e altos sólidos, bicomponente",fn:"Fundo",cor:"Cinza e preto",sv:80,epsMin:100,epsMax:200,mist:"1 : 1 em volume (100 : 106 em peso)",dil:"Redutor 420.0000",dilMax:10,pot:"3 h",repMin:"8 h",repMax:"28 dias",pe:1.6,ficha:"Revran EHS 870 — BT E-260, rev. 05/2017"},
+ {id:"ehs870e",nome:"REVRAN EHS 870 ESPECIAL",fab:"Renner",tipo:"Revestimento epóxi dupla função (fundo e acabamento), bicomponente",fn:"Fundo",cor:"Cinza",sv:80,epsMin:100,epsMax:200,mist:"1 : 1 em volume (100 : 106 em peso)",dil:"Redutor 420.0000",dilMax:10,pot:"4 h",repMin:"8 h",repMax:"28 dias",pe:1.6,ficha:"Revran EHS 870 Especial — BT E-463, rev. 07/2024"},
+ {id:"tfpna870",nome:"REVRAN TF PNA HB 870",fab:"Renner",tipo:"Tinta de fundo/acabamento epóxi curado com poliamina, alta espessura, bicomponente",fn:"Fundo",cor:"Cinza, vermelho óxido, preto, ocre e branco",sv:80,epsMin:135,epsMax:400,mist:"1 : 1 em volume (100 : 112 em peso)",dil:"Redutor 420.0000",dilMax:5,pot:"4 h",repMin:"5 h",repMax:"72 h",pe:1.57,ficha:"Revran TF PNA HB 870 — BT E-267, rev. 12/2025 (N-2851)"},
+ {id:"nvc870",nome:"REVCHEM NVC 870",fab:"Renner",tipo:"Epóxi novolac de alta performance, 100% sólidos, bicomponente (aplicado sem primer e sem acabamento)",fn:"Fundo",cor:"Branco",sv:100,epsMin:250,epsMax:600,mist:"3,5 : 1 em volume (100 : 18 em peso)",dil:"Redutor: consultar o fabricante",dilMax:0,pot:"45 min",repMin:"24 h",repMax:"ver ficha (rec. 6 e 8)",pe:1.36,ficha:"Revchem NVC 870 — BT E-0296, rev. 01/2014 (N-2912 tipo II)"},
+ {id:"flv653",nome:"RETHANE FLV 653",fab:"Renner",tipo:"Acabamento brilhante poliuretano acrílico alifático, alta durabilidade, bicomponente",fn:"Acabamento",cor:"Branco",sv:65,epsMin:60,epsMax:70,mist:"8 : 1 em volume (100 : 11 em peso)",dil:"Redutor 440.0000 / 440.0010",dilMax:15,pot:"2 h",repMin:"6 h",repMax:"48 h",pe:1.25,ficha:"Rethane FLV 653 — BT 0860, rev. 09/2024"},
+ {id:"rk680",nome:"REKOSIL FMT 680",fab:"Renner",tipo:"Acabamento de silicone modificado com acrílico, monocomponente",fn:"Acabamento",cor:"Alumínio, branco e preto",sv:40,epsMin:25,epsMax:25,mist:"Monocomponente",dil:"Redutor 499.0000",dilMax:10,pot:"não se aplica",repMin:"24 h",repMax:"–",pe:1.0,ficha:"Rekosil FMT 680 — BT 0954, rev. 02/2018"}
 ];
 const TN_PERDA=[["Chapas planas, formas básicas",30],["Peças complexas de grande porte",40],["Peças menores",50],["Escadas, plataformas, tubulações, perfis, chapas expandidas",60]];
 const TN_TIPO=[["Leve (28 a 46 m²/t)",37],["Média (14 a 28 m²/t)",21],["Pesada (9 a 14 m²/t)",11.5],["Extra pesada (5 a 9 m²/t)",7],["Construção industrial (19 a 23 m²/t)",21]];
 const TN_FN=["Fundo","Intermediária","Acabamento"];
 const tnUser=()=>store.get("gt_tintas")||[];
+const tnKey=n=>String(n||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\b(brilhante|semibrilho|semibrilhante|semi brilho|fosco|acetinado)\b/g,"").replace(/[^a-z0-9]/g,"");
+function tnDup(nome,exceptId){const k=tnKey(nome);return k?[...TN_LIB,...tnUser().map(t=>Object.assign({user:1},t))].find(t=>t.id!==exceptId&&tnKey(t.nome)===k):null}
+(function tnDedupe(){const U=store.get("gt_tintas");if(!Array.isArray(U)||!U.length)return;const map={},keep=[],seen=new Map(TN_LIB.map(t=>[tnKey(t.nome),t.id]));
+  U.forEach(t=>{const k=tnKey(t.nome);if(seen.has(k))map[t.id]=seen.get(k);else{seen.set(k,t.id);keep.push(t)}});
+  if(keep.length===U.length)return;store.set("gt_tintas",keep);const T=store.get("gt_tn2");if(T&&Array.isArray(T.rows)){T.rows.forEach(r=>{if(map[r.tid])r.tid=map[r.tid]});store.set("gt_tn2",T)}})();
 const tnAll=()=>[...TN_LIB,...tnUser().map(t=>Object.assign({user:1},t))];
 const tnFind=id=>tnAll().find(t=>t.id===id);
 // estado
@@ -3715,7 +3732,7 @@ function tnLib(){
   const kv=(k,v)=>`<div><small>${k}</small><span>${v}</span></div>`;
   $("tlBody").innerHTML=rows.map(t=>`<article class="tl-card"><header><div><b>${esc(t.nome)}</b><small>${esc(t.fab||"")}</small></div><span class="tl-fn tl-${sNorm(t.fn).slice(0,3)}">${t.fn}</span></header>
     <p class="tl-tipo">${esc(t.tipo||"")}${t.cor?` · <i>${esc(t.cor)}</i>`:""}</p>
-    <div class="tl-kv">${kv("Sólidos por volume",nf(t.sv,0)+"%")}${kv("EPS",nf(t.epsMin,0)+" a "+nf(t.epsMax,0)+" µm")}${kv("RT médio",nf(t.sv*10/((t.epsMin+t.epsMax)/2),1)+" m²/L")}
+    <div class="tl-kv">${kv("Sólidos por volume",nf(t.sv,0)+"%")}${kv("EPS",(t.epsMax>t.epsMin?nf(t.epsMin,0)+" a "+nf(t.epsMax,0):nf(t.epsMin,0))+" µm")}${kv("RT médio",nf(t.sv*10/((t.epsMin+t.epsMax)/2),1)+" m²/L")}
       ${kv("Mistura",esc(t.mist||"–"))}${kv("Diluente",esc(t.dil||"–")+(t.dilMax>0?" · até "+nf(t.dilMax,0)+"%":""))}${kv("Pot-life",esc(t.pot||"–"))}${kv("Repintura mín / máx",esc(t.repMin||"–")+" / "+esc(t.repMax||"–"))}${kv("Peso específico",t.pe?nf(t.pe,2)+" kg/L":"–")}</div>
     <footer>${t.user?`<span class="ex-r">cadastrada por você</span><span><button class="link-btn" data-ed="${t.id}">editar</button> <button class="link-btn" data-rm="${t.id}">excluir</button></span>`:`<small>Ficha: ${esc(t.ficha)}</small>`}</footer></article>`).join("")||`<p class="empty">Nenhuma tinta encontrada.</p>`;
   $("tlCount").textContent=`${rows.length} tinta${rows.length===1?"":"s"} · ${TN_LIB.length} das fichas técnicas + ${tnUser().length} cadastradas por você`;
@@ -3731,12 +3748,16 @@ function tlForm(t){t=t||{};$("tlForm").hidden=false;$("tlForm").dataset.id=t.id|
 $("tlNova").onclick=()=>tlForm(null);$("tlCancel").onclick=()=>{$("tlForm").hidden=true};
 $("tlSalvar").onclick=()=>{const o={};$("tlFields").querySelectorAll("[data-f]").forEach(el=>{const k=el.dataset.f,ty=TLF.find(f=>f[0]===k)[2];o[k]=ty==="num"?(parseNum(el.value)||null):el.value.trim()});
   if(!o.nome||!(o.sv>0)||!(o.epsMin>0)){$("tlMsg").textContent="Preencha pelo menos nome, sólidos por volume e EPS mínima.";return}
-  if(!o.epsMax)o.epsMax=o.epsMin;if(!o.dilMax)o.dilMax=10;o.id=$("tlForm").dataset.id||"u"+Date.now().toString(36);
+  const du=tnDup(o.nome,$("tlForm").dataset.id||"");if(du){$("tlMsg").textContent=du.user?`Já existe uma tinta com esse nome cadastrada por você (${du.nome}). Use "editar" no cartão dela.`:`${du.nome} já está na biblioteca (ficha fixa do site). Não é possível cadastrar de novo.`;tlMostra(du.id);return}
+  if(!o.epsMax)o.epsMax=o.epsMin;if(o.dilMax==null)o.dilMax=10;o.id=$("tlForm").dataset.id||"u"+Date.now().toString(36);
   const L=tnUser().filter(t=>t.id!==o.id);L.push(o);store.set("gt_tintas",L);$("tlForm").hidden=true;$("tlMsg").textContent="";tnLib()};
 $("tlQ").addEventListener("input",tnLib);
+function tlMostra(id){const t=tnAll().find(x=>x.id===id);if(!t)return;$("tlQ").value=t.nome;tnLib();const c=$("tlBody").querySelector(".tl-card");if(c){c.classList.add("tl-hl");setTimeout(()=>c.classList.remove("tl-hl"),1800)}}
 $("tlExp").onclick=()=>{const blob=new Blob([JSON.stringify(tnUser(),null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="minhas-tintas.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 $("tlImp").onchange=e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{try{const L=JSON.parse(fr.result);if(!Array.isArray(L))throw 0;
-  const cur=tnUser(),ids=new Set(cur.map(t=>t.id));L.forEach(t=>{if(t&&t.nome&&t.sv){if(!t.id||ids.has(t.id))t.id="u"+Math.random().toString(36).slice(2,9);cur.push(t)}});store.set("gt_tintas",cur);$("tlMsg").textContent=`${L.length} tinta(s) importada(s).`;tnLib()}catch(_){$("tlMsg").textContent="Arquivo inválido: use o JSON exportado por este site."}};fr.readAsText(f);e.target.value=""};
+  const cur=tnUser(),ids=new Set(cur.map(t=>t.id));let ok=0,rep=[];L.forEach(t=>{if(!(t&&t.nome&&t.sv))return;const k=tnKey(t.nome);if([...TN_LIB,...cur].some(x=>tnKey(x.nome)===k)){rep.push(t.nome);return}
+    if(!t.id||ids.has(t.id))t.id="u"+Math.random().toString(36).slice(2,9);ids.add(t.id);cur.push(t);ok++});store.set("gt_tintas",cur);
+  $("tlMsg").textContent=`${ok} tinta(s) importada(s).`+(rep.length?` ${rep.length} ignorada(s) porque já existiam: ${rep.join(", ")}.`:"");tnLib()}catch(_){$("tlMsg").textContent="Arquivo inválido: use o JSON exportado por este site."}};fr.readAsText(f);e.target.value=""};
 /* colar print (Ctrl+V) no logo ou na imagem da peça */
 $("ppLogoPrev").tabIndex=0;$("ppLogoPrev").title="Clique aqui e cole com Ctrl+V para trocar o logo";
 $("ppLogoPrev").addEventListener("click",()=>$("ppLogoPrev").focus());
@@ -3755,11 +3776,14 @@ function pdfjsLoad(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);
   if(!pdfjsP)pdfjsP=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src=PDFJS_CDN+"pdf.min.js";
     sc.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_CDN+"pdf.worker.min.js";res(window.pdfjsLib)};sc.onerror=()=>{pdfjsP=null;rej(new Error("net"))};document.head.appendChild(sc)});
   return pdfjsP}
-async function pdfLinhas(buf){const lib=await pdfjsLoad(),doc=await lib.getDocument({data:buf}).promise,out=[];
+async function pdfLinhas(buf){const lib=await pdfjsLoad(),doc=await lib.getDocument({data:buf}).promise,out=[],full=[];out.full=full;
   for(let p=1;p<=Math.min(doc.numPages,3);p++){const pg=await doc.getPage(p),tc=await pg.getTextContent(),mid=pg.getViewport({scale:1}).width*0.5;
-    const cols=[[],[]];
+    const cols=[[],[]],all=[];
     tc.items.forEach(it=>{if(!it.str||!it.str.trim())return;const x=it.transform[4],y=it.transform[5],c=x<mid-4?0:1;
-      let r=cols[c].find(r=>Math.abs(r.y-y)<=2.5);if(!r){r={y,it:[]};cols[c].push(r)}r.it.push({x,s:it.str,w:it.width||0})});
+      let r=cols[c].find(r=>Math.abs(r.y-y)<=2.5);if(!r){r={y,it:[]};cols[c].push(r)}r.it.push({x,s:it.str,w:it.width||0});
+      let a=all.find(r=>Math.abs(r.y-y)<=2.5);if(!a){a={y,it:[]};all.push(a)}a.it.push({x,s:it.str,w:it.width||0})});
+    const jn=r=>{r.it.sort((a,b)=>a.x-b.x);let t="",ex=null;r.it.forEach(i=>{if(ex!==null){const g=i.x-ex;t+=g>12?"   ":g>1.2?" ":""}t+=i.s;ex=i.x+i.w});return t.replace(/\s+$/,"")};
+    all.sort((a,b)=>b.y-a.y).forEach(r=>full.push(jn(r)));
     cols.forEach(rows=>{rows.sort((a,b)=>b.y-a.y).forEach(r=>{r.it.sort((a,b)=>a.x-b.x);let t="",ex=null;
       r.it.forEach(i=>{if(ex!==null){const g=i.x-ex;t+=g>12?"   ":g>1.2?" ":""}t+=i.s;ex=i.x+i.w});out.push(t.replace(/\s+$/,""))})})}
   return out}
@@ -3777,7 +3801,7 @@ function fichaParse(L){
   const TJ=T.replace(/\n/g," ").replace(/\s+/g," ");let sm=TJ.match(/([A-ZÀ-Ý][A-ZÀ-Ý0-9 \-\.()®™]{3,60}?)\s+é\s+uma?\s+([^.]{8,160})\./);
   if(sm){o.nome=f(sm[1].replace(/[®™]/g,"")).replace(/^.*?\b(?:DESCRI[ÇC][ÃA]O\s+DO\s+PRODUTO|PRODUTO)\s+/,"");const c0=caps[0]&&f(caps[0].replace(/[®™]/g,""));if(c0&&c0.length>o.nome.length&&c0.startsWith(o.nome))o.nome=c0;o.tipo=f(sm[2].split("•")[0]).replace(/[,;\s]+(de|e|com)?$/,"").replace(/^./,c=>c.toUpperCase())}
   // fabricante
-  const fabs=[["Sherwin","Sherwin-Williams"],["WEG","WEG Tintas"],["Renner","Renner"],["International","International (AkzoNobel)"],["Jotun","Jotun"],["Hempel","Hempel"],["PPG","PPG"],["Sumar","Sumaré"],["Akzo","AkzoNobel"],["Tintas Coral","Coral"]];
+  const fabs=[["Sherwin","Sherwin-Williams"],["Revran","Renner"],["Rethane","Renner"],["Rekosil","Renner"],["Revchem","Renner"],["WEG","WEG Tintas"],["Renner","Renner"],["International","International (AkzoNobel)"],["Jotun","Jotun"],["Hempel","Hempel"],["PPG","PPG"],["Sumar","Sumaré"],["Akzo","AkzoNobel"],["Tintas Coral","Coral"]];
   const fb=fabs.find(([k])=>T.includes(k));if(fb)o.fab=fb[1];
   // tipo / descrição
   let m;if(!o.tipo&&caps[1])o.tipo=caps[1].charAt(0)+caps[1].slice(1).toLowerCase();
@@ -3800,18 +3824,31 @@ function fichaParse(L){
   let ri=L.findIndex(l=>/Repintura\s*:/i.test(l));if(ri<0)ri=L.findIndex(l=>/Repintura/i.test(l));
   for(let i=Math.max(ri,0);i<L.length&&i<ri+8;i++){const l=L[i];if(!o.repMin&&/m[íi]nimo\s*:/i.test(l)){const p=pick(vals(l));if(p)o.repMin=hm(p)}
     if(!o.repMax&&/m[áa]ximo\s*:/i.test(l)){const p=pick(vals(l));if(p)o.repMax=hm(p)}}
-  m=T.match(/Peso\s+espec[íi]fico\s*:?[^\n]*?(\d+[,.]\d+)\s*kg\s*\/\s*L/i);if(m)o.pe=num(m[1]);
+  m=T.match(/Peso\s+espec[íi]fico\s*:?[^\n]*?(\d+[,.]\d+)\s*(?:\u00b1\s*[\d,.]+\s*)?(?:kg\s*\/\s*L|g\s*\/\s*ml)/i);if(m)o.pe=num(m[1]);
+  if(/\bTIPO\b/.test(T)&&/S[ÓO]LIDOS POR VOLUME/.test(T)){const F=L.full||L,FT=F.join("\n"); // fichas no modelo Renner (BT / REVISÃO / TIPO)
+    const TJ2=T.replace(/\n/g," ").replace(/\s+/g," ");let r=TJ2.match(/([A-Z][a-z]+(?: [A-Za-z0-9\-]+){1,5}) (?:utiliza|é) /);if(r)o.nome=r[1].replace(/^(Tipo|Norma|Classe)\s+[IVX]+\s+/i,"").toUpperCase();
+    const ti=L.findIndex(l=>/^\s*TIPO\s*$/.test(l));if(ti>=0&&L[ti+1])o.tipo=f(L[ti+1]).split(/\.\s/)[0].replace(/\.$/,"");
+    r=T.match(/\bCOR\s+([^\n]+)/);if(r)o.cor=f(r[1].split(/\s{3,}/)[0]);
+    r=T.match(/ESPESSURA SECA\s+(\d+)\s*(?:[µμ]m)?\s*a\s*(\d+)/i)||T.match(/ESPESSURA SECA\s+(\d+)/i);if(r){o.epsMin=num(r[1]);o.epsMax=num(r[2]||r[1])}
+    const ca=FT.match(/Comp\.\s*A\s+(\d+(?:,\d+)?)\s+(\d+(?:,\d+)?)/),cb=FT.match(/Comp\.\s*B\s+(\d+(?:,\d+)?)\s+(\d+(?:,\d+)?)/);
+    if(ca&&cb){const fx=v=>String(Math.round(v*100)/100).replace(".",",");o.mist=`${fx(num(ca[2])/num(cb[2]))} : 1 em volume (${fx(num(ca[1]))} : ${fx(num(cb[1]))} em peso)`}else if(/monocomponente/i.test(T))o.mist="Monocomponente";
+    r=FT.match(/Redutor\s+([\d.\/]{6,}|\(consulte[^)]*\))/);o.dil=r?(/consulte/.test(r[1])?"Redutor: consultar o fabricante":"Redutor "+f(r[1])):o.dil;
+    const rl=F.find(l=>/^\s*Repintura\b/.test(l)&&vals(l).length);if(rl){const v=vals(rl);o.repMin=hm(v[0]);o.repMax=v[1]?hm(v[1]):"–"}
+    if(/monocomponente/i.test(o.tipo||"")&&!o.pot)o.pot="não se aplica";
+    const rv=T.match(/REVIS[ÃA]O\s*:\s*([\d\/]+)/),bt=T.match(/\bBT\s+([A-Z]?-?\s?\d+)/);o.revR=(bt?`BT ${bt[1]}`:"")+(rv?`${bt?", ":""}rev. ${rv[1]}`:"")}
   // função
   const tt=((o.nome||"")+" "+(o.tipo||"")).toLowerCase();
-  o.fn=/acabamento|poliuretano|\bpu\b|esmalte|alqu[íi]d/.test(tt)?"Acabamento":/primer|fundo|zinco|zinc\b|promotor de ader/.test(tt)?"Fundo":"Intermediária";
+  o.fn=/fundo\s*\/\s*acabamento|dupla fun/.test(tt)?"Fundo":/acabamento|poliuretano|\bpu\b|esmalte|alqu[íi]d/.test(tt)?"Acabamento":/primer|fundo|zinco|zinc\b|promotor de ader/.test(tt)?"Fundo":"Intermediária";
   const MS=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
   m=T.match(/Revisad[oa]\s*:?\s*(\d{1,2})\s+de\s+([a-zç]+),?\s+(\d{4})/i);
   const rev=m&&MS.indexOf(m[2].toLowerCase())>=0?`${m[1].padStart(2,"0")}/${String(MS.indexOf(m[2].toLowerCase())+1).padStart(2,"0")}/${m[3]}`:"";
-  o.ficha=(o.nome?o.nome.replace(/\S+/g,w=>/\d/.test(w)||w.length<=3?w:w.charAt(0)+w.slice(1).toLowerCase()):"Ficha técnica")+(rev?` — rev. ${rev}`:"");
+  o.ficha=(o.nome?o.nome.replace(/\S+/g,w=>/\d/.test(w)||w.length<=3?w:w.charAt(0)+w.slice(1).toLowerCase()):"Ficha técnica")+(rev?` — rev. ${rev}`:o.revR?` — ${o.revR}`:"");delete o.revR;
   return o}
 $("tlPdf").onchange=async e=>{const fl=e.target.files[0];e.target.value="";if(!fl)return;$("tlMsg").textContent="Lendo a ficha técnica…";
   try{const L=await pdfLinhas(await fl.arrayBuffer());if(L.join("").replace(/\s/g,"").length<80){$("tlMsg").textContent="Este PDF não tem texto (parece escaneado). Cadastre a tinta manualmente.";return}
     const o=fichaParse(L),need=["nome","sv","epsMin","epsMax","mist","dil","pot","repMin","repMax"],falt=need.filter(k=>o[k]==null||o[k]==="");
+    if(!(o.sv>0)&&!(o.epsMin>0)){$("tlForm").hidden=true;$("tlMsg").textContent="Este PDF não parece ser ficha de tinta (não achei sólidos por volume nem espessura). Aditivos e diluentes não entram na biblioteca.";return}
+    const du=tnDup(o.nome,"");if(du){$("tlForm").hidden=true;$("tlMsg").textContent=du.user?`${du.nome} já está na biblioteca (cadastrada por você). Nada foi cadastrado; use "editar" no cartão se quiser atualizar.`:`${du.nome} já está na biblioteca (${du.ficha}). Nada foi cadastrado.`;tlMostra(du.id);return}
     tlForm(o);$("tlForm").dataset.id="";
     $("tlFields").querySelectorAll("[data-f]").forEach(el=>{if(falt.includes(el.dataset.f))el.closest(".c-f").classList.add("tl-falta")});
     $("tlMsg").textContent=falt.length?`Ficha lida. Confira os dados e complete os campos em destaque (${falt.length} não encontrado${falt.length>1?"s":""}) antes de salvar.`:"Ficha lida. Confira os dados antes de salvar: tempos considerados a 25 °C."}
