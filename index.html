@@ -212,6 +212,13 @@ td small{color:var(--muted)}
 .c-add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .c-add input{border:1px solid var(--border);border-radius:var(--r-s);background:var(--bg);color:var(--text);font-family:var(--f-body);font-size:13px;padding:10px 12px;min-width:0;outline:none}
 .c-add input:focus{border-color:var(--accent)}
+.e-furos{margin-top:18px;padding-top:18px;border-top:1px dashed var(--border)}
+.e-furos-tit{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.e-furo-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.e-furo-row .c-inp{flex:1;min-width:0}
+.e-furo-x{color:var(--muted);font-size:13px;flex:none}
+.e-furo-rm{flex:none;width:30px;height:30px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;font-size:15px;line-height:1}
+.e-furo-rm:hover{color:var(--red);border-color:var(--red)}
 .btn{font-size:13px;font-weight:600;border-radius:var(--r-s);padding:10px 16px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);white-space:nowrap}
 .btn.ghost{background:transparent;color:var(--accent)}
 .btn.warn{background:transparent;color:var(--red);border-color:var(--red)}
@@ -894,6 +901,10 @@ tr.cat-g td{border-top:1.5px solid var(--divisor-forte)}
 /* tronco de cone */
 :root{--dim:#0E8FB3} :root[data-theme="dark"]{--dim:#38C3E6}
 .cn-draw{max-width:780px;margin:0 auto}
+.e-profile{grid-template-columns:210px minmax(0,1fr)}
+@media (max-width:520px){.e-profile{grid-template-columns:1fr}#eSvg{max-width:240px}}
+#eSvg .cn-dt{font-size:11.5px}
+#eSvg svg{width:100%;height:100%}
 .cn-svg{width:100%;height:auto;display:block}
 .cn-dt{font:500 13.5px var(--f-mono);fill:var(--dim)}
 .cn-kg{margin-top:14px;padding-top:12px;border-top:1px solid var(--divisor)}
@@ -1045,7 +1056,7 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
     </div>
     <button class="sb-search" id="sbSearch" title="Pesquisar (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Pesquisar</span><kbd>Ctrl K</kbd></button>
     <nav class="sb-nav" id="nav"></nav>
-    <div class="sb-foot">v9.9 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="sb-foot">v10.0 · <span>cotas em mm · peso em kg</span><br>por Guilherme S. Braz · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>
     <div class="sb-resize" id="sbResize" role="separator" aria-orientation="vertical" aria-label="Ajustar largura do menu" tabindex="0" title="Arraste para ajustar a largura · duplo clique volta ao padrão"></div>
   </aside>
   <div class="scrim" id="scrim"></div>
@@ -1217,6 +1228,52 @@ body[data-view^="g-"] #hLabel,body[data-view^="g-"] #hTitle{text-align:center}
     </div>
   </div>
   <p class="note" style="margin-top:20px">Peso = volume × densidade. Área de pintura: chapa conta as duas faces e as bordas; barras contam a superfície lateral e os topos; tubos contam só a superfície externa.</p>
+</section>
+
+<!-- ============================================================ CHAPA ESPECIAL -->
+<section class="view" id="v-especial" hidden>
+  <div class="c-shapes" id="eShapes" role="group" aria-label="Formato especial"></div>
+  <div class="c-bench">
+    <div class="c-panel">
+      <h3 id="eShapeTitle">Formato</h3>
+      <div class="c-profile e-profile">
+        <div class="c-drawing" id="eSvg" aria-hidden="true"></div>
+        <div>
+          <div class="c-fields" id="eFields"></div>
+          <p class="c-hint" id="eHint"></p>
+          <p class="c-msg" id="eMsg" hidden></p>
+          <div class="e-furos" id="eFuros" hidden>
+            <div class="e-furos-tit">Furos (um ou mais diâmetros)</div>
+            <div id="eFurosList"></div>
+            <button type="button" class="botao-sec" id="eFurosAdd" style="margin-top:4px;min-height:36px;padding:0 14px;font-size:.85rem">+ Adicionar furo</button>
+          </div>
+        </div>
+      </div>
+      <div class="c-row2">
+        <label class="c-f c-mat">Material<select class="c-sel" id="eMat"></select></label>
+        <label class="c-f">Densidade<div class="c-inp"><input id="eDens" type="number" step="0.01" min="0" inputmode="decimal" value="7.85"><span>g/cm³</span></div></label>
+        <label class="c-f">Quantidade<div class="c-inp"><input id="eQty" type="number" step="1" min="1" value="1" inputmode="numeric"><span>pç</span></div></label>
+      </div>
+    </div>
+    <div class="c-panel c-result">
+      <h3>Resultado</h3>
+      <div class="c-big">
+        <div><small>Peso unitário</small><b id="erUnit">–</b><i>kg</i></div>
+        <div><small>Peso total</small><b id="erTotal">–</b><i>kg</i></div>
+      </div>
+      <div class="c-sub">
+        <span>Área da peça</span><em id="erArea">–</em>
+        <span>Perímetro</span><em id="erPerim">–</em>
+        <span>Área de pintura (un.)</span><em id="erPaint">–</em>
+        <span>Área de pintura (total)</span><em id="erPaintT">–</em>
+      </div>
+      <div class="c-formula" id="eFormula"></div>
+      <details class="c-cmp"><summary>Mesma peça em outros materiais</summary>
+        <table><thead><tr><th>Material</th><th class="n">g/cm³</th><th class="n">kg/pç</th></tr></thead><tbody id="eCmp"></tbody></table>
+      </details>
+    </div>
+  </div>
+  <p class="note" style="margin-top:20px">Peso = área da peça × espessura × densidade. Triângulo (3 lados), trapézio isósceles, losango, paralelogramo, setor e segmento circular (meia-lua), chapa com furação (vários diâmetros) e chapa com recorte retangular. Para chapa, barra, tubo ou perfil simples, use a <a href="javascript:void(0)" id="eGoCalc">Calculadora de Peso</a>.</p>
 </section>
 
 <!-- ============================================================ TABELAS -->
@@ -2531,13 +2588,15 @@ const ICON={
   expandido:'<path d="M2 8l4-4 4 4-4 4zM10 8l4-4 4 4-4 4zM6 16l4-4 4 4-4 4zM14 16l4-4 4 4-4 4z"/>',
   plast:'<path d="M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z"/>',
   config:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',
-  normas:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h7"/>'
+  normas:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h7"/>',
+  especial:'<path d="M12 4l4.5 8h-9z"/><path d="M15.5 14l4 4-4 4-4-4z"/>'
 };
 const VIEWS=[
   {g:"Início"},
     {id:"inicio",label:"Início",run:()=>home(),h:{l:"Guia Técnico • Caldeiraria e Usinagem",t:"Guia <span>Técnico</span>",d:"Pesquise qualquer coisa — bitola, EPS, norma, aço, rosca, rolamento — ou use os atalhos para as consultas do dia a dia."}},
   {g:"Cálculo"},
     {id:"calc",label:"Calculadora de Peso",h:{l:"Cálculo • Matéria-prima",t:"Calculadora de <span>Peso</span>",d:"Peso e área de pintura de chapas, barras, tubos, sextavados, cantoneiras, vigas soldadas, perfis U dobrados e perfis de catálogo. Cotas em mm, densidade em g/cm³."}},
+    {id:"especial",label:"Chapa Especial",h:{l:"Cálculo • Matéria-prima",t:"Chapa <span>Especial</span>",d:"Peso e área de pintura de formatos fora do retângulo: triângulo, trapézio, losango, paralelogramo, setor e segmento circular, chapa com furação e chapa com recorte."}},
     {id:"tinta",label:"Consumo de Tinta",run:()=>tinta(),h:{l:"Cálculo • Pintura",t:"Consumo de <span>Tinta</span>",d:"Biblioteca de tintas pelas fichas técnicas, consumo por esquema de pintura (tinta, diluente, embalagens e custo) e emissão do procedimento de pintura."}},
     {id:"furo",label:"Furação",run:()=>furacao(),h:{l:"Cálculo • Usinagem",t:"Parâmetros de <span>Furação</span>",d:"Rotação, avanço e tempo de furação com broca HSS por material e diâmetro."}},
     {id:"conv",hidden:true,label:"Conversão de Unidades",h:{l:"Cálculo • Unidades",t:"Conversão de <span>Unidades</span>",d:"Força, pressão, torque, comprimento, massa, temperatura e mais. Digite um valor e veja em todas as unidades da grandeza."}},
@@ -2620,6 +2679,7 @@ function badges(){
     furo:[["Materiais",String(FURO.length)],["Broca","HSS"]],
     gdt:[["Normas","ISO 1101 · 1660 · 5458 · 14405-1"],["Características","14"]],
     calc:[["Formas",String(Object.keys(SHAPES).length)],["Materiais",String(MATS.length)],["Unidades","mm · kg · m²"]],
+    especial:[["Formas",String(Object.keys(ESHAPES).length)],["Materiais",String(MATS.length)],["Unidades","mm · kg · m²"]],
     tinta:[["Método","SV · EPS · perdas"],["Unidades","m² · µm · L"]],
     conv:[["Grandezas",String(Object.keys(CONV).length)],["Unidades",String(Object.values(CONV).reduce((a,c)=>a+c.u.length,0))]],
     "mp-chapas":[["Espessuras",String(CHAPAS.length)],["Peso","kg/m² · kg/chapa"]],
@@ -2757,6 +2817,7 @@ function dimH(x1,x2,y,k){const m=(x1+x2)/2;return `<line x1="${x1}" y1="${y}" x2
   <rect x="${m-9}" y="${y-8}" width="18" height="16" rx="3" fill="var(--accent)"/><text x="${m}" y="${y+4}" text-anchor="middle" class="k">${k}</text>`}
 function dimV(x,y1,y2,k){const m=(y1+y2)/2;return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="var(--muted)"/><line x1="${x-5}" y1="${y1}" x2="${x+5}" y2="${y1}" stroke="var(--muted)"/><line x1="${x-5}" y1="${y2}" x2="${x+5}" y2="${y2}" stroke="var(--muted)"/>
   <rect x="${x-9}" y="${m-8}" width="18" height="16" rx="3" fill="var(--accent)"/><text x="${x}" y="${m+4}" text-anchor="middle" class="k">${k}</text>`}
+function lb(x,y,k){return `<text x="${x}" y="${y}" text-anchor="middle" class="lbl">${k}</text>`}
 const SEC='fill="var(--section)" stroke="var(--strong)" stroke-width="2"';
 const SHAPES={
   chapa:{t:"Chapa / barra chata",hint:"Para barra quadrada use largura = espessura.",
@@ -2858,6 +2919,155 @@ function calc(){
   last={perfil:s.t,dim:s.dim(v),mat:cur==="x"?`Outro (${nf(rho,2)})`:MATS[+cur].n,q,kg,m2:pm2};
 }
 function toast(el,t){$(el).textContent=t;clearTimeout(toast[el]);toast[el]=setTimeout(()=>$(el).textContent="",2600)}
+
+/* ======================= CHAPA ESPECIAL ======================= */
+const EOPT={W:230,L:46,R:28,T:24,B:42,Hmax:164},EG=24;
+function eWrap(F,path,extra,label){return `<svg viewBox="0 0 ${F.W} ${F.H.toFixed(0)}" class="cn-svg" role="img" aria-label="${label}"><path d="${path}" fill="rgba(36,83,199,.10)" stroke="var(--accent)" stroke-width="1.8"/>${extra}</svg>`}
+const ESHAPES={
+  triangulo:{t:"Triângulo",hint:"Informe os três lados; cada lado deve ser menor que a soma dos outros dois.",
+    f:[["A","Lado A",300],["B","Lado B",400],["C","Lado C",500],["E","Espessura",6.35]],
+    check:v=>(v.A+v.B<=v.C||v.A+v.C<=v.B||v.B+v.C<=v.A)?"Os três lados não formam um triângulo (cada lado deve ser menor que a soma dos outros dois).":null,
+    area:v=>{const s=(v.A+v.B+v.C)/2;return Math.sqrt(Math.max(0,s*(s-v.A)*(s-v.B)*(s-v.C)))},
+    perim:v=>v.A+v.B+v.C,dim:v=>`${v.A} × ${v.B} × ${v.C} × ${v.E}`,fx:"Heron: s=(A+B+C)/2 · Área=√[s(s−A)(s−B)(s−C)]",
+    big:v=>{const x3=(v.B*v.B-v.A*v.A+v.C*v.C)/(2*v.C),y3=Math.sqrt(Math.max(0,v.B*v.B-x3*x3));
+      const xs=[0,v.C,x3],ys=[0,0,y3],F=cadFrame(Math.min(...xs),Math.max(...xs),Math.min(0,...ys),Math.max(...ys),EOPT);
+      const d=cadPath([[0,0],[v.C,0],[x3,y3]],F.X,F.Y,true);
+      const dims=F.dimH(F.X(0),F.X(v.C),F.Y(0)+EG,F.Y(0),F.f0(v.C))+F.dimA(F.X(0),F.Y(0),F.X(x3),F.Y(y3),-16,F.f0(v.B))+F.dimA(F.X(v.C),F.Y(0),F.X(x3),F.Y(y3),16,F.f0(v.A));
+      return eWrap(F,d,dims,"Triângulo com cotas")}},
+  trapezio:{t:"Trapézio",hint:"Trapézio isósceles (lados iguais). A base maior (a) deve ser maior que a menor (b).",
+    f:[["a","Base maior",500],["b","Base menor",300],["h","Altura",400],["E","Espessura",6.35]],
+    check:v=>v.b>=v.a?"A base menor (b) deve ser menor que a base maior (a).":null,
+    area:v=>(v.a+v.b)/2*v.h,perim:v=>{const lat=Math.sqrt(v.h*v.h+((v.a-v.b)/2)**2);return v.a+v.b+2*lat},
+    dim:v=>`a${v.a} × b${v.b} × h${v.h} × e${v.E}`,fx:"[(a + b) / 2] × h",
+    extra:v=>`lado inclinado ≈ ${nf(Math.sqrt(v.h*v.h+((v.a-v.b)/2)**2),1)} mm`,
+    big:v=>{const xs=[0,v.a,(v.a+v.b)/2,(v.a-v.b)/2],F=cadFrame(Math.min(...xs),Math.max(...xs),0,v.h,{...EOPT,T:42,Hmax:146});
+      const d=cadPath([[0,0],[v.a,0],[(v.a+v.b)/2,v.h],[(v.a-v.b)/2,v.h]],F.X,F.Y,true);
+      const dims=F.dimH(F.X(0),F.X(v.a),F.Y(0)+EG,F.Y(0),F.f0(v.a))+F.dimH(F.X((v.a-v.b)/2),F.X((v.a+v.b)/2),F.Y(v.h)-18,F.Y(v.h),F.f0(v.b))+F.dimV(F.Y(0),F.Y(v.h),F.X(0)-EG,F.X(0),F.f0(v.h));
+      return eWrap(F,d,dims,"Trapézio com cotas")}},
+  losango:{t:"Losango",hint:"",f:[["D","Diagonal maior",500],["d","Diagonal menor",300],["E","Espessura",6.35]],check:()=>null,
+    area:v=>v.D*v.d/2,perim:v=>4*Math.sqrt((v.D/2)**2+(v.d/2)**2),dim:v=>`D${v.D} × d${v.d} × e${v.E}`,fx:"(D × d) / 2",
+    extra:v=>`lado ≈ ${nf(Math.sqrt((v.D/2)**2+(v.d/2)**2),1)} mm`,
+    big:v=>{const F=cadFrame(0,v.D,0,v.d,EOPT);
+      const d=cadPath([[0,v.d/2],[v.D/2,v.d],[v.D,v.d/2],[v.D/2,0]],F.X,F.Y,true);
+      const dims=F.dimH(F.X(0),F.X(v.D),F.Y(0)+EG,F.Y(0),F.f0(v.D))+F.dimV(F.Y(0),F.Y(v.d),F.X(0)-EG,F.X(0),F.f0(v.d));
+      return eWrap(F,d,dims,"Losango com cotas")}},
+  paralelogramo:{t:"Paralelogramo",hint:"L é o lado inclinado (deve ser maior ou igual à altura H).",
+    f:[["B","Base",500],["H","Altura",300],["L","Lado inclinado",350],["E","Espessura",6.35]],
+    check:v=>v.L<v.H?"O lado inclinado (L) não pode ser menor que a altura (H).":null,
+    area:v=>v.B*v.H,perim:v=>2*(v.B+v.L),dim:v=>`B${v.B} × H${v.H} × L${v.L} × e${v.E}`,fx:"B × H",
+    big:v=>{const sk=Math.sqrt(Math.max(0,v.L*v.L-v.H*v.H)),xs=[0,v.B,v.B+sk,sk],F=cadFrame(Math.min(...xs),Math.max(...xs),0,v.H,EOPT);
+      const d=cadPath([[0,0],[v.B,0],[v.B+sk,v.H],[sk,v.H]],F.X,F.Y,true);
+      const dims=F.dimH(F.X(0),F.X(v.B),F.Y(0)+EG,F.Y(0),F.f0(v.B))+F.dimV(F.Y(0),F.Y(v.H),F.X(0)-EG,F.X(0),F.f0(v.H))+F.dimA(F.X(v.B),F.Y(0),F.X(v.B+sk),F.Y(v.H),16,F.f0(v.L));
+      return eWrap(F,d,dims,"Paralelogramo com cotas")}},
+  setor:{t:"Setor Circular",hint:'Ângulo do setor ("fatia"), em graus.',f:[["R","Raio",300],["ang","Ângulo",90,"°"],["E","Espessura",6.35]],
+    check:v=>(v.ang<=0||v.ang>=360)?"O ângulo deve estar entre 0° e 360°.":null,
+    area:v=>(v.ang/360)*PI*v.R*v.R,perim:v=>2*v.R+(v.ang/180)*PI*v.R,dim:v=>`R${v.R} × ${v.ang}° × e${v.E}`,fx:"(ângulo / 360) × π × R²",
+    extra:v=>`arco ≈ ${nf((v.ang/180)*PI*v.R,1)} mm`,
+    big:v=>{const a=v.ang*PI/180,ha=a/2,N=48,pts=[[0,0]];for(let i=0;i<=N;i++){const t=-ha+a*i/N;pts.push([v.R*Math.sin(t),v.R*Math.cos(t)])}
+      const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),F=cadFrame(Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys),EOPT);
+      const d=cadPath(pts,F.X,F.Y,true),e1=pts[1],e2=pts[pts.length-1];
+      const dims=F.dimA(F.X(0),F.Y(0),F.X(e1[0]),F.Y(e1[1]),-16,F.f0(v.R))+F.dimA(F.X(0),F.Y(0),F.X(e2[0]),F.Y(e2[1]),16,F.f0(v.R))+
+        `<text x="${F.X(0).toFixed(1)}" y="${(F.Y(0)-10).toFixed(1)}" text-anchor="middle" class="cn-dt">${nf(v.ang,0)}°</text>`;
+      return eWrap(F,d,dims,"Setor circular com cotas")}},
+  segmento:{t:"Segmento Circular (meia-lua)",hint:"Ângulo central que fecha a corda, em graus.",f:[["R","Raio",300],["ang","Ângulo",90,"°"],["E","Espessura",6.35]],
+    check:v=>(v.ang<=0||v.ang>=360)?"O ângulo deve estar entre 0° e 360°.":null,
+    area:v=>{const r=v.ang*PI/180;return v.R*v.R/2*(r-Math.sin(r))},perim:v=>{const r=v.ang*PI/180;return v.R*r+2*v.R*Math.sin(r/2)},
+    dim:v=>`R${v.R} × ${v.ang}° × e${v.E}`,fx:"(R² / 2) × (θ − sen θ), θ em radianos",
+    extra:v=>{const r=v.ang*PI/180;return `corda ≈ ${nf(2*v.R*Math.sin(r/2),1)} mm`},
+    big:v=>{const a=v.ang*PI/180,ha=a/2,N=48,pts=[];for(let i=0;i<=N;i++){const t=-ha+a*i/N;pts.push([v.R*Math.sin(t),v.R*Math.cos(t)])}
+      const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),F=cadFrame(Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys),EOPT);
+      const d=cadPath(pts,F.X,F.Y,true),p0=pts[0],p1=pts[pts.length-1],chord=2*v.R*Math.sin(ha);
+      const dims=F.dimA(F.X(p0[0]),F.Y(p0[1]),F.X(p1[0]),F.Y(p1[1]),18,F.f0(chord))+
+        `<text x="${F.X(0).toFixed(1)}" y="${(F.Y(v.R)+16).toFixed(1)}" text-anchor="middle" class="cn-dt">${nf(v.ang,0)}°</text>`;
+      return eWrap(F,d,dims,"Segmento circular com cotas")}},
+  furacao:{t:"Chapa com Furação",hint:"Adicione uma linha para cada diâmetro de furo, com a quantidade de furos daquele diâmetro.",
+    f:[["C","Comprimento",1000],["L","Largura",500],["E","Espessura",6.35]],check:()=>null,
+    area:(v,hA)=>v.C*v.L-hA,perim:v=>2*(v.C+v.L),
+    paint:(v,hA)=>{const A=v.C*v.L-hA,wall=efuros.reduce((a,r)=>{const qq=parseFloat(r.q),dd=parseFloat(r.d);return a+((qq>0&&dd>0)?qq*PI*dd:0)},0);return 2*A+2*(v.C+v.L)*v.E+wall*v.E},
+    dim:(v,hA)=>`${v.C} × ${v.L} × ${v.E} − furos ${nf(hA,0)} mm²`,fx:"C × L − Σ(qtd × π/4 × Ø²)",
+    extra:(v,hA)=>`${efuros.filter(r=>parseFloat(r.q)>0&&parseFloat(r.d)>0).length} grupo(s) de furo · área furada ${nf(hA,0)} mm²`,
+    big:v=>{const F=cadFrame(0,v.C,0,v.L,EOPT);
+      const d=cadPath([[0,0],[v.C,0],[v.C,v.L],[0,v.L]],F.X,F.Y,true);
+      const flat=[];efuros.forEach(r=>{const q=parseInt(r.q),dd=parseFloat(r.d);if(q>0&&dd>0)for(let k=0;k<q;k++)flat.push(dd)});
+      let holes="";const n=flat.length;
+      if(n>0){const cols=Math.max(1,Math.round(Math.sqrt(n*v.C/v.L))),rows=Math.ceil(n/cols),mx=v.C/(cols+1),my=v.L/(rows+1);let i=0;
+        for(let r=0;r<rows&&i<n;r++)for(let c=0;c<cols&&i<n;c++){const cx=mx*(c+1),cy=my*(r+1),rad=Math.max(1.6,(flat[i]/2)*F.s);
+          holes+=`<circle cx="${F.X(cx).toFixed(1)}" cy="${F.Y(cy).toFixed(1)}" r="${rad.toFixed(1)}" fill="var(--bg)" stroke="var(--strong)" stroke-width="1.5"/>`;i++}}
+      const dims=F.dimH(F.X(0),F.X(v.C),F.Y(0)+EG,F.Y(0),F.f0(v.C))+F.dimV(F.Y(0),F.Y(v.L),F.X(0)-EG,F.X(0),F.f0(v.L));
+      return eWrap(F,d,holes+dims,"Chapa com furação, com cotas")}},
+  recorte:{t:"Chapa com Recorte",hint:"O vão (recorte) deve ser menor que a chapa nas duas direções.",
+    f:[["C","Comprimento",1000],["L","Largura",500],["cv","Comprimento do vão",300],["lv","Largura do vão",150],["E","Espessura",6.35]],
+    check:v=>(v.cv>=v.C||v.lv>=v.L)?"O vão não cabe na chapa — cv e lv devem ser menores que C e L.":null,
+    area:v=>v.C*v.L-v.cv*v.lv,perim:v=>2*(v.C+v.L)+2*(v.cv+v.lv),
+    paint:v=>{const A=v.C*v.L-v.cv*v.lv;return 2*A+(2*(v.C+v.L)+2*(v.cv+v.lv))*v.E},
+    dim:v=>`${v.C} × ${v.L} − vão ${v.cv} × ${v.lv} × e${v.E}`,fx:"C × L − cv × lv",
+    big:v=>{const F=cadFrame(0,v.C,0,v.L,EOPT),ix0=(v.C-v.cv)/2,iy0=(v.L-v.lv)/2,ix1=ix0+v.cv,iy1=iy0+v.lv;
+      const d=cadPath([[0,0],[v.C,0],[v.C,v.L],[0,v.L]],F.X,F.Y,true);
+      const inner=cadPath([[ix0,iy0],[ix1,iy0],[ix1,iy1],[ix0,iy1]],F.X,F.Y,true);
+      const dims=F.dimH(F.X(0),F.X(v.C),F.Y(0)+EG,F.Y(0),F.f0(v.C))+F.dimV(F.Y(0),F.Y(v.L),F.X(0)-EG,F.X(0),F.f0(v.L))+
+        F.dimH(F.X(ix0),F.X(ix1),F.Y(iy1)-12,F.Y(iy1),F.f0(v.cv))+F.dimV(F.Y(iy0),F.Y(iy1),F.X(ix0)-14,F.X(ix0),F.f0(v.lv));
+      return `<svg viewBox="0 0 ${F.W} ${F.H.toFixed(0)}" class="cn-svg" role="img" aria-label="Chapa com recorte, com cotas"><path d="${d}" fill="rgba(36,83,199,.10)" stroke="var(--accent)" stroke-width="1.8"/><path d="${inner}" fill="var(--bg)" stroke="var(--strong)" stroke-width="1.5"/>${dims}</svg>`}}
+};
+let eshape="triangulo",eLast=null;
+let efuros=(()=>{const sv=store.get("gt_efuros");return Array.isArray(sv)&&sv.length?sv:[{q:4,d:12}]})();
+Object.entries(ESHAPES).forEach(([k,s])=>{const b=document.createElement("button");b.className="c-shape";b.textContent=s.t;b.dataset.k=k;b.onclick=()=>setEShape(k);$("eShapes").appendChild(b)});
+MATS.forEach((m,i)=>{const o=document.createElement("option");o.value=i;o.textContent=`${m.n} (${nf(m.d,2)})`;$("eMat").appendChild(o)});
+{const o=document.createElement("option");o.value="x";o.textContent="Outro (densidade manual)";$("eMat").appendChild(o)}
+$("eMat").onchange=()=>{const v=$("eMat").value;if(v!=="x")$("eDens").value=MATS[+v].d;calcE()};
+$("eDens").oninput=()=>{const d=parseFloat($("eDens").value);const i=MATS.findIndex(m=>m.d===d);$("eMat").value=i>=0?i:"x";calcE()};
+$("eQty").oninput=calcE;
+$("eGoCalc").onclick=()=>show("calc");
+function efRender(){
+  $("eFurosList").innerHTML=efuros.map((r,i)=>`<div class="e-furo-row" data-i="${i}">
+    <div class="c-inp"><input type="number" min="1" step="1" value="${esc(r.q)}" class="fq" inputmode="numeric"><span>pç</span></div>
+    <span class="e-furo-x">×</span>
+    <div class="c-inp"><input type="number" min="0" step="any" value="${esc(r.d)}" class="fd" inputmode="decimal"><span>Ø mm</span></div>
+    <button type="button" class="e-furo-rm" title="Remover furo" aria-label="Remover furo">×</button></div>`).join("");
+  $("eFurosList").querySelectorAll(".e-furo-row").forEach(row=>{
+    const i=+row.dataset.i;
+    row.querySelector(".fq").oninput=e=>{efuros[i].q=e.target.value;store.set("gt_efuros",efuros);calcE()};
+    row.querySelector(".fd").oninput=e=>{efuros[i].d=e.target.value;store.set("gt_efuros",efuros);calcE()};
+    row.querySelector(".e-furo-rm").onclick=()=>{efuros.splice(i,1);if(!efuros.length)efuros.push({q:1,d:10});store.set("gt_efuros",efuros);efRender();calcE()};
+  });
+}
+$("eFurosAdd").onclick=()=>{efuros.push({q:1,d:10});store.set("gt_efuros",efuros);efRender();calcE()};
+function setEShape(k){
+  eshape=k;const s=ESHAPES[k];
+  $("eShapes").querySelectorAll(".c-shape").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
+  $("eShapeTitle").textContent=s.t;$("eHint").textContent=s.hint||"";$("eHint").hidden=!s.hint;
+  const saved=(store.get("gt_evals")||{})[k]||{};
+  $("eFields").innerHTML=s.f.map(([id,lab,def,un])=>`<label class="c-f"><span><span class="c-k">${id}</span>${lab}</span>
+    <div class="c-inp" id="ew_${id}"><input id="ein_${k}_${id}" type="number" step="any" min="0" ${un==="°"?"max=\"359.99\"":""} inputmode="decimal" value="${saved[id]??def}"><span>${un||"mm"}</span></div></label>`).join("");
+  $("eFields").querySelectorAll("input").forEach(i=>i.oninput=calcE);
+  $("eFuros").hidden=k!=="furacao";
+  if(k==="furacao")efRender();
+  store.set("gt_eshape",k);calcE();
+}
+function calcE(){
+  const s=ESHAPES[eshape],v={};let ok=true;
+  s.f.forEach(([id])=>{const x=parseFloat($(`ein_${eshape}_${id}`).value),bad=!(x>0);$("ew_"+id).classList.toggle("err",bad);if(bad)ok=false;v[id]=x});
+  const all=store.get("gt_evals")||{};all[eshape]=v;store.set("gt_evals",all);
+  const rho=parseFloat($("eDens").value),q=Math.max(1,parseInt($("eQty").value)||1);
+  let hA=0;
+  if(eshape==="furacao")hA=efuros.reduce((a,r)=>{const qq=parseFloat(r.q),dd=parseFloat(r.d);return a+((qq>0&&dd>=0)?qq*PI/4*dd*dd:0)},0);
+  let err=!ok?"Preencha todas as cotas com valores maiores que zero.":s.check(v);
+  if(!err&&eshape==="furacao"){
+    if(!efuros.some(r=>parseFloat(r.q)>0&&parseFloat(r.d)>0))err="Informe ao menos um furo com quantidade e diâmetro maiores que zero.";
+    else if(hA>=v.C*v.L)err="A área total dos furos é maior (ou igual) que a área da chapa. Revise as medidas.";
+  }
+  if(!err&&!(rho>0))err="Informe uma densidade maior que zero.";
+  $("eMsg").hidden=!err;$("eMsg").textContent=err||"";
+  if(err){["erUnit","erTotal","erArea","erPerim","erPaint","erPaintT"].forEach(i=>$(i).textContent="–");$("eCmp").innerHTML="";$("eFormula").textContent=s.fx;$("eSvg").innerHTML="";eLast=null;return}
+  const A=s.area(v,hA),P=s.perim(v),E=v.E,kg=A*E*rho/1e6,pm2=(s.paint?s.paint(v,hA):2*A+P*E)/1e6;
+  try{$("eSvg").innerHTML=s.big?s.big(v,hA):""}catch(e){$("eSvg").innerHTML=""}
+  $("erUnit").textContent=nf(kg,kg<10?3:2);$("erTotal").textContent=nf(kg*q,kg*q<10?3:2);
+  $("erArea").textContent=nf(A/1e6,A<1e6?4:2)+" m²";$("erPerim").textContent=nf(P,1)+" mm";
+  $("erPaint").textContent=nf(pm2,3)+" m²";$("erPaintT").textContent=nf(pm2*q,3)+" m²";
+  $("eFormula").textContent=`${s.fx}  →  ${nf(A,1)} mm² × ${nf(E,2)} mm × ${nf(rho,2)} g/cm³${s.extra?"  ·  "+s.extra(v,hA):""}`;
+  const cur=$("eMat").value;
+  $("eCmp").innerHTML=MATS.map((m,i)=>`<tr class="${String(i)===cur?"on":""}"><td>${m.n}</td><td class="n">${nf(m.d,2)}</td><td class="n">${nf(A*E*m.d/1e6,3)}</td></tr>`).join("");
+  eLast={perfil:s.t,dim:s.dim(v,hA),mat:cur==="x"?`Outro (${nf(rho,2)})`:MATS[+cur].n,q,kg,m2:pm2};
+}
 
 /* ======================= UTILITÁRIOS ======================= */
 function parseNum(s){
@@ -5466,7 +5676,9 @@ SRC.push(()=>[...UK.map(r=>({k:"Rolamento",i:"rol",t:`${r[0].replace("UK","UK ")
 
 const sNorm=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/<[^>]+>/g," ").replace(/×/g," x ").replace(/[“”″]/g,'"').replace(/,/g,".").replace(/\s+/g," ").trim();
 const sComp=s=>s.replace(/[\s.\-\/()"'·:]/g,"");
-const KW={inicio:"home inicio",calc:"peso kg calcular massa chapa barra tubo viga cantoneira perfil soldado densidade",tinta:"pintura tinta litros demao",cone:"planificacao reducao concentrica traçado caldeiraria",
+const KW={inicio:"home inicio",calc:"peso kg calcular massa chapa barra tubo viga cantoneira perfil soldado densidade",
+  especial:"chapa especial triangulo trapezio losango paralelogramo setor segmento circular meia lua furacao furo recorte vao peso area",
+  tinta:"pintura tinta litros demao",cone:"planificacao reducao concentrica traçado caldeiraria",
   furo:"broca rpm rotacao avanco usinagem",tabela:"wps eps procedimento soldagem qualificacao",simb:"simbolo solda filete chanfro bisel junta desenho aws a2.4 iso 2553",processos:"smaw gmaw fcaw gtaw saw mig mag tig eletrodo arame",
   grupos:"p-number pn grupo material asme ix","mp-chapas":"chapa espessura msg bitola kg/m2 csn usiminas","mp-perfis":"viga perfil w hp u i h laminado gerdau cantoneira ue enrijecido dobrado","mp-barras":"barra redonda quadrada sextavada chata trefilada",
   "mp-tubos":"tubo schedule sch nbr 5580 din 2440 conducao inox mecanico","mp-flanges":"flange b16.5 ansi classe 150 300 cego sobreposto pescoco",conex:"curva te reducao cap b16.9 conexao",expandido:"metal expandido tela grade piso degrau plataforma malha",
@@ -5676,6 +5888,7 @@ document.addEventListener("keydown",e=>{
 setTb(tbCur);
 renderEPS();
 setShape(SHAPES[store.get("gt_shape")]?store.get("gt_shape"):"chapa");
+setEShape(ESHAPES[store.get("gt_eshape")]?store.get("gt_eshape"):"triangulo");
 const h=(location.hash||"").slice(1);
 show(isView(h)?h:"inicio");booted=true;
 window.addEventListener("hashchange",()=>{const k=(location.hash||"").slice(1);if(k&&k!==current&&isView(k))show(k)});
